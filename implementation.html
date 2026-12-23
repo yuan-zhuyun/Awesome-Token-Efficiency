@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Implementation interfaces</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main><h1 id="作者实现与集成接口">作者实现与集成接口</h1>
+<p><a href="README.html">返回论文目录</a></p>
+<p>文本选择器可连接文本读取器；软token方法需要兼容解码器并可能适配。缓存方法需要内部注意力、状态与kernel集成；输出策略涉及SFT/RL或校准，推测解码另含草稿模型与验证。固定模型、分词器、精度、解码和预算后比较。</p>
+<p>PISCO与OSCAR共享仓库但使用文档单独/问题条件化接口；LLMLingua系列共享仓库但采用不同评分与分类配方。以下路径是源码导航；固定commit用于标识版本，文件入口与完整实验环境分别记录。源码、数据和权重各自适用访问与许可条件。</p>
+<table>
+<thead>
+<tr>
+  <th>论文</th>
+  <th>作者入口与修订</th>
+  <th>源码接口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://arxiv.org/abs/2612.00825">Soft Compression · New Knowledge</a></td>
+  <td><a href="https://github.com/Yuchi017/soft-compression-new-knowledge">Code</a> · <a href="https://github.com/Yuchi017/soft-compression-new-knowledge/tree/807659373eef036152b41c6aff273c0af2fea75a">807659373e</a></td>
+  <td><a href="https://github.com/Yuchi017/soft-compression-new-knowledge/blob/807659373eef036152b41c6aff273c0af2fea75a/scripts/xrag_eval.py">scripts/xrag_eval.py</a> / <a href="https://github.com/Yuchi017/soft-compression-new-knowledge/blob/807659373eef036152b41c6aff273c0af2fea75a/scripts/after_mix_eval.sh">scripts/after_mix_eval.sh</a> / <a href="https://github.com/Yuchi017/soft-compression-new-knowledge/blob/807659373eef036152b41c6aff273c0af2fea75a/scripts/clean_subset_eval.py">scripts/clean_subset_eval.py</a> / <a href="https://github.com/Yuchi017/soft-compression-new-knowledge/blob/807659373eef036152b41c6aff273c0af2fea75a/scripts/eval_llama3b_uncompressed.sh">scripts/eval_llama3b_uncompressed.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2025.findings-acl.800/">PISCO</a></td>
+  <td><a href="https://github.com/naver/pisco">Code</a> · <a href="https://github.com/naver/pisco/tree/e1250cc5512c6b5bea498eb496b9c26599888cc2">e1250cc551</a></td>
+  <td><a href="https://github.com/naver/pisco/blob/e1250cc5512c6b5bea498eb496b9c26599888cc2/pisco/train.py">pisco/train.py</a> / <a href="https://github.com/naver/pisco/blob/e1250cc5512c6b5bea498eb496b9c26599888cc2/pisco/__init__.py">pisco/<strong>init</strong>.py</a> / <a href="https://github.com/naver/pisco/blob/e1250cc5512c6b5bea498eb496b9c26599888cc2/pisco/collator.py">pisco/collator.py</a> / <a href="https://github.com/naver/pisco/blob/e1250cc5512c6b5bea498eb496b9c26599888cc2/pisco/collator_utils.py">pisco/collator_utils.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2025.findings-acl.253/">EXIT</a></td>
+  <td><a href="https://github.com/ThisIsHwang/EXIT">Code</a> · <a href="https://github.com/ThisIsHwang/EXIT/tree/4c0141a7f19c192f1be24a2c83e672078d6ba29b">4c0141a7f1</a></td>
+  <td><a href="https://github.com/ThisIsHwang/EXIT/blob/4c0141a7f19c192f1be24a2c83e672078d6ba29b/train/evaluate.py">train/evaluate.py</a> / <a href="https://github.com/ThisIsHwang/EXIT/blob/4c0141a7f19c192f1be24a2c83e672078d6ba29b/train/evalutate.py">train/evalutate.py</a> / <a href="https://github.com/ThisIsHwang/EXIT/blob/4c0141a7f19c192f1be24a2c83e672078d6ba29b/exit_rag.py">exit_rag.py</a> / <a href="https://github.com/ThisIsHwang/EXIT/blob/4c0141a7f19c192f1be24a2c83e672078d6ba29b/train/__init__.py">train/<strong>init</strong>.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/064aae662bdd38d031e33596b215d50c-Abstract-Conference.html">OSCAR</a></td>
+  <td><a href="https://github.com/naver/pisco">Code</a> · <a href="https://github.com/naver/pisco/tree/e1250cc5512c6b5bea498eb496b9c26599888cc2">e1250cc551</a></td>
+  <td><a href="https://github.com/naver/pisco/blob/e1250cc5512c6b5bea498eb496b9c26599888cc2/pisco/train.py">pisco/train.py</a> / <a href="https://github.com/naver/pisco/blob/e1250cc5512c6b5bea498eb496b9c26599888cc2/pisco/__init__.py">pisco/<strong>init</strong>.py</a> / <a href="https://github.com/naver/pisco/blob/e1250cc5512c6b5bea498eb496b9c26599888cc2/pisco/collator.py">pisco/collator.py</a> / <a href="https://github.com/naver/pisco/blob/e1250cc5512c6b5bea498eb496b9c26599888cc2/pisco/collator_utils.py">pisco/collator_utils.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2025.findings-acl.1274/">TALE</a></td>
+  <td><a href="https://github.com/ControllableModel/TALE">Code</a> · <a href="https://github.com/ControllableModel/TALE/tree/3b8823448fd2febc660408909e06e2aff3b86f5d">3b8823448f</a></td>
+  <td><a href="https://github.com/ControllableModel/TALE/blob/3b8823448fd2febc660408909e06e2aff3b86f5d/inference.py">inference.py</a> / <a href="https://github.com/ControllableModel/TALE/blob/3b8823448fd2febc660408909e06e2aff3b86f5d/evaluator/AccEvaluator.py">evaluator/AccEvaluator.py</a> / <a href="https://github.com/ControllableModel/TALE/blob/3b8823448fd2febc660408909e06e2aff3b86f5d/evaluator/AccEvaluator_bak.py">evaluator/AccEvaluator_bak.py</a> / <a href="https://github.com/ControllableModel/TALE/blob/3b8823448fd2febc660408909e06e2aff3b86f5d/evaluator/__init__.py">evaluator/<strong>init</strong>.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1545/">PACE</a></td>
+  <td><a href="https://github.com/JackWenx/PACE">Code</a> · <a href="https://github.com/JackWenx/PACE/tree/98ba2d16af757e4170c0c557cb52e3f3fe67aed8">98ba2d16af</a></td>
+  <td><a href="https://github.com/JackWenx/PACE/blob/98ba2d16af757e4170c0c557cb52e3f3fe67aed8/PACE-verl/verl/trainer/main_eval.py">PACE-verl/verl/trainer/main_eval.py</a> / <a href="https://github.com/JackWenx/PACE/blob/98ba2d16af757e4170c0c557cb52e3f3fe67aed8/PACE-verl/examples/gmpo_trainer/run_qwen2_5-7b_math.sh">PACE-verl/examples/gmpo_trainer/run_qwen2_5-7b_math.sh</a> / <a href="https://github.com/JackWenx/PACE/blob/98ba2d16af757e4170c0c557cb52e3f3fe67aed8/PACE-verl/examples/gpg_trainer/run_qwen2-7b_math.sh">PACE-verl/examples/gpg_trainer/run_qwen2-7b_math.sh</a> / <a href="https://github.com/JackWenx/PACE/blob/98ba2d16af757e4170c0c557cb52e3f3fe67aed8/PACE-verl/examples/gpg_trainer/run_qwen2-7b_math_megatron.sh">PACE-verl/examples/gpg_trainer/run_qwen2-7b_math_megatron.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2604.26355v7">Shorthand for Thought</a></td>
+  <td><a href="https://github.com/writer/shorthand-for-thought">Code</a> · <a href="https://github.com/writer/shorthand-for-thought/tree/10bcc42c2f1167acf9e910d76bc33029edbdbf6b">10bcc42c2f</a></td>
+  <td><a href="https://github.com/writer/shorthand-for-thought/blob/10bcc42c2f1167acf9e910d76bc33029edbdbf6b/scripts/summarize_eval_metrics.py">scripts/summarize_eval_metrics.py</a> / <a href="https://github.com/writer/shorthand-for-thought/blob/10bcc42c2f1167acf9e910d76bc33029edbdbf6b/scripts/train.py">scripts/train.py</a> / <a href="https://github.com/writer/shorthand-for-thought/blob/10bcc42c2f1167acf9e910d76bc33029edbdbf6b/reastok/__init__.py">reastok/<strong>init</strong>.py</a> / <a href="https://github.com/writer/shorthand-for-thought/blob/10bcc42c2f1167acf9e910d76bc33029edbdbf6b/reastok/artifacts.py">reastok/artifacts.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2604.04921v1">TriAttention</a></td>
+  <td><a href="https://github.com/WeianMao/triattention">Code</a> · <a href="https://github.com/WeianMao/triattention/tree/ee5e2f853489fa8139ec3ad75e4f1ef2e11e6ce8">ee5e2f8534</a></td>
+  <td><a href="https://github.com/WeianMao/triattention/blob/ee5e2f853489fa8139ec3ad75e4f1ef2e11e6ce8/triattention/evaluation/latex2sympy/scripts/coverage-ci.sh">triattention/evaluation/latex2sympy/scripts/coverage-ci.sh</a> / <a href="https://github.com/WeianMao/triattention/blob/ee5e2f853489fa8139ec3ad75e4f1ef2e11e6ce8/triattention/evaluation/latex2sympy/scripts/coverage.sh">triattention/evaluation/latex2sympy/scripts/coverage.sh</a> / <a href="https://github.com/WeianMao/triattention/blob/ee5e2f853489fa8139ec3ad75e4f1ef2e11e6ce8/longlive/__main__.py">longlive/<strong>main</strong>.py</a> / <a href="https://github.com/WeianMao/triattention/blob/ee5e2f853489fa8139ec3ad75e4f1ef2e11e6ce8/longlive/run_interactive.py">longlive/run_interactive.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2505.23416v2">KVzip</a></td>
+  <td><a href="https://github.com/snu-mllab/KVzip">Code</a> · <a href="https://github.com/snu-mllab/KVzip/tree/5d8472975d286e3da6b52178af39d18904330c0d">5d8472975d</a></td>
+  <td><a href="https://github.com/snu-mllab/KVzip/blob/5d8472975d286e3da6b52178af39d18904330c0d/eval.py">eval.py</a> / <a href="https://github.com/snu-mllab/KVzip/blob/5d8472975d286e3da6b52178af39d18904330c0d/args.py">args.py</a> / <a href="https://github.com/snu-mllab/KVzip/blob/5d8472975d286e3da6b52178af39d18904330c0d/demo.py">demo.py</a> / <a href="https://github.com/snu-mllab/KVzip/blob/5d8472975d286e3da6b52178af39d18904330c0d/test.py">test.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://openaccess.thecvf.com/content/ICCV2025/html/Hyun_Multi-Granular_Spatio-Temporal_Token_Merging_for_Training-Free_Acceleration_of_Video_LLMs_ICCV_2025_paper.html">STTM</a></td>
+  <td><a href="https://github.com/HYUNJS/STTM">Code</a> · <a href="https://github.com/HYUNJS/STTM/tree/336bf360118b1cde3caa8e0a826f05e15ab91a83">336bf36011</a></td>
+  <td><a href="https://github.com/HYUNJS/STTM/blob/336bf360118b1cde3caa8e0a826f05e15ab91a83/llava/train/llava_trainer_eval.py">llava/train/llava_trainer_eval.py</a> / <a href="https://github.com/HYUNJS/STTM/blob/336bf360118b1cde3caa8e0a826f05e15ab91a83/scripts/eval/run_feat_extr.sh">scripts/eval/run_feat_extr.sh</a> / <a href="https://github.com/HYUNJS/STTM/blob/336bf360118b1cde3caa8e0a826f05e15ab91a83/scripts/eval/run_vidqa.sh">scripts/eval/run_vidqa.sh</a> / <a href="https://github.com/HYUNJS/STTM/blob/336bf360118b1cde3caa8e0a826f05e15ab91a83/llava/eval/eval_utils.py">llava/eval/eval_utils.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2609.07966v1">MetaKV</a></td>
+  <td><a href="https://github.com/MichaelWang0505/MetaKV">Code</a> · <a href="https://github.com/MichaelWang0505/MetaKV/tree/df8d56fc5f6c98ea81b31d4f5341a9add13f8d61">df8d56fc5f</a></td>
+  <td><a href="https://github.com/MichaelWang0505/MetaKV/blob/df8d56fc5f6c98ea81b31d4f5341a9add13f8d61/evaluate_metakv.ipynb">evaluate_metakv.ipynb</a> / <a href="https://github.com/MichaelWang0505/MetaKV/blob/df8d56fc5f6c98ea81b31d4f5341a9add13f8d61/metakv_train_lightgbms/01_total_latency_lightgbm_kfold.ipynb">metakv_train_lightgbms/01_total_latency_lightgbm_kfold.ipynb</a> / <a href="https://github.com/MichaelWang0505/MetaKV/blob/df8d56fc5f6c98ea81b31d4f5341a9add13f8d61/metakv_train_lightgbms/02_peak_memory_lightgbm_kfold.ipynb">metakv_train_lightgbms/02_peak_memory_lightgbm_kfold.ipynb</a> / <a href="https://github.com/MichaelWang0505/MetaKV/blob/df8d56fc5f6c98ea81b31d4f5341a9add13f8d61/metakv_train_lightgbms/03_correct_prob_lightgbm_kfold.ipynb">metakv_train_lightgbms/03_correct_prob_lightgbm_kfold.ipynb</a></td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2606.24467v1">CompressKV</a></td>
+  <td><a href="https://github.com/TUDa-HWAI/CompressKV">Code</a> · <a href="https://github.com/TUDa-HWAI/CompressKV/tree/4838455a7b0d32e130b96953a7487703d3af4ca4">4838455a7b</a></td>
+  <td><a href="https://github.com/TUDa-HWAI/CompressKV/blob/4838455a7b0d32e130b96953a7487703d3af4ca4/longbench/pred_compresskv.py">longbench/pred_compresskv.py</a> / <a href="https://github.com/TUDa-HWAI/CompressKV/blob/4838455a7b0d32e130b96953a7487703d3af4ca4/Retrieval_Head_Identification/run_semantic_retrieval_head_identification.sh">Retrieval_Head_Identification/run_semantic_retrieval_head_identification.sh</a> / <a href="https://github.com/TUDa-HWAI/CompressKV/blob/4838455a7b0d32e130b96953a7487703d3af4ca4/longbench/eval.py">longbench/eval.py</a> / <a href="https://github.com/TUDa-HWAI/CompressKV/blob/4838455a7b0d32e130b96953a7487703d3af4ca4/longbench/get_avg.py">longbench/get_avg.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2607.01520v2">KV compression risk</a></td>
+  <td><a href="https://github.com/lukashaverbeck/kv-risk">Code</a> · <a href="https://github.com/lukashaverbeck/kv-risk/tree/d0623ab0c0255f78f757ec8d00c825ccf3bde589">d0623ab0c0</a></td>
+  <td></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.122/">AVTP</a></td>
+  <td><a href="https://github.com/zry13/AVTP">Code</a> · <a href="https://github.com/zry13/AVTP/tree/12921a919a78cacef6f2cb84b12d78311bbf3156">12921a919a</a></td>
+  <td><a href="https://github.com/zry13/AVTP/blob/12921a919a78cacef6f2cb84b12d78311bbf3156/internvl/bench_eval/blink.py">internvl/bench_eval/blink.py</a> / <a href="https://github.com/zry13/AVTP/blob/12921a919a78cacef6f2cb84b12d78311bbf3156/internvl/bench_eval/mirb.py">internvl/bench_eval/mirb.py</a> / <a href="https://github.com/zry13/AVTP/blob/12921a919a78cacef6f2cb84b12d78311bbf3156/internvl/bench_eval/muirbench.py">internvl/bench_eval/muirbench.py</a> / <a href="https://github.com/zry13/AVTP/blob/12921a919a78cacef6f2cb84b12d78311bbf3156/internvl/bench_eval/nlvr2.py">internvl/bench_eval/nlvr2.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2023.emnlp-main.825/">LLMLingua</a></td>
+  <td><a href="https://github.com/microsoft/LLMLingua">Code</a> · <a href="https://github.com/microsoft/LLMLingua/tree/2c6af3f84b9a8f85d6b0903ec13dbed26b7dccf8">2c6af3f84b</a></td>
+  <td><a href="https://github.com/microsoft/LLMLingua/blob/2c6af3f84b9a8f85d6b0903ec13dbed26b7dccf8/llmlingua/prompt_compressor.py">llmlingua/prompt_compressor.py</a> / <a href="https://github.com/microsoft/LLMLingua/blob/2c6af3f84b9a8f85d6b0903ec13dbed26b7dccf8/llmlingua/utils.py">llmlingua/utils.py</a> / <a href="https://github.com/microsoft/LLMLingua/blob/2c6af3f84b9a8f85d6b0903ec13dbed26b7dccf8/llmlingua/version.py">llmlingua/version.py</a> / <a href="https://github.com/microsoft/LLMLingua/blob/2c6af3f84b9a8f85d6b0903ec13dbed26b7dccf8/setup.py">setup.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2024.acl-long.91/">LongLLMLingua</a></td>
+  <td><a href="https://github.com/microsoft/LLMLingua">Code</a> · <a href="https://github.com/microsoft/LLMLingua/tree/2c6af3f84b9a8f85d6b0903ec13dbed26b7dccf8">2c6af3f84b</a></td>
+  <td><a href="https://github.com/microsoft/LLMLingua/blob/2c6af3f84b9a8f85d6b0903ec13dbed26b7dccf8/llmlingua/prompt_compressor.py">llmlingua/prompt_compressor.py</a> / <a href="https://github.com/microsoft/LLMLingua/blob/2c6af3f84b9a8f85d6b0903ec13dbed26b7dccf8/llmlingua/utils.py">llmlingua/utils.py</a> / <a href="https://github.com/microsoft/LLMLingua/blob/2c6af3f84b9a8f85d6b0903ec13dbed26b7dccf8/llmlingua/version.py">llmlingua/version.py</a> / <a href="https://github.com/microsoft/LLMLingua/blob/2c6af3f84b9a8f85d6b0903ec13dbed26b7dccf8/setup.py">setup.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2024.findings-acl.57/">LLMLingua-2</a></td>
+  <td><a href="https://github.com/microsoft/LLMLingua">Code</a> · <a href="https://github.com/microsoft/LLMLingua/tree/2c6af3f84b9a8f85d6b0903ec13dbed26b7dccf8">2c6af3f84b</a></td>
+  <td><a href="https://github.com/microsoft/LLMLingua/blob/2c6af3f84b9a8f85d6b0903ec13dbed26b7dccf8/llmlingua/prompt_compressor.py">llmlingua/prompt_compressor.py</a> / <a href="https://github.com/microsoft/LLMLingua/blob/2c6af3f84b9a8f85d6b0903ec13dbed26b7dccf8/llmlingua/utils.py">llmlingua/utils.py</a> / <a href="https://github.com/microsoft/LLMLingua/blob/2c6af3f84b9a8f85d6b0903ec13dbed26b7dccf8/llmlingua/version.py">llmlingua/version.py</a> / <a href="https://github.com/microsoft/LLMLingua/blob/2c6af3f84b9a8f85d6b0903ec13dbed26b7dccf8/setup.py">setup.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/28ab418242603e0f7323e54185d19bde-Abstract-Conference.html">SnapKV</a></td>
+  <td><a href="https://github.com/FasterDecoding/SnapKV">Code</a> · <a href="https://github.com/FasterDecoding/SnapKV/tree/e216ddc84c5bd210378cbdbbba12ba02102aa640">e216ddc84c</a></td>
+  <td><a href="https://github.com/FasterDecoding/SnapKV/blob/e216ddc84c5bd210378cbdbbba12ba02102aa640/experiments/LongBench/eval.py">experiments/LongBench/eval.py</a> / <a href="https://github.com/FasterDecoding/SnapKV/blob/e216ddc84c5bd210378cbdbbba12ba02102aa640/experiments/LongBench/scripts/run_longbench.sh">experiments/LongBench/scripts/run_longbench.sh</a> / <a href="https://github.com/FasterDecoding/SnapKV/blob/e216ddc84c5bd210378cbdbbba12ba02102aa640/notebooks/example.ipynb">notebooks/example.ipynb</a> / <a href="https://github.com/FasterDecoding/SnapKV/blob/e216ddc84c5bd210378cbdbbba12ba02102aa640/experiments/LongBench/metrics.py">experiments/LongBench/metrics.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2606.09659">LCLM</a></td>
+  <td><a href="https://github.com/LeonLixyz/LCLM">Code</a> · <a href="https://github.com/LeonLixyz/LCLM/tree/45de65087d910c7d6e5e478e0930a716c34d4d10">45de65087d</a></td>
+  <td><a href="https://github.com/LeonLixyz/LCLM/blob/45de65087d910c7d6e5e478e0930a716c34d4d10/inference/examples/eval_ruler_niah.py">inference/examples/eval_ruler_niah.py</a> / <a href="https://github.com/LeonLixyz/LCLM/blob/45de65087d910c7d6e5e478e0930a716c34d4d10/agent/run_niah_agent.py">agent/run_niah_agent.py</a> / <a href="https://github.com/LeonLixyz/LCLM/blob/45de65087d910c7d6e5e478e0930a716c34d4d10/agent/run_niah_agent_modal.py">agent/run_niah_agent_modal.py</a> / <a href="https://github.com/LeonLixyz/LCLM/blob/45de65087d910c7d6e5e478e0930a716c34d4d10/agent/tool_eval.py">agent/tool_eval.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.2412/">Decide Early / Explain Later</a></td>
+  <td><a href="https://github.com/advin4603/LLMs-Decide-Early-And-Explain-Later">Code</a> · <a href="https://github.com/advin4603/LLMs-Decide-Early-And-Explain-Later/tree/c0beac5107f6c204729d6322fa22ae322e4a3e80">c0beac5107</a></td>
+  <td><a href="https://github.com/advin4603/LLMs-Decide-Early-And-Explain-Later/blob/c0beac5107f6c204729d6322fa22ae322e4a3e80/main.py">main.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1961/">CRISP</a></td>
+  <td><a href="https://github.com/yslanprime/CRISP">Code</a> · <a href="https://github.com/yslanprime/CRISP/tree/9e802ea9e11a58835248bcdd410c64332998cb35">9e802ea9e1</a></td>
+  <td><a href="https://github.com/yslanprime/CRISP/blob/9e802ea9e11a58835248bcdd410c64332998cb35/scripts/step2_run_greedy_search_compression.sh">scripts/step2_run_greedy_search_compression.sh</a> / <a href="https://github.com/yslanprime/CRISP/blob/9e802ea9e11a58835248bcdd410c64332998cb35/scripts/step3_run_output_refinement.sh">scripts/step3_run_output_refinement.sh</a> / <a href="https://github.com/yslanprime/CRISP/blob/9e802ea9e11a58835248bcdd410c64332998cb35/utils/filter_train_dataset.py">utils/filter_train_dataset.py</a> / <a href="https://github.com/yslanprime/CRISP/blob/9e802ea9e11a58835248bcdd410c64332998cb35/attention_plot/attention_analysis.py">attention_plot/attention_analysis.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1231/">NEAT</a></td>
+  <td><a href="https://github.com/KpKqwq/Early_Exist_Circuit">Code</a> · <a href="https://github.com/KpKqwq/Early_Exist_Circuit/tree/4727fffe635b4e9dbe869139071c81a59c5e6562">4727fffe63</a></td>
+  <td><a href="https://github.com/KpKqwq/Early_Exist_Circuit/blob/4727fffe635b4e9dbe869139071c81a59c5e6562/identify_neurons.py">identify_neurons.py</a> / <a href="https://github.com/KpKqwq/Early_Exist_Circuit/blob/4727fffe635b4e9dbe869139071c81a59c5e6562/neuro_early_generate.py">neuro_early_generate.py</a> / <a href="https://github.com/KpKqwq/Early_Exist_Circuit/blob/4727fffe635b4e9dbe869139071c81a59c5e6562/utils/neuro_identify_utils.py">utils/neuro_identify_utils.py</a> / <a href="https://github.com/KpKqwq/Early_Exist_Circuit/blob/4727fffe635b4e9dbe869139071c81a59c5e6562/utils/neuron_utils.py">utils/neuron_utils.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.1856/">TLDR</a></td>
+  <td><a href="https://github.com/zzli2022/TLDR">Code</a> · <a href="https://github.com/zzli2022/TLDR/tree/a46088860b18271aa77dacc98877121f4343755e">a46088860b</a></td>
+  <td><a href="https://github.com/zzli2022/TLDR/blob/a46088860b18271aa77dacc98877121f4343755e/analysis_checkpoint_on_dev.py">analysis_checkpoint_on_dev.py</a> / <a href="https://github.com/zzli2022/TLDR/blob/a46088860b18271aa77dacc98877121f4343755e/merge_lora.py">merge_lora.py</a> / <a href="https://github.com/zzli2022/TLDR/blob/a46088860b18271aa77dacc98877121f4343755e/setup.py">setup.py</a> / <a href="https://github.com/zzli2022/TLDR/blob/a46088860b18271aa77dacc98877121f4343755e/src/eval.py">src/eval.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.165/">ADaPT</a></td>
+  <td><a href="https://github.com/SpongeBob-0715/ADaPT_Token_Level_Decoupling">Code</a> · <a href="https://github.com/SpongeBob-0715/ADaPT_Token_Level_Decoupling/tree/e1f33a6ba9635446448c5e40c29142c26b09cb14">e1f33a6ba9</a></td>
+  <td><a href="https://github.com/SpongeBob-0715/ADaPT_Token_Level_Decoupling/blob/e1f33a6ba9635446448c5e40c29142c26b09cb14/verl/trainer/main.py">verl/trainer/main.py</a> / <a href="https://github.com/SpongeBob-0715/ADaPT_Token_Level_Decoupling/blob/e1f33a6ba9635446448c5e40c29142c26b09cb14/examples/adapt_train.sh">examples/adapt_train.sh</a> / <a href="https://github.com/SpongeBob-0715/ADaPT_Token_Level_Decoupling/blob/e1f33a6ba9635446448c5e40c29142c26b09cb14/verl/trainer/__init__.py">verl/trainer/<strong>init</strong>.py</a> / <a href="https://github.com/SpongeBob-0715/ADaPT_Token_Level_Decoupling/blob/e1f33a6ba9635446448c5e40c29142c26b09cb14/verl/trainer/config.py">verl/trainer/config.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.94/">Step Pruner</a></td>
+  <td><a href="https://github.com/Guncuke/StepPruner">Code</a> · <a href="https://github.com/Guncuke/StepPruner/tree/14a7a56f69256488d2366237247756335ebc9481">14a7a56f69</a></td>
+  <td><a href="https://github.com/Guncuke/StepPruner/blob/14a7a56f69256488d2366237247756335ebc9481/verl/verl/workers/reward_manager/naive.py">verl/verl/workers/reward_manager/naive.py</a> / <a href="https://github.com/Guncuke/StepPruner/blob/14a7a56f69256488d2366237247756335ebc9481/deepscaler/globals.py">deepscaler/globals.py</a> / <a href="https://github.com/Guncuke/StepPruner/blob/14a7a56f69256488d2366237247756335ebc9481/deepscaler/system_prompts.py">deepscaler/system_prompts.py</a> / <a href="https://github.com/Guncuke/StepPruner/blob/14a7a56f69256488d2366237247756335ebc9481/deepscaler/utils.py">deepscaler/utils.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.385/">EntropyPrune</a></td>
+  <td><a href="https://github.com/YahongWang1/EntropyPrune">Code</a> · <a href="https://github.com/YahongWang1/EntropyPrune/tree/1f41a993cfc7cb7de97e06364bb6f045585f7537">1f41a993cf</a></td>
+  <td><a href="https://github.com/YahongWang1/EntropyPrune/blob/1f41a993cfc7cb7de97e06364bb6f045585f7537/llava/constants.py">llava/constants.py</a> / <a href="https://github.com/YahongWang1/EntropyPrune/blob/1f41a993cfc7cb7de97e06364bb6f045585f7537/llava/conversation.py">llava/conversation.py</a> / <a href="https://github.com/YahongWang1/EntropyPrune/blob/1f41a993cfc7cb7de97e06364bb6f045585f7537/llava/mm_utils.py">llava/mm_utils.py</a> / <a href="https://github.com/YahongWang1/EntropyPrune/blob/1f41a993cfc7cb7de97e06364bb6f045585f7537/llava/utils.py">llava/utils.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.219/">VIG</a></td>
+  <td><a href="https://github.com/chaser682/vig">Code</a> · <a href="https://github.com/chaser682/vig/tree/8cbd6cc76a937546b0d455a8fea0ea02cc95e58e">8cbd6cc76a</a></td>
+  <td><a href="https://github.com/chaser682/vig/blob/8cbd6cc76a937546b0d455a8fea0ea02cc95e58e/eval/eval_api_judge.py">eval/eval_api_judge.py</a> / <a href="https://github.com/chaser682/vig/blob/8cbd6cc76a937546b0d455a8fea0ea02cc95e58e/eval/eval_benchmarks.py">eval/eval_benchmarks.py</a> / <a href="https://github.com/chaser682/vig/blob/8cbd6cc76a937546b0d455a8fea0ea02cc95e58e/eval/eval_dynamath.py">eval/eval_dynamath.py</a> / <a href="https://github.com/chaser682/vig/blob/8cbd6cc76a937546b0d455a8fea0ea02cc95e58e/eval/eval_geo3k.py">eval/eval_geo3k.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2611.11319">VerKV</a></td>
+  <td><a href="https://github.com/epsilon-prime/verifiedKV">Code</a> · <a href="https://github.com/epsilon-prime/verifiedKV/tree/25aecde92f076dca244b5a82317e29d1b966f4b1">25aecde92f</a></td>
+  <td><a href="https://github.com/epsilon-prime/verifiedKV/blob/25aecde92f076dca244b5a82317e29d1b966f4b1/evaluation/__init__.py">evaluation/<strong>init</strong>.py</a> / <a href="https://github.com/epsilon-prime/verifiedKV/blob/25aecde92f076dca244b5a82317e29d1b966f4b1/evaluation/evaluate.py">evaluation/evaluate.py</a> / <a href="https://github.com/epsilon-prime/verifiedKV/blob/25aecde92f076dca244b5a82317e29d1b966f4b1/evaluation/evaluate.sh">evaluation/evaluate.sh</a> / <a href="https://github.com/epsilon-prime/verifiedKV/blob/25aecde92f076dca244b5a82317e29d1b966f4b1/evaluation/evaluate_registry.py">evaluation/evaluate_registry.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.83/">LongSpec</a></td>
+  <td><a href="https://github.com/sail-sg/LongSpec">Code</a> · <a href="https://github.com/sail-sg/LongSpec/tree/15e499898f40f6891c08828d0bf2bd9ecdf9c08a">15e499898f</a></td>
+  <td><a href="https://github.com/sail-sg/LongSpec/blob/15e499898f40f6891c08828d0bf2bd9ecdf9c08a/longspec/train/general_util/average_meter.py">longspec/train/general_util/average_meter.py</a> / <a href="https://github.com/sail-sg/LongSpec/blob/15e499898f40f6891c08828d0bf2bd9ecdf9c08a/longspec/train/general_util/evaluator.py">longspec/train/general_util/evaluator.py</a> / <a href="https://github.com/sail-sg/LongSpec/blob/15e499898f40f6891c08828d0bf2bd9ecdf9c08a/longspec/train/data/deepseek_math_utils/eval_script.py">longspec/train/data/deepseek_math_utils/eval_script.py</a> / <a href="https://github.com/sail-sg/LongSpec/blob/15e499898f40f6891c08828d0bf2bd9ecdf9c08a/longspec/train/data/deepseek_math_utils/eval_utils.py">longspec/train/data/deepseek_math_utils/eval_utils.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.2153/">SpecExtend</a></td>
+  <td><a href="https://github.com/jycha98/SpecExtend">Code</a> · <a href="https://github.com/jycha98/SpecExtend/tree/a307ace6960a8bcf39f919b2d8fdcac587fa444a">a307ace696</a></td>
+  <td><a href="https://github.com/jycha98/SpecExtend/blob/a307ace6960a8bcf39f919b2d8fdcac587fa444a/specextend/eval_classic.py">specextend/eval_classic.py</a> / <a href="https://github.com/jycha98/SpecExtend/blob/a307ace6960a8bcf39f919b2d8fdcac587fa444a/specextend/eval_eagle.py">specextend/eval_eagle.py</a> / <a href="https://github.com/jycha98/SpecExtend/blob/a307ace6960a8bcf39f919b2d8fdcac587fa444a/specextend/run_classic.py">specextend/run_classic.py</a> / <a href="https://github.com/jycha98/SpecExtend/blob/a307ace6960a8bcf39f919b2d8fdcac587fa444a/specextend/run_eagle.py">specextend/run_eagle.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.195/">VTC-Bench</a></td>
+  <td><a href="https://github.com/Chenfei-Liao/VTC-Bench">Code</a> · <a href="https://github.com/Chenfei-Liao/VTC-Bench/tree/983e443ebb41fac8db19829499fe388c87885b58">983e443ebb</a></td>
+  <td><a href="https://github.com/Chenfei-Liao/VTC-Bench/blob/983e443ebb41fac8db19829499fe388c87885b58/external/DART/Qwen2-VL/transformers/examples/research_projects/rag-end2end-retriever/eval_rag.py">external/DART/Qwen2-VL/transformers/examples/research_projects/rag-end2end-retriever/eval_rag.py</a> / <a href="https://github.com/Chenfei-Liao/VTC-Bench/blob/983e443ebb41fac8db19829499fe388c87885b58/external/DART/Qwen2-VL/transformers/src/transformers/models/rag/retrieval_rag.py">external/DART/Qwen2-VL/transformers/src/transformers/models/rag/retrieval_rag.py</a> / <a href="https://github.com/Chenfei-Liao/VTC-Bench/blob/983e443ebb41fac8db19829499fe388c87885b58/external/DART/llava/eval/run_llava.py">external/DART/llava/eval/run_llava.py</a> / <a href="https://github.com/Chenfei-Liao/VTC-Bench/blob/983e443ebb41fac8db19829499fe388c87885b58/external/DART/lmms-eval/lmms_eval/__main__.py">external/DART/lmms-eval/lmms_eval/<strong>main</strong>.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.19/">K-Token Merging</a></td>
+  <td><a href="https://github.com/shsjxzh/K-Token-Merging">Code</a> · <a href="https://github.com/shsjxzh/K-Token-Merging/tree/7b2db12cf5dcd3cc80236adae4bec3e7285a6d67">7b2db12cf5</a></td>
+  <td><a href="https://github.com/shsjxzh/K-Token-Merging/blob/7b2db12cf5dcd3cc80236adae4bec3e7285a6d67/src/k_token_merging/compression.py">src/k_token_merging/compression.py</a> / <a href="https://github.com/shsjxzh/K-Token-Merging/blob/7b2db12cf5dcd3cc80236adae4bec3e7285a6d67/src/k_token_merging/encoder.py">src/k_token_merging/encoder.py</a> / <a href="https://github.com/shsjxzh/K-Token-Merging/blob/7b2db12cf5dcd3cc80236adae4bec3e7285a6d67/src/k_token_merging/modeling.py">src/k_token_merging/modeling.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.1857/">AnySearch</a></td>
+  <td><a href="https://github.com/xwsun01/AnySearch">Code</a> · <a href="https://github.com/xwsun01/AnySearch/tree/e840c6fc3c3136594ed73baafd276f9044e043ae">e840c6fc3c</a></td>
+  <td><a href="https://github.com/xwsun01/AnySearch/blob/e840c6fc3c3136594ed73baafd276f9044e043ae/examples/anysearch/retrieval/__init__.py">examples/anysearch/retrieval/<strong>init</strong>.py</a> / <a href="https://github.com/xwsun01/AnySearch/blob/e840c6fc3c3136594ed73baafd276f9044e043ae/examples/anysearch/retrieval/client.py">examples/anysearch/retrieval/client.py</a> / <a href="https://github.com/xwsun01/AnySearch/blob/e840c6fc3c3136594ed73baafd276f9044e043ae/examples/anysearch/retrieval/health.py">examples/anysearch/retrieval/health.py</a> / <a href="https://github.com/xwsun01/AnySearch/blob/e840c6fc3c3136594ed73baafd276f9044e043ae/examples/anysearch/scripts/run_eval.sh">examples/anysearch/scripts/run_eval.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://doi.org/10.1145/3832149">AttnCompress</a></td>
+  <td><a href="https://github.com/ZZR0/AttnCompress">Code</a> · <a href="https://github.com/ZZR0/AttnCompress/tree/30c7abe38ded63ff301022824aba3970a12773d8">30c7abe38d</a></td>
+  <td><a href="https://github.com/ZZR0/AttnCompress/blob/30c7abe38ded63ff301022824aba3970a12773d8/code/attn_compress/attn_compress_service.py">code/attn_compress/attn_compress_service.py</a> / <a href="https://github.com/ZZR0/AttnCompress/blob/30c7abe38ded63ff301022824aba3970a12773d8/code/trae_agent/agents/traj_analyzer.py">code/trae_agent/agents/traj_analyzer.py</a> / <a href="https://github.com/ZZR0/AttnCompress/blob/30c7abe38ded63ff301022824aba3970a12773d8/result/analysis.py">result/analysis.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2610.07729">Foveated Compression</a></td>
+  <td><a href="https://github.com/Donghyun99/Foveated-Compression">Code</a> · <a href="https://github.com/Donghyun99/Foveated-Compression/tree/d3feaa6701f8b4ab815e8fcbc81f2bcfc28bc1c6">d3feaa6701</a></td>
+  <td><a href="https://github.com/Donghyun99/Foveated-Compression/blob/d3feaa6701f8b4ab815e8fcbc81f2bcfc28bc1c6/evaluation/__init__.py">evaluation/<strong>init</strong>.py</a> / <a href="https://github.com/Donghyun99/Foveated-Compression/blob/d3feaa6701f8b4ab815e8fcbc81f2bcfc28bc1c6/evaluation/evaluate.py">evaluation/evaluate.py</a> / <a href="https://github.com/Donghyun99/Foveated-Compression/blob/d3feaa6701f8b4ab815e8fcbc81f2bcfc28bc1c6/evaluation/interventions.py">evaluation/interventions.py</a> / <a href="https://github.com/Donghyun99/Foveated-Compression/blob/d3feaa6701f8b4ab815e8fcbc81f2bcfc28bc1c6/evaluation/metrics.py">evaluation/metrics.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2609.38795">ALR + IRA</a></td>
+  <td><a href="https://github.com/js-lee-AI/ALR-IRA">Code</a> · <a href="https://github.com/js-lee-AI/ALR-IRA/tree/ac34555c230e54c0365779bed5617ed3e2ad0be0">ac34555c23</a></td>
+  <td><a href="https://github.com/js-lee-AI/ALR-IRA/blob/ac34555c230e54c0365779bed5617ed3e2ad0be0/alr_ira/anchors.py">alr_ira/anchors.py</a> / <a href="https://github.com/js-lee-AI/ALR-IRA/blob/ac34555c230e54c0365779bed5617ed3e2ad0be0/alr_ira/cli.py">alr_ira/cli.py</a> / <a href="https://github.com/js-lee-AI/ALR-IRA/blob/ac34555c230e54c0365779bed5617ed3e2ad0be0/alr_ira/labels.py">alr_ira/labels.py</a> / <a href="https://github.com/js-lee-AI/ALR-IRA/blob/ac34555c230e54c0365779bed5617ed3e2ad0be0/alr_ira/loss.py">alr_ira/loss.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Li_TransPrune_Token_Transition_Pruning_for_Efficient_Large_Vision-Language_Model_CVPR_2026_paper.html">TransPrune</a></td>
+  <td><a href="https://github.com/liaolea/TransPrune">Code</a> · <a href="https://github.com/liaolea/TransPrune/tree/c9e8284f5808f7692c40590ffc99537e9220a01d">c9e8284f58</a></td>
+  <td><a href="https://github.com/liaolea/TransPrune/blob/c9e8284f5808f7692c40590ffc99537e9220a01d/llava/eval/run_llava.py">llava/eval/run_llava.py</a> / <a href="https://github.com/liaolea/TransPrune/blob/c9e8284f5808f7692c40590ffc99537e9220a01d/scripts/convert_gqa_for_eval.py">scripts/convert_gqa_for_eval.py</a> / <a href="https://github.com/liaolea/TransPrune/blob/c9e8284f5808f7692c40590ffc99537e9220a01d/scripts/convert_mmvet_for_eval.py">scripts/convert_mmvet_for_eval.py</a> / <a href="https://github.com/liaolea/TransPrune/blob/c9e8284f5808f7692c40590ffc99537e9220a01d/scripts/pretrain.sh">scripts/pretrain.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2611.13675">OpticalRAG</a></td>
+  <td><a href="https://github.com/brighterr/OpticalRAG">Code</a> · <a href="https://github.com/brighterr/OpticalRAG/tree/5db2dc64b5b57914860669eb0140073ef36f33d0">5db2dc64b5</a></td>
+  <td><a href="https://github.com/brighterr/OpticalRAG/blob/5db2dc64b5b57914860669eb0140073ef36f33d0/src/offline_retrieval.py">src/offline_retrieval.py</a> / <a href="https://github.com/brighterr/OpticalRAG/blob/5db2dc64b5b57914860669eb0140073ef36f33d0/scripts/eval_longbench.py">scripts/eval_longbench.py</a> / <a href="https://github.com/brighterr/OpticalRAG/blob/5db2dc64b5b57914860669eb0140073ef36f33d0/scripts/run_pipeline.py">scripts/run_pipeline.py</a> / <a href="https://github.com/brighterr/OpticalRAG/blob/5db2dc64b5b57914860669eb0140073ef36f33d0/src/eval.py">src/eval.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://arxiv.org/abs/2611.39519">SOC</a></td>
+  <td><a href="https://github.com/jerryliang24/Simple-Omni-Compression">Code</a> · <a href="https://github.com/jerryliang24/Simple-Omni-Compression/tree/d5ac0376fc4267da1521f29b997b5d905bb51755">d5ac0376fc</a></td>
+  <td><a href="https://github.com/jerryliang24/Simple-Omni-Compression/blob/d5ac0376fc4267da1521f29b997b5d905bb51755/methods/soc.py">methods/soc.py</a> / <a href="https://github.com/jerryliang24/Simple-Omni-Compression/blob/d5ac0376fc4267da1521f29b997b5d905bb51755/run_SOC.py">run_SOC.py</a> / <a href="https://github.com/jerryliang24/Simple-Omni-Compression/blob/d5ac0376fc4267da1521f29b997b5d905bb51755/download.py">download.py</a> / <a href="https://github.com/jerryliang24/Simple-Omni-Compression/blob/d5ac0376fc4267da1521f29b997b5d905bb51755/profiling.py">profiling.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.1811/">REAL</a></td>
+  <td><a href="https://github.com/yonseicasl/REAL">Code</a> · <a href="https://github.com/yonseicasl/REAL/tree/2922c41fe1d70fb1ac0e76c7329d821cbebcfee8">2922c41fe1</a></td>
+  <td><a href="https://github.com/yonseicasl/REAL/blob/2922c41fe1d70fb1ac0e76c7329d821cbebcfee8/InfKV_eval.py">InfKV_eval.py</a> / <a href="https://github.com/yonseicasl/REAL/blob/2922c41fe1d70fb1ac0e76c7329d821cbebcfee8/head_base.sh">head_base.sh</a> / <a href="https://github.com/yonseicasl/REAL/blob/2922c41fe1d70fb1ac0e76c7329d821cbebcfee8/metrics.py">metrics.py</a> / <a href="https://github.com/yonseicasl/REAL/blob/2922c41fe1d70fb1ac0e76c7329d821cbebcfee8/needle_base.sh">needle_base.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1610/">FastKV</a></td>
+  <td><a href="https://github.com/dongwonjo/FastKV">Code</a> · <a href="https://github.com/dongwonjo/FastKV/tree/08a9c2a46668ab931e5a8fda3ab8e6a15db8c0b8">08a9c2a466</a></td>
+  <td><a href="https://github.com/dongwonjo/FastKV/blob/08a9c2a46668ab931e5a8fda3ab8e6a15db8c0b8/scripts/eval_e2e.sh">scripts/eval_e2e.sh</a> / <a href="https://github.com/dongwonjo/FastKV/blob/08a9c2a46668ab931e5a8fda3ab8e6a15db8c0b8/baselines/monkeypatch.py">baselines/monkeypatch.py</a> / <a href="https://github.com/dongwonjo/FastKV/blob/08a9c2a46668ab931e5a8fda3ab8e6a15db8c0b8/benchmark/e2e.py">benchmark/e2e.py</a> / <a href="https://github.com/dongwonjo/FastKV/blob/08a9c2a46668ab931e5a8fda3ab8e6a15db8c0b8/benchmark/prefill.py">benchmark/prefill.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.696/">BRIEF-Pro</a></td>
+  <td><a href="https://github.com/JasonForJoy/BRIEF">Code</a> · <a href="https://github.com/JasonForJoy/BRIEF/tree/077943328a555f49925ac1d459e00ed229bc63b9">077943328a</a></td>
+  <td><a href="https://github.com/JasonForJoy/BRIEF/blob/077943328a555f49925ac1d459e00ed229bc63b9/BRIEF-Pro/train/Axolotl/inference_scripts/test_pipe_noCompress_testLVEval_UserControl.sh">BRIEF-Pro/train/Axolotl/inference_scripts/test_pipe_noCompress_testLVEval_UserControl.sh</a> / <a href="https://github.com/JasonForJoy/BRIEF/blob/077943328a555f49925ac1d459e00ed229bc63b9/BRIEF-Pro/train/Axolotl/inference_scripts/test_pipe_testLVEval_UserControl.sh">BRIEF-Pro/train/Axolotl/inference_scripts/test_pipe_testLVEval_UserControl.sh</a> / <a href="https://github.com/JasonForJoy/BRIEF/blob/077943328a555f49925ac1d459e00ed229bc63b9/BRIEF-Pro/train/Axolotl/inference_scripts/vllm_compression_longbench_testLVEval_UserControl.py">BRIEF-Pro/train/Axolotl/inference_scripts/vllm_compression_longbench_testLVEval_UserControl.py</a> / <a href="https://github.com/JasonForJoy/BRIEF/blob/077943328a555f49925ac1d459e00ed229bc63b9/BRIEF-Pro/train/Axolotl/inference_scripts/count.sh">BRIEF-Pro/train/Axolotl/inference_scripts/count.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/ae8d4084f418bb51575c2ca6c658a05b-Abstract-Conference.html">Plan-and-Budget</a></td>
+  <td><a href="https://github.com/junhongmit/P-and-B">Code</a> · <a href="https://github.com/junhongmit/P-and-B/tree/2ca2d90c6d3d630ec2b11cc22e0f56751f7f2b7e">2ca2d90c6d</a></td>
+  <td><a href="https://github.com/junhongmit/P-and-B/blob/2ca2d90c6d3d630ec2b11cc22e0f56751f7f2b7e/inference/_0_vanilla_model.py">inference/_0_vanilla_model.py</a> / <a href="https://github.com/junhongmit/P-and-B/blob/2ca2d90c6d3d630ec2b11cc22e0f56751f7f2b7e/inference/_1_planned_model.py">inference/_1_planned_model.py</a> / <a href="https://github.com/junhongmit/P-and-B/blob/2ca2d90c6d3d630ec2b11cc22e0f56751f7f2b7e/inference/_2_global_budget_model.py">inference/_2_global_budget_model.py</a> / <a href="https://github.com/junhongmit/P-and-B/blob/2ca2d90c6d3d630ec2b11cc22e0f56751f7f2b7e/inference/_3_planned_global_model.py">inference/_3_planned_global_model.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/746222c1871d3fa7a94bdacabc34e26c-Abstract-Conference.html">LookaheadKV</a></td>
+  <td><a href="https://github.com/SamsungLabs/LookaheadKV">Code</a> · <a href="https://github.com/SamsungLabs/LookaheadKV/tree/27a69fdd4c1f3991da42e64049dff267274e4c6d">27a69fdd4c</a></td>
+  <td><a href="https://github.com/SamsungLabs/LookaheadKV/blob/27a69fdd4c1f3991da42e64049dff267274e4c6d/eval_longbench.py">eval_longbench.py</a> / <a href="https://github.com/SamsungLabs/LookaheadKV/blob/27a69fdd4c1f3991da42e64049dff267274e4c6d/eval_ruler.py">eval_ruler.py</a> / <a href="https://github.com/SamsungLabs/LookaheadKV/blob/27a69fdd4c1f3991da42e64049dff267274e4c6d/metrics.py">metrics.py</a> / <a href="https://github.com/SamsungLabs/LookaheadKV/blob/27a69fdd4c1f3991da42e64049dff267274e4c6d/run_longbench.py">run_longbench.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/zhang26iv.html">RACER</a></td>
+  <td><a href="https://github.com/onepounchman/RACER">Code</a> · <a href="https://github.com/onepounchman/RACER/tree/9d80eccb5cae14684e372bce35929c6c8a13cead">9d80eccb5c</a></td>
+  <td><a href="https://github.com/onepounchman/RACER/blob/9d80eccb5cae14684e372bce35929c6c8a13cead/racer/policy.py">racer/policy.py</a> / <a href="https://github.com/onepounchman/RACER/blob/9d80eccb5cae14684e372bce35929c6c8a13cead/racer/dataset.py">racer/dataset.py</a> / <a href="https://github.com/onepounchman/RACER/blob/9d80eccb5cae14684e372bce35929c6c8a13cead/racer/trainer.py">racer/trainer.py</a> / <a href="https://github.com/onepounchman/RACER/blob/9d80eccb5cae14684e372bce35929c6c8a13cead/racer/utils.py">racer/utils.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/03e81b3bdb6c0a61093defd319d12203-Abstract-Conference.html">LT Signals</a></td>
+  <td><a href="https://github.com/martinagvilas/LT-signals">Code</a> · <a href="https://github.com/martinagvilas/LT-signals/tree/a8d4ceb2d47eca5d0040b5bb1da8a2a27422216a">a8d4ceb2d4</a></td>
+  <td><a href="https://github.com/martinagvilas/LT-signals/blob/a8d4ceb2d47eca5d0040b5bb1da8a2a27422216a/src/internal_representations/compute_step_vectors.py">src/internal_representations/compute_step_vectors.py</a> / <a href="https://github.com/martinagvilas/LT-signals/blob/a8d4ceb2d47eca5d0040b5bb1da8a2a27422216a/setup.py">setup.py</a> / <a href="https://github.com/martinagvilas/LT-signals/blob/a8d4ceb2d47eca5d0040b5bb1da8a2a27422216a/src/post_utils.py">src/post_utils.py</a> / <a href="https://github.com/martinagvilas/LT-signals/blob/a8d4ceb2d47eca5d0040b5bb1da8a2a27422216a/src/pre_utils.py">src/pre_utils.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Wang_When_Token_Pruning_is_Worse_than_Random_Understanding_Visual_Token_CVPR_2026_paper.html">Information Horizon</a></td>
+  <td><a href="https://github.com/YahongWang1/Information-Horizon">Code</a> · <a href="https://github.com/YahongWang1/Information-Horizon/tree/75909b2936a13d7214e83514f0bc0cb9cc91139e">75909b2936</a></td>
+  <td><a href="https://github.com/YahongWang1/Information-Horizon/blob/75909b2936a13d7214e83514f0bc0cb9cc91139e/llava/constants.py">llava/constants.py</a> / <a href="https://github.com/YahongWang1/Information-Horizon/blob/75909b2936a13d7214e83514f0bc0cb9cc91139e/llava/conversation.py">llava/conversation.py</a> / <a href="https://github.com/YahongWang1/Information-Horizon/blob/75909b2936a13d7214e83514f0bc0cb9cc91139e/llava/mm_utils.py">llava/mm_utils.py</a> / <a href="https://github.com/YahongWang1/Information-Horizon/blob/75909b2936a13d7214e83514f0bc0cb9cc91139e/llava/utils.py">llava/utils.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Li_Geometry-Guided_3D_Visual_Token_Pruning_for_Video-Language_Models_CVPR_2026_paper.html">Geo3DPruner</a></td>
+  <td><a href="https://github.com/homothetic/Geo3DPruner">Code</a> · <a href="https://github.com/homothetic/Geo3DPruner/tree/5eaa87d97ed6df5ef36be06fdcc895f9b2b0a3b3">5eaa87d97e</a></td>
+  <td><a href="https://github.com/homothetic/Geo3DPruner/blob/5eaa87d97ed6df5ef36be06fdcc895f9b2b0a3b3/README.md">README.md</a></td>
+</tr>
+<tr>
+  <td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Singh_DUET-VLM_Dual_stage_Unified_Efficient_Token_reduction_for_VLM_Training_CVPR_2026_paper.html">DUET-VLM</a></td>
+  <td><a href="https://github.com/AMD-AGI/DUET-VLM">Code</a> · <a href="https://github.com/AMD-AGI/DUET-VLM/tree/cd69e489f39a2a51e3b278a470dc8dc32c00e0fb">cd69e489f3</a></td>
+  <td><a href="https://github.com/AMD-AGI/DUET-VLM/blob/cd69e489f39a2a51e3b278a470dc8dc32c00e0fb/videollava/eval/video/run_inference_benchmark_consistency.py">videollava/eval/video/run_inference_benchmark_consistency.py</a> / <a href="https://github.com/AMD-AGI/DUET-VLM/blob/cd69e489f39a2a51e3b278a470dc8dc32c00e0fb/videollava/eval/video/run_inference_benchmark_general.py">videollava/eval/video/run_inference_benchmark_general.py</a> / <a href="https://github.com/AMD-AGI/DUET-VLM/blob/cd69e489f39a2a51e3b278a470dc8dc32c00e0fb/videollava/eval/video/run_inference_video_qa.py">videollava/eval/video/run_inference_video_qa.py</a> / <a href="https://github.com/AMD-AGI/DUET-VLM/blob/cd69e489f39a2a51e3b278a470dc8dc32c00e0fb/videollava/eval/video/run_inference_video_qa_act.py">videollava/eval/video/run_inference_video_qa_act.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://openaccess.thecvf.com/content/CVPR2026F/html/Ju_ForestPrune_High-ratio_Visual_Token_Compression_for_Video_Multimodal_Large_Language_CVPRF_2026_paper.html">ForestPrune</a></td>
+  <td><a href="https://github.com/luminousllsa/ForestPrune">Code</a> · <a href="https://github.com/luminousllsa/ForestPrune/tree/a01b286e25af50a6d1dd37dc0b99a981add11695">a01b286e25</a></td>
+  <td><a href="https://github.com/luminousllsa/ForestPrune/blob/a01b286e25af50a6d1dd37dc0b99a981add11695/llava/constants.py">llava/constants.py</a> / <a href="https://github.com/luminousllsa/ForestPrune/blob/a01b286e25af50a6d1dd37dc0b99a981add11695/llava/conversation.py">llava/conversation.py</a> / <a href="https://github.com/luminousllsa/ForestPrune/blob/a01b286e25af50a6d1dd37dc0b99a981add11695/llava/mm_utils.py">llava/mm_utils.py</a> / <a href="https://github.com/luminousllsa/ForestPrune/blob/a01b286e25af50a6d1dd37dc0b99a981add11695/llava/utils.py">llava/utils.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-industry.154/">TRS</a></td>
+  <td><a href="https://github.com/stallone0000/Reasoning-Skill">Code</a> · <a href="https://github.com/stallone0000/Reasoning-Skill/tree/d9a3650d23c6fa42bfbf3da84c47fe0bffb2d3aa">d9a3650d23</a></td>
+  <td><a href="https://github.com/stallone0000/Reasoning-Skill/blob/d9a3650d23c6fa42bfbf3da84c47fe0bffb2d3aa/coding/experience_rag/retrieval.py">coding/experience_rag/retrieval.py</a> / <a href="https://github.com/stallone0000/Reasoning-Skill/blob/d9a3650d23c6fa42bfbf3da84c47fe0bffb2d3aa/coding/experience_rag/run_all_experiments.sh">coding/experience_rag/run_all_experiments.sh</a> / <a href="https://github.com/stallone0000/Reasoning-Skill/blob/d9a3650d23c6fa42bfbf3da84c47fe0bffb2d3aa/coding/experience_rag/step4_inference_and_judge.py">coding/experience_rag/step4_inference_and_judge.py</a> / <a href="https://github.com/stallone0000/Reasoning-Skill/blob/d9a3650d23c6fa42bfbf3da84c47fe0bffb2d3aa/coding/experience_rag/step4b_inference_v2.py">coding/experience_rag/step4b_inference_v2.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/08fe50bf209c57eecf0804f9f9ed639f-Abstract-Conference.html">ARLCP</a></td>
+  <td><a href="https://github.com/ZeweiYu1/ARLCP">Code</a> · <a href="https://github.com/ZeweiYu1/ARLCP/tree/0aa996ee6f1900d0aa772498d1c125af7345398f">0aa996ee6f</a></td>
+  <td><a href="https://github.com/ZeweiYu1/ARLCP/blob/0aa996ee6f1900d0aa772498d1c125af7345398f/scripts/model_merger.py">scripts/model_merger.py</a> / <a href="https://github.com/ZeweiYu1/ARLCP/blob/0aa996ee6f1900d0aa772498d1c125af7345398f/scripts/run_ARLCP_1.5b.sh">scripts/run_ARLCP_1.5b.sh</a> / <a href="https://github.com/ZeweiYu1/ARLCP/blob/0aa996ee6f1900d0aa772498d1c125af7345398f/scripts/run_ARLCP_7b.sh">scripts/run_ARLCP_7b.sh</a> / <a href="https://github.com/ZeweiYu1/ARLCP/blob/0aa996ee6f1900d0aa772498d1c125af7345398f/scripts/run_eval.sh">scripts/run_eval.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/gao26a.html">EntroKV</a></td>
+  <td><a href="https://github.com/Taylor-Gavel/EntroKV">Code</a></td>
+  <td></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1183/">LKV</a></td>
+  <td><a href="https://github.com/enszhou/LKV">Code</a></td>
+  <td></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.2009/">SAT</a></td>
+  <td><a href="https://github.com/byxw13/SAT_Code">Code</a> · <a href="https://github.com/byxw13/SAT_Code/tree/88a6c3e864948099afe3097c4fa8c2c33eb60224">88a6c3e864</a></td>
+  <td><a href="https://github.com/byxw13/SAT_Code/blob/88a6c3e864948099afe3097c4fa8c2c33eb60224/evaluate_r_detector_outputs.py">evaluate_r_detector_outputs.py</a> / <a href="https://github.com/byxw13/SAT_Code/blob/88a6c3e864948099afe3097c4fa8c2c33eb60224/extract_item_done_data.py">extract_item_done_data.py</a> / <a href="https://github.com/byxw13/SAT_Code/blob/88a6c3e864948099afe3097c4fa8c2c33eb60224/run_think_control_V5_llama.py">run_think_control_V5_llama.py</a> / <a href="https://github.com/byxw13/SAT_Code/blob/88a6c3e864948099afe3097c4fa8c2c33eb60224/run_think_control_V5_qwen3.py">run_think_control_V5_qwen3.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.eacl-short.43/">Confidence Leaps</a></td>
+  <td><a href="https://github.com/tikhonovpavel/confidence-leaps-in-llm">Code</a> · <a href="https://github.com/tikhonovpavel/confidence-leaps-in-llm/tree/4369a3bcf8cef8e350780625cefd1327da150e27">4369a3bcf8</a></td>
+  <td><a href="https://github.com/tikhonovpavel/confidence-leaps-in-llm/blob/4369a3bcf8cef8e350780625cefd1327da150e27/analyze_accuracy_vs_length.py">analyze_accuracy_vs_length.py</a> / <a href="https://github.com/tikhonovpavel/confidence-leaps-in-llm/blob/4369a3bcf8cef8e350780625cefd1327da150e27/analyze_chunk_statistics.py">analyze_chunk_statistics.py</a> / <a href="https://github.com/tikhonovpavel/confidence-leaps-in-llm/blob/4369a3bcf8cef8e350780625cefd1327da150e27/gpqa_dataset.py">gpqa_dataset.py</a> / <a href="https://github.com/tikhonovpavel/confidence-leaps-in-llm/blob/4369a3bcf8cef8e350780625cefd1327da150e27/logiqa_dataset.py">logiqa_dataset.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.1248/">Interlat</a></td>
+  <td><a href="https://github.com/XiaoDu-flying/Interlat">Code</a> · <a href="https://github.com/XiaoDu-flying/Interlat/tree/a6e0dcab2adbf0fe59d50493b6316402d54e5a2d">a6e0dcab2a</a></td>
+  <td><a href="https://github.com/XiaoDu-flying/Interlat/blob/a6e0dcab2adbf0fe59d50493b6316402d54e5a2d/compress.py">compress.py</a> / <a href="https://github.com/XiaoDu-flying/Interlat/blob/a6e0dcab2adbf0fe59d50493b6316402d54e5a2d/data_processor.py">data_processor.py</a> / <a href="https://github.com/XiaoDu-flying/Interlat/blob/a6e0dcab2adbf0fe59d50493b6316402d54e5a2d/arguments.py">arguments.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.1810/">UCoT</a></td>
+  <td><a href="https://github.com/czx-li/UCoT">Code</a> · <a href="https://github.com/czx-li/UCoT/tree/c36b5a5ce5ccf87efcebcb8787231d96807afd76">c36b5a5ce5</a></td>
+  <td><a href="https://github.com/czx-li/UCoT/blob/c36b5a5ce5ccf87efcebcb8787231d96807afd76/compressor_main.py">compressor_main.py</a> / <a href="https://github.com/czx-li/UCoT/blob/c36b5a5ce5ccf87efcebcb8787231d96807afd76/compressor_model.py">compressor_model.py</a> / <a href="https://github.com/czx-li/UCoT/blob/c36b5a5ce5ccf87efcebcb8787231d96807afd76/eval/eval_script.py">eval/eval_script.py</a> / <a href="https://github.com/czx-li/UCoT/blob/c36b5a5ce5ccf87efcebcb8787231d96807afd76/eval/eval_utils.py">eval/eval_utils.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.350/">KV Faithfulness</a></td>
+  <td><a href="https://github.com/famous-blue-raincoat/Safe_KV_Compress">Code</a> · <a href="https://github.com/famous-blue-raincoat/Safe_KV_Compress/tree/71d7802bd4f2fc2f6f2c6615edc213ecd1fd6f64">71d7802bd4</a></td>
+  <td><a href="https://github.com/famous-blue-raincoat/Safe_KV_Compress/blob/71d7802bd4f2fc2f6f2c6615edc213ecd1fd6f64/kvpress_inference/common.py">kvpress_inference/common.py</a> / <a href="https://github.com/famous-blue-raincoat/Safe_KV_Compress/blob/71d7802bd4f2fc2f6f2c6615edc213ecd1fd6f64/kvpress_inference/methods.py">kvpress_inference/methods.py</a> / <a href="https://github.com/famous-blue-raincoat/Safe_KV_Compress/blob/71d7802bd4f2fc2f6f2c6615edc213ecd1fd6f64/kvpress_inference/presses.py">kvpress_inference/presses.py</a> / <a href="https://github.com/famous-blue-raincoat/Safe_KV_Compress/blob/71d7802bd4f2fc2f6f2c6615edc213ecd1fd6f64/kvpress_inference/student_only.py">kvpress_inference/student_only.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1235/">CAVEWOMAN</a></td>
+  <td><a href="https://github.com/danielle34/cavewoman">Code</a> · <a href="https://github.com/danielle34/cavewoman/tree/7eec7e21246034198863294e4f5a12a40b242126">7eec7e2124</a></td>
+  <td><a href="https://github.com/danielle34/cavewoman/blob/7eec7e21246034198863294e4f5a12a40b242126/analysis/run_all_analysis.py">analysis/run_all_analysis.py</a> / <a href="https://github.com/danielle34/cavewoman/blob/7eec7e21246034198863294e4f5a12a40b242126/evaluation/add_embedding_scores.py">evaluation/add_embedding_scores.py</a> / <a href="https://github.com/danielle34/cavewoman/blob/7eec7e21246034198863294e4f5a12a40b242126/evaluation/add_entailment_scores.py">evaluation/add_entailment_scores.py</a> / <a href="https://github.com/danielle34/cavewoman/blob/7eec7e21246034198863294e4f5a12a40b242126/evaluation/evaluate_results.py">evaluation/evaluate_results.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.eacl-long.309/">CacheNotes</a></td>
+  <td><a href="https://github.com/giulio98/cachenotes">Code</a> · <a href="https://github.com/giulio98/cachenotes/tree/89e34110e2d467015f01788ad306eaef4a905b39">89e34110e2</a></td>
+  <td><a href="https://github.com/giulio98/cachenotes/blob/89e34110e2d467015f01788ad306eaef4a905b39/kvpress/presses/finch_press.py">kvpress/presses/finch_press.py</a> / <a href="https://github.com/giulio98/cachenotes/blob/89e34110e2d467015f01788ad306eaef4a905b39/evaluation/evaluate.py">evaluation/evaluate.py</a> / <a href="https://github.com/giulio98/cachenotes/blob/89e34110e2d467015f01788ad306eaef4a905b39/evaluation/run_ruler.sh">evaluation/run_ruler.sh</a> / <a href="https://github.com/giulio98/cachenotes/blob/89e34110e2d467015f01788ad306eaef4a905b39/kvpress/attention_patch.py">kvpress/attention_patch.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2025.acl-long.486/">EDD + PCT</a></td>
+  <td><a href="https://github.com/boom-R123/Faster_SD">Code</a> · <a href="https://github.com/boom-R123/Faster_SD/tree/d1b597ce16602a5e8457c66efed04100ee4f9dda">d1b597ce16</a></td>
+  <td><a href="https://github.com/boom-R123/Faster_SD/blob/d1b597ce16602a5e8457c66efed04100ee4f9dda/eval_humaneval.py">eval_humaneval.py</a> / <a href="https://github.com/boom-R123/Faster_SD/blob/d1b597ce16602a5e8457c66efed04100ee4f9dda/train.py">train.py</a> / <a href="https://github.com/boom-R123/Faster_SD/blob/d1b597ce16602a5e8457c66efed04100ee4f9dda/train.sh">train.sh</a> / <a href="https://github.com/boom-R123/Faster_SD/blob/d1b597ce16602a5e8457c66efed04100ee4f9dda/model.py">model.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.acl-long.661/">SARA</a></td>
+  <td><a href="https://github.com/Ahren09/SARA">Code</a> · <a href="https://github.com/Ahren09/SARA/tree/639f5f48b86672c270046141f44a1b5eab6c8b96">639f5f48b8</a></td>
+  <td><a href="https://github.com/Ahren09/SARA/blob/639f5f48b86672c270046141f44a1b5eab6c8b96/src/rag_retrieval/train/optim_utils.py">src/rag_retrieval/train/optim_utils.py</a> / <a href="https://github.com/Ahren09/SARA/blob/639f5f48b86672c270046141f44a1b5eab6c8b96/src/rag_retrieval/train/colbert/data.py">src/rag_retrieval/train/colbert/data.py</a> / <a href="https://github.com/Ahren09/SARA/blob/639f5f48b86672c270046141f44a1b5eab6c8b96/src/rag_retrieval/train/colbert/model.py">src/rag_retrieval/train/colbert/model.py</a> / <a href="https://github.com/Ahren09/SARA/blob/639f5f48b86672c270046141f44a1b5eab6c8b96/src/rag_retrieval/train/colbert/train_colbert.py">src/rag_retrieval/train/colbert/train_colbert.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/cui26i.html">CORE-RAG</a></td>
+  <td><a href="https://github.com/ziqiangcui/CORE-RAG-ICML26">Code</a></td>
+  <td></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/xia26f.html">LazyAttention</a></td>
+  <td><a href="https://github.com/illinoisdata/lazy-attention">Code</a></td>
+  <td></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/85255cf8f2d2318cc7cffd0b1bc66625-Abstract-Conference.html">HiPRAG</a></td>
+  <td><a href="https://github.com/qualidea1217/HiPRAG">Code</a> · <a href="https://github.com/qualidea1217/HiPRAG/tree/3e64036521a02128fc5eebda8c65fe1ea5326ef5">3e64036521</a></td>
+  <td><a href="https://github.com/qualidea1217/HiPRAG/blob/3e64036521a02128fc5eebda8c65fe1ea5326ef5/verl/trainer/main_eval.py">verl/trainer/main_eval.py</a> / <a href="https://github.com/qualidea1217/HiPRAG/blob/3e64036521a02128fc5eebda8c65fe1ea5326ef5/retrieval_launch.sh">retrieval_launch.sh</a> / <a href="https://github.com/qualidea1217/HiPRAG/blob/3e64036521a02128fc5eebda8c65fe1ea5326ef5/example/retriever/retrieval_launch_ann.sh">example/retriever/retrieval_launch_ann.sh</a> / <a href="https://github.com/qualidea1217/HiPRAG/blob/3e64036521a02128fc5eebda8c65fe1ea5326ef5/example/retriever/retrieval_launch_bm25.sh">example/retriever/retrieval_launch_bm25.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/c7201deff8d507a8fe2e86d34094e154-Abstract-Conference.html">LDAR</a></td>
+  <td><a href="https://github.com/ku-dmlab/LDAR">Code</a> · <a href="https://github.com/ku-dmlab/LDAR/tree/9d5548921819def08bfa0e0c4706f3b12e325b07">9d55489218</a></td>
+  <td><a href="https://github.com/ku-dmlab/LDAR/blob/9d5548921819def08bfa0e0c4706f3b12e325b07/evaluation/train_ldar.py">evaluation/train_ldar.py</a> / <a href="https://github.com/ku-dmlab/LDAR/blob/9d5548921819def08bfa0e0c4706f3b12e325b07/evaluation/train_ldar_close.py">evaluation/train_ldar_close.py</a> / <a href="https://github.com/ku-dmlab/LDAR/blob/9d5548921819def08bfa0e0c4706f3b12e325b07/evaluation/search/simpleHybridRetriever.py">evaluation/search/simpleHybridRetriever.py</a> / <a href="https://github.com/ku-dmlab/LDAR/blob/9d5548921819def08bfa0e0c4706f3b12e325b07/evaluation/eval_utils.py">evaluation/eval_utils.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1399/">AutoSearch</a></td>
+  <td><a href="https://github.com/bofusun/AutoSearch">Code</a> · <a href="https://github.com/bofusun/AutoSearch/tree/75ce1c5aba097ded06318a2b1347f02175452eec">75ce1c5aba</a></td>
+  <td><a href="https://github.com/bofusun/AutoSearch/blob/75ce1c5aba097ded06318a2b1347f02175452eec/retrieval_launch.sh">retrieval_launch.sh</a> / <a href="https://github.com/bofusun/AutoSearch/blob/75ce1c5aba097ded06318a2b1347f02175452eec/search_r1/search/retrieval.py">search_r1/search/retrieval.py</a> / <a href="https://github.com/bofusun/AutoSearch/blob/75ce1c5aba097ded06318a2b1347f02175452eec/search_r1/search/retrieval.sh">search_r1/search/retrieval.sh</a> / <a href="https://github.com/bofusun/AutoSearch/blob/75ce1c5aba097ded06318a2b1347f02175452eec/search_r1/search/retrieval_bm25.py">search_r1/search/retrieval_bm25.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/kang26b.html">ACON</a></td>
+  <td><a href="https://github.com/microsoft/acon">Code</a> · <a href="https://github.com/microsoft/acon/tree/d63f9ae18959dc7215ff62899c94c5e8c56847ae">d63f9ae189</a></td>
+  <td></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.384/">ToolGate</a></td>
+  <td><a href="https://github.com/iamlilAJ/toolgate">Code</a> · <a href="https://github.com/iamlilAJ/toolgate/tree/5961115c4d55f1766af533769632741ae4728afa">5961115c4d</a></td>
+  <td></td>
+</tr>
+<tr>
+  <td><a href="https://iclr.cc/virtual/2026/poster/10009482">TokMem</a></td>
+  <td><a href="https://github.com/MANGA-UOFA/TokMem">Code</a> · <a href="https://github.com/MANGA-UOFA/TokMem/tree/94fa1dd2a6cd1074f008b09b85a98a5b96082db6">94fa1dd2a6</a></td>
+  <td></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1657/">Online Memory Budget Study</a></td>
+  <td><a href="https://github.com/ServiceNow/budget-constrained-web-agents">Code</a> · <a href="https://github.com/ServiceNow/budget-constrained-web-agents/tree/aa02981e37d222c8109eeed41e2c845d46f59615">aa02981e37</a></td>
+  <td></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.647/">StreamMeCo</a></td>
+  <td><a href="https://github.com/Celina-love-sweet/StreamMeCo">Code</a> · <a href="https://github.com/Celina-love-sweet/StreamMeCo/tree/67c8e8c74c97e69f625890936754a9f934f3d35a">67c8e8c74c</a></td>
+  <td><a href="https://github.com/Celina-love-sweet/StreamMeCo/blob/67c8e8c74c97e69f625890936754a9f934f3d35a/StreamMeCo/m3_agent/memorization_memory_graphs.py">StreamMeCo/m3_agent/memorization_memory_graphs.py</a> / <a href="https://github.com/Celina-love-sweet/StreamMeCo/blob/67c8e8c74c97e69f625890936754a9f934f3d35a/StreamMeCo/mmagent/memory_processing.py">StreamMeCo/mmagent/memory_processing.py</a> / <a href="https://github.com/Celina-love-sweet/StreamMeCo/blob/67c8e8c74c97e69f625890936754a9f934f3d35a/StreamMeCo/mmagent/memory_processing_qwen.py">StreamMeCo/mmagent/memory_processing_qwen.py</a> / <a href="https://github.com/Celina-love-sweet/StreamMeCo/blob/67c8e8c74c97e69f625890936754a9f934f3d35a/StreamMeCo/m3_agent/control.py">StreamMeCo/m3_agent/control.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.553/">MemoryCard</a></td>
+  <td><a href="https://github.com/NEUIR/MemoryCard">Code</a> · <a href="https://github.com/NEUIR/MemoryCard/tree/b76ec0940e1fa0623d4636a24eec3fa460614644">b76ec0940e</a></td>
+  <td><a href="https://github.com/NEUIR/MemoryCard/blob/b76ec0940e1fa0623d4636a24eec3fa460614644/lmms_eval/__main__.py">lmms_eval/<strong>main</strong>.py</a> / <a href="https://github.com/NEUIR/MemoryCard/blob/b76ec0940e1fa0623d4636a24eec3fa460614644/scripts/launch/run_step2_build_memory.sh">scripts/launch/run_step2_build_memory.sh</a> / <a href="https://github.com/NEUIR/MemoryCard/blob/b76ec0940e1fa0623d4636a24eec3fa460614644/scripts/launch/run_step3_eval_cards.sh">scripts/launch/run_step3_eval_cards.sh</a> / <a href="https://github.com/NEUIR/MemoryCard/blob/b76ec0940e1fa0623d4636a24eec3fa460614644/lmms_eval/models/video_chatgpt/inference.py">lmms_eval/models/video_chatgpt/inference.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/geng26a.html">RelayCaching</a></td>
+  <td><a href="https://github.com/YingshengGeng/RelayCaching">Code</a> · <a href="https://github.com/YingshengGeng/RelayCaching/tree/6b0e9d37b74d89cfb0fbad276790150a0d9c0b49">6b0e9d37b7</a></td>
+  <td><a href="https://github.com/YingshengGeng/RelayCaching/blob/6b0e9d37b74d89cfb0fbad276790150a0d9c0b49/RelayCaching/utils/relay_utils.py">RelayCaching/utils/relay_utils.py</a> / <a href="https://github.com/YingshengGeng/RelayCaching/blob/6b0e9d37b74d89cfb0fbad276790150a0d9c0b49/RelayCaching/utils/profiler_utils.py">RelayCaching/utils/profiler_utils.py</a> / <a href="https://github.com/YingshengGeng/RelayCaching/blob/6b0e9d37b74d89cfb0fbad276790150a0d9c0b49/RelayCaching/utils/fixed_qwen2_hijack.py">RelayCaching/utils/fixed_qwen2_hijack.py</a> / <a href="https://github.com/YingshengGeng/RelayCaching/blob/6b0e9d37b74d89cfb0fbad276790150a0d9c0b49/experiments/main/run_gsm8k.py">experiments/main/run_gsm8k.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1823/">ConvX</a></td>
+  <td><a href="https://github.com/NLPlab-skku/ConvX">Code</a> · <a href="https://github.com/NLPlab-skku/ConvX/tree/a2255bc6604c9ba2e32c447e71d6bd7e14ddc85d">a2255bc660</a></td>
+  <td><a href="https://github.com/NLPlab-skku/ConvX/blob/a2255bc6604c9ba2e32c447e71d6bd7e14ddc85d/scripts/inference.sh">scripts/inference.sh</a> / <a href="https://github.com/NLPlab-skku/ConvX/blob/a2255bc6604c9ba2e32c447e71d6bd7e14ddc85d/src/stage_1/train.py">src/stage_1/train.py</a> / <a href="https://github.com/NLPlab-skku/ConvX/blob/a2255bc6604c9ba2e32c447e71d6bd7e14ddc85d/src/stage_2/train.py">src/stage_2/train.py</a> / <a href="https://github.com/NLPlab-skku/ConvX/blob/a2255bc6604c9ba2e32c447e71d6bd7e14ddc85d/src/stage_3/train.py">src/stage_3/train.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/pang26a.html">DSCache</a></td>
+  <td><a href="https://github.com/pangzhan27/DSCache">Code</a> · <a href="https://github.com/pangzhan27/DSCache/tree/06176b1d5e8f0590679d8ea716513004712fc0ae">06176b1d5e</a></td>
+  <td><a href="https://github.com/pangzhan27/DSCache/blob/06176b1d5e8f0590679d8ea716513004712fc0ae/llava/eval/model_vqa.py">llava/eval/model_vqa.py</a> / <a href="https://github.com/pangzhan27/DSCache/blob/06176b1d5e8f0590679d8ea716513004712fc0ae/DSCache/StreamingBench_last.py">DSCache/StreamingBench_last.py</a> / <a href="https://github.com/pangzhan27/DSCache/blob/06176b1d5e8f0590679d8ea716513004712fc0ae/DSCache/llava_ov/builder.py">DSCache/llava_ov/builder.py</a> / <a href="https://github.com/pangzhan27/DSCache/blob/06176b1d5e8f0590679d8ea716513004712fc0ae/DSCache/llava_ov/generate_opt.py">DSCache/llava_ov/generate_opt.py</a></td>
+</tr>
+<tr>
+  <td><a href="https://proceedings.mlr.press/v306/he26c.html">VidLaDA / MARS</a></td>
+  <td><a href="https://github.com/ShareLab-SII/VidLaDA">Code</a> · <a href="https://github.com/ShareLab-SII/VidLaDA/tree/30bb1321c7bb02142e548831826818117cf95b2a">30bb1321c7</a></td>
+  <td><a href="https://github.com/ShareLab-SII/VidLaDA/blob/30bb1321c7bb02142e548831826818117cf95b2a/train/scripts/video/train/exp.sh">train/scripts/video/train/exp.sh</a> / <a href="https://github.com/ShareLab-SII/VidLaDA/blob/30bb1321c7bb02142e548831826818117cf95b2a/eval/lmms-eval/setup.py">eval/lmms-eval/setup.py</a> / <a href="https://github.com/ShareLab-SII/VidLaDA/blob/30bb1321c7bb02142e548831826818117cf95b2a/eval/lmms-eval/test_parse.py">eval/lmms-eval/test_parse.py</a> / <a href="https://github.com/ShareLab-SII/VidLaDA/blob/30bb1321c7bb02142e548831826818117cf95b2a/init_env.sh">init_env.sh</a></td>
+</tr>
+<tr>
+  <td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Chen_Scaling_the_Long_Video_Understanding_of_Multimodal_Large_Language_Models_CVPR_2026_paper.html">FlexMem</a></td>
+  <td><a href="https://github.com/city1517/FlexMem">Code</a> · <a href="https://github.com/city1517/FlexMem/tree/1ebc4ef66e162752bbaa3b56e9593300764423e3">1ebc4ef66e</a></td>
+  <td><a href="https://github.com/city1517/FlexMem/blob/1ebc4ef66e162752bbaa3b56e9593300764423e3/FlexMem/flexmem/modeling_memory.py">FlexMem/flexmem/modeling_memory.py</a> / <a href="https://github.com/city1517/FlexMem/blob/1ebc4ef66e162752bbaa3b56e9593300764423e3/FlexMem/flexmem/modeling_qwen2.py">FlexMem/flexmem/modeling_qwen2.py</a> / <a href="https://github.com/city1517/FlexMem/blob/1ebc4ef66e162752bbaa3b56e9593300764423e3/FlexMem/flexmem/stream_llava_qwen.py">FlexMem/flexmem/stream_llava_qwen.py</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="快照与接口边界">快照与接口边界</h2>
+<p><a href="data/author-resources.json">结构化资源表</a> · <a href="data/author-resources.csv">CSV</a></p>
+<p>固定修订标识本次选取的源码/文档接口，依赖、内核、数据、模型和实验环境各自适用其访问与许可条件。Geo3DPruner本次选取README文档；Decide Early本次选取的main.py为问候程序、包入口为空，不能据此使用核心算法。CPTS选取含FinchPress的缓存框架接口，README仅列NVIDIA/kvpress归属；该接口不确证论文全部实验配方。StepPruner的VERL奖励源码和训练启动脚本分列，未递归获取依赖。CompressKV README同时保留旧标题/2508.02401v1链接与2606.24467完整题名和作者引用，当前研究身份保持后者，版本不合并。</p>
+<p>源码/文档可读和版本固定不等于完整环境或复现。未指明许可的条目按未知条款处理。</p>
+<span hidden id="top"></span><span hidden id="作者实现"></span><span hidden id="实验与资源记录"></span></main></body></html>

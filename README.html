@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>README</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main><h1 id="awesome-token-efficiency">Awesome Token Efficiency</h1>
+<p>Token效率论文、作者实现与评测资源，覆盖提示和证据压缩、输出推理预算、KV缓存、视觉表示与计算、草稿验证解码。按压缩对象、模型接口、质量损失和完整计算成本组织比较；预处理、训练、辅助模型与多查询复用分别计量。</p>
+<p><a href="research-map.html">研究地图</a> · <a href="development.html">发展脉络</a> · <a href="benchmarks.html">数据与指标</a> · <a href="comparisons.html">专题比较</a> · <a href="paper-notes.html">论文详解</a> · <a href="timeline.html">时间线</a> · <a href="implementation.html">作者实现</a> · <a href="resources.html">版本与资源</a> · <a href="awesome.html">网页</a> · <a href="data/papers.json">JSON</a> · <a href="data/papers.csv">CSV</a></p>
+<figure class="paper-figure paper-hero"><p class="figure-image"><a href="assets/figures/pace-fig-02.png"><img alt="把前缀保护与难度感知长度约束连接起来" decoding="async" height="600" loading="eager" src="assets/figures/pace-fig-02.png" width="1824"/></a></p>
+<p class="figure-caption"><strong>把前缀保护与难度感知长度约束连接起来。</strong> PACE先用冻结策略生成受保护的推理前缀，并逐步缩短保护长度；再按组内成功率估计难度，调节长度惩罚，将正确性与生成费用接入策略更新。</p>
+<p class="figure-credit">图2 · Ruixiang Feng et al. · <a href="https://aclanthology.org/2026.findings-acl.1545/">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+<p><strong>研究资源：</strong> <a href="#%E6%95%B0%E6%8D%AE%E4%B8%8E%E6%8C%87%E6%A0%87">数据与指标</a> · <a href="#%E4%BB%A3%E7%A0%81%E4%B8%8E%E6%95%B0%E6%8D%AE">作者代码与实现</a> · <a href="docs/figure-credits.md">图源与许可</a></p>
+<h2 id="news">News</h2>
+<ul>
+<li><p><strong>2026-12-11</strong>：补齐LLMLingua三方法、CompressKV、K-Token Merging、AttnCompress、StepPruner及视频/推理方法的固定修订接口，区分源码、文档与占位程序，保留代码/数据/依赖许可边界。<a href="implementation.html">实现接口</a>。</p>
+</li>
+<li><p><strong>2026-12-11</strong>：新增157篇逐篇数据/预算协议及具名发布、切片、聚合与自定义协议登记；区分NQ全文/DPR、LongBench任务/长度组、视频/QA单位，以及GPQA与LongVideoBench访问条件。<a href="data-release-access.html">数据发布与协议</a>。</p>
+</li>
+<li><p><strong>2026-12-11</strong>：扩展全局规律与局部例外竞争、预算可行与KKT最优条件、视觉选择器与全图缩放对照，并区分完整生成和触发子集的费用。<a href="input-rag-comparison.html">输入与证据</a> · <a href="reasoning-budget-comparison.html">推理预算</a> · <a href="visual-token-comparison.html">视觉协议</a>。</p>
+</li>
+<li><p><strong>2026-12-11</strong>：扩展缓存比较，区分熵与majorization、头预算守恒、CDF边界分支、扩散prompt归一化和答案/推导保留；补齐证据表示与局部重算协议。<a href="kv-cache-comparison.html">缓存机制</a> · <a href="context-and-cache-reuse.html">证据与复用</a>。</p>
+</li>
+<li><p><strong>2026-12-11</strong>：新增跨代理解码KV复用、双潜在记忆、检索向量转换及四项视频缓存/扩散协议；按训练、构建、在线检索与解码分账。<a href="cache-and-latent-protocols.html">跨模态缓存比较</a>。</p>
+</li>
+<li><p><strong>2026-12-11</strong>：补充失败驱动上下文规则、批内推测解码、工具调用门控、单token程序表示及视频记忆/缓存对照，联报辅助推理、检索、构建与完整解码。<a href="budget-and-reuse-protocols.html">预算与复用协议</a>。</p>
+</li>
+<li><p><strong>2026-12-11</strong>：加入相似度区间证据选择、过程奖励搜索控制和符号推理消息；新增对照区分受约束成功率、缓存证书条件、临时token恢复与硬件模拟速度。<a href="kv-cache-comparison.html">缓存</a> · <a href="visual-token-comparison.html">视觉</a>。</p>
+</li>
+<li><p><strong>2026-12-11</strong>：加入SmartChunk的逐题chunk规划、SARA的原文/单向量混合、CORE-RAG的答案奖励压缩，以及AdaCache、ProphetKV、LazyAttention的缓存复用与局部重算比较；联报预算分母、TTFT、完整解码和文档更新条件。<a href="input-rag-comparison.html">方法比较</a> · <a href="kv-visual-comparison.html">缓存与视觉</a>。</p>
+</li>
+<li><p><strong>2026-12-08</strong>：收录132篇论文、62个作者实现入口，整理表示压缩、动态预算、缓存和多模态效率的协议与负结果。</p>
+</li>
+</ul>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="data-release-access.html">Data releases and protocols</a></li>
+<li><a href="#research-insights">Research Insights</a></li>
+<li><a href="#%E7%BB%8F%E5%85%B8%E4%B8%8E%E5%89%8D%E6%9C%9F%E4%BB%A3%E8%A1%A8">经典与前期代表</a></li>
+<li><a href="#%E8%BE%93%E5%85%A5%E4%B8%8E%E6%8F%90%E7%A4%BA%E5%8E%8B%E7%BC%A9">输入与提示压缩</a></li>
+<li><a href="#%E6%A3%80%E7%B4%A2%E8%AF%81%E6%8D%AE%E4%B8%8E%E8%BD%AF%E8%A1%A8%E5%BE%81">检索证据与软表征</a></li>
+<li><a href="#%E8%BE%93%E5%87%BA%E6%8E%A8%E7%90%86%E4%B8%8E%E9%A2%84%E7%AE%97%E6%8E%A7%E5%88%B6">输出推理与预算控制</a></li>
+<li><a href="#kv%E7%BC%93%E5%AD%98%E4%B8%8E%E6%B3%A8%E6%84%8F%E5%8A%9B">KV缓存与注意力</a></li>
+<li><a href="#%E5%9B%BE%E5%83%8F%E8%A7%86%E9%A2%91%E8%A1%A8%E7%A4%BA%E4%B8%8E%E8%AE%A1%E7%AE%97">图像视频表示与计算</a></li>
+<li><a href="#%E8%8D%89%E7%A8%BF%E4%B8%8E%E9%AA%8C%E8%AF%81%E8%A7%A3%E7%A0%81">草稿与验证解码</a></li>
+</ul>
+<h2 id="research-insights">Research Insights</h2>
+<h3 id="1-预算分配按任务难度和容量选择工作点">1. 预算分配：按任务难度和容量选择工作点</h3>
+<ul>
+<li><p><strong>固定总量与逐题消费。</strong> <a href="https://arxiv.org/abs/2502.11493">DAST</a>：DAST在固定软token总量内重分配，ACC-RAG选择读取多长的已训练前缀。前者以相同容量的均匀分配为对照，后者以相同平均费用的固定前缀为对照，同时记录困难题尾部、选择器开销和平均质量。</p>
+</li>
+<li><p><strong>训练答案访问与部署预算。</strong> <a href="https://aclanthology.org/2026.findings-acl.1545/">PACE</a>：PACE训练时用金标准答案计算组内通过率，部署时移除前缀策略。可在留出问题上把在线预算预测与固定预算、明确标注的oracle配对比较；7B的68.9→69.5准确率及7431→3293 token保持为同一工作点，与1.5B的增益分别呈现。</p>
+</li>
+</ul>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/pace-fig-05.png"><img alt="按难度同时观察准确率与生成长度" decoding="async" height="760" loading="lazy" src="assets/figures/pace-fig-05.png" width="896"/></a></p>
+<p class="figure-caption"><strong>按难度同时观察准确率与生成长度。</strong> PACE在MATH500难度分组上并列原模型、PACE与No Control的准确率和平均长度。保持模型与评测集一致，分组阅读质量和长度，有助于选择适合任务难度的工作点。</p>
+<p class="figure-credit">图5 · Ruixiang Feng et al. · <a href="https://aclanthology.org/2026.findings-acl.1545/">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+<h3 id="2-表示复用把离线准备对应到部署收益">2. 表示复用：把离线准备对应到部署收益</h3>
+<ul>
+<li><p><strong>文档更新与负载摊销。</strong> <a href="https://arxiv.org/abs/2612.00825">Soft Compression · New Knowledge</a>：Refinement使Mistral在Fresh金标准段落上的质量由0.588升至0.648，原文读取为0.872。配对测试金标准段落与真实检索段落，再核算离线重构更新和重复查询费用，可分别定位记忆保真、检索质量以及回收更新开销所需的工作负载。</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/brief-pro-fig-02.png"><img alt="把训练语料合成与在线压缩分开计量" decoding="async" height="1012" loading="lazy" src="assets/figures/brief-pro-fig-02.png" width="1824"/></a></p>
+<p class="figure-caption"><strong>把训练语料合成与在线压缩分开计量。</strong> BRIEF-Pro依次扩展上下文、整理紧凑摘要，再按摘要句数生成可控压缩指令。训练中的oracle与干扰文档、外部扩展和摘要监督可分别登记，在线部署再核算压缩器和读者费用。</p>
+<p class="figure-credit">图2 · Jia-Chen Gu et al. · <a href="https://aclanthology.org/2026.findings-acl.696/">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>离线选择标签与设备推理。</strong> <a href="https://arxiv.org/abs/2604.17087v1">EvoComp</a>：EvoComp用金标准回答为每个训练样本评估528个搜索候选，部署的选择器直接读取图像与问题。99.3%质量对应第2层后192 token，手机2倍速度对应64 token；分别保留配置，并把选择器、编译形状和设备精度纳入部署记录。</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/llmlingua2-fig-01.png"><img alt="用离线蒸馏标签训练逐token压缩器" decoding="async" height="648" loading="lazy" src="assets/figures/llmlingua2-fig-01.png" width="1824"/></a></p>
+<p class="figure-caption"><strong>用离线蒸馏标签训练逐token压缩器。</strong> LLMLingua-2将LLM蒸馏的压缩文本映射到保留标签，再训练逐token分类器；右侧保留压缩指令和下游回答路径。标注费用、分类器推理与最终回答质量可分别比较。</p>
+<p class="figure-credit">图1 · Zhuoshi Pan et al. · <a href="https://aclanthology.org/2024.findings-acl.57/">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+</ul>
+<h3 id="3-完整费用联合核算压缩器和辅助模块">3. 完整费用：联合核算压缩器和辅助模块</h3>
+<ul>
+<li><p><strong>计算量与端到端时间。</strong> <a href="https://aclanthology.org/2025.findings-acl.253/">EXIT</a>：EXIT表2含压缩的计算量为38.40 TFLOPs，原文为13.04，时延则为0.88与0.95秒。应联合记录压缩器、读取器、硬件和批量。EHPC的0.88秒压缩与1.11秒读取也应合并成1.99秒，作为该交互设置的完整度量。</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/exit-fig-02.png"><img alt="把句子筛选与读者输入连接起来" decoding="async" height="884" loading="lazy" src="assets/figures/exit-fig-02.png" width="1824"/></a></p>
+<p class="figure-caption"><strong>把句子筛选与读者输入连接起来。</strong> EXIT先分解检索文档，用查询与段落条件为句子评分，再按阈值保留句子并恢复原顺序。完整费用可分别核算分句、压缩器评分和读者推理，并在同一Top-k下联读EM与时间。</p>
+<p class="figure-credit">图2 · Taeho Hwang et al. · <a href="https://aclanthology.org/2025.findings-acl.253/">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>在线记忆与actor输入。</strong> <a href="https://aclanthology.org/2026.emnlp-main.1657/">Online Memory Budget Study</a>：在线增强既付诱导/检索费用，也扩大actor输入。该Web设置下Gemini普通代理44.78%/73.6k token，对AWM39.34%/99.3k；先联算总token并扫步数，再判断记忆贡献，步数仅近似预算对齐。</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/online-memory-budget-fig-02.png"><img alt="把交互步数扫描对应到实际token消费" decoding="async" height="472" loading="lazy" src="assets/figures/online-memory-budget-fig-02.png" width="888"/></a></p>
+<p class="figure-caption"><strong>把交互步数扫描对应到实际token消费。</strong> 该预算研究在Reddit子任务、Gemini 3 Flash条件下并列成功率与每任务总token随步数的变化，橙色区域标出AWM预算。先核算模块和actor总消费，再选择比较步数，可定位在线增强与额外交互的成本关系。</p>
+<p class="figure-credit">图2 · Sina Hajimiri et al. · <a href="https://aclanthology.org/2026.emnlp-main.1657/">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+</ul>
+<h3 id="4-服务性能在实际批量下比较缓存与解码">4. 服务性能：在实际批量下比较缓存与解码</h3>
+<ul>
+<li><p><strong>缓存吞吐与单题时延。</strong> <a href="https://arxiv.org/abs/2604.04921v1">TriAttention</a>：TriAttention的3072条目AIME工作点保持40.8，吞吐在各方法最大批量下由222.8升至563.5 token/秒。KVzip的0.39→0.17毫秒度量逐层注意力。补充固定批量的整题计时，才能确定单请求交互收益。</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/graphkv-fig-03.png"><img alt="用图传播协调重要性与语义多样性" decoding="async" height="560" loading="lazy" src="assets/figures/graphkv-fig-03.png" width="1824"/></a></p>
+<p class="figure-caption"><strong>用图传播协调重要性与语义多样性。</strong> GraphKV从初始重要性分数选择源节点，以键余弦相似度构建边，再传播衰减信号并重新选择KV。固定缓存预算、预填充和解码批量，可以比较传播开销、证据保留与整题时间。</p>
+<p class="figure-credit">图3 · Xuelin Li et al. · <a href="https://aclanthology.org/2025.emnlp-main.1112/">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>推测解码与任务goodput。</strong> <a href="https://aclanthology.org/2026.emnlp-main.585/">AgentSpec (Decoding)</a>：AgentSpec在所测大批量下Qwen3-8B goodput提升1.07–1.31倍，其他方法可退化；生成吞吐与终局任务成功分列，计入块/历史索引。单请求草稿收益和batch256 goodput回答不同部署问题。</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/agentspec-decoding-fig-04.png"><img alt="把结构化草稿与批内预算分配连接起来" decoding="async" height="436" loading="lazy" src="assets/figures/agentspec-decoding-fig-04.png" width="888"/></a></p>
+<p class="figure-caption"><strong>把结构化草稿与批内预算分配连接起来。</strong> AgentSpec左侧保留语义块、解析缓存与历史解码草稿，右侧按请求冗余为批验证分配token。部署比较可同时记录批量、草稿接受、索引维护和goodput，并单列终局任务成功。</p>
+<p class="figure-credit">图4 · Xin Wang et al. · <a href="https://aclanthology.org/2026.emnlp-main.585/">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+</ul>
+<h3 id="5-质量与多模态保留等效区间和预算分母">5. 质量与多模态：保留等效区间和预算分母</h3>
+<ul>
+<li><p><strong>压缩质量与等效检验。</strong> <a href="https://arxiv.org/abs/2604.26355v7">Shorthand for Thought</a>：Shorthand平均减少8.1%输出token，±2个百分点的TOST得到3项等效、11项不确定和1项退化。词表变化后应联报token计数、解码文字长度和实际时延，并按模型与任务保留不确定性，再选择部署压缩率。</p>
+</li>
+<li><p><strong>空间、时间与逐层视觉预算。</strong> <a href="https://openaccess.thecvf.com/content/ICCV2025/html/Hyun_Multi-Granular_Spatio-Temporal_Token_Merging_for_Training-Free_Acceleration_of_Video_LLMs_ICCV_2025_paper.html">STTM</a>：STTM名义30%对应实际平均27.6%，逐视频为3.3–51.2%。CoViST Pro逐层平均64与Fixed输入64的预算分母不同。保留帧数、内容/换行token与逐层数量，并单测OCR、短时事件和时间顺序。</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/entropyprune-fig-02.png"><img alt="按模型、层与状态类型观察视觉信息变化" decoding="async" height="448" loading="lazy" src="assets/figures/entropyprune-fig-02.png" width="1824"/></a></p>
+<p class="figure-caption"><strong>按模型、层与状态类型观察视觉信息变化。</strong> EntropyPrune四个完整面板展示两种7B视觉模型在八数据集上的逐层矩阵熵，分别保留query和key状态。层索引、状态类型和数据集共同定义剪枝位置的比较条件，实际保留token与任务结果另行对照。</p>
+<p class="figure-credit">图2 · Yahong Wang et al. · <a href="https://aclanthology.org/2026.findings-emnlp.385/">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>视频记忆的构建、选择与解码。</strong> <a href="https://proceedings.mlr.press/v306/hu26ab.html">EAKV</a>：EAKV总时间15.54→7.17秒同时TTFT3.12→3.28秒。MemoryCard先加入事件和语音证据再按问题检索；固定回答器分别核算构建/更新复用、所选上下文及解码，扩帧与缓存量另列。</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/memorycard-fig-04.png"><img alt="在可比视觉预算下联读卡片分辨率与准确率" decoding="async" height="436" loading="lazy" src="assets/figures/memorycard-fig-04.png" width="888"/></a></p>
+<p class="figure-caption"><strong>在可比视觉预算下联读卡片分辨率与准确率。</strong> MemoryCard图4左轴以卡片数统计High、Mid、Low分辨率分组的堆叠柱，右轴折线为Qwen3-VL的Video-MME准确率百分比。R1–R6对应附录表12配置；保持视觉预算条件，可比较分辨率分配、卡片检索和解码质量。</p>
+<p class="figure-credit">图4 · Qing Yang et al. · <a href="https://aclanthology.org/2026.emnlp-main.553/">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+</ul>
+<span hidden id="1-固定总量的分配与逐题消费量分开比较"></span><span hidden id="10-推测解码按实际服务批量评价"></span><span hidden id="11-视频记忆分开构建选择与解码"></span><span hidden id="2-可复用表示需要纳入文档更新"></span><span hidden id="3-并行压缩的时延与计算量分别计量"></span><span hidden id="4-难度自适应训练明确答案访问边界"></span><span hidden id="5-质量等效需要预先声明容许区间"></span><span hidden id="6-缓存速度工作点携带批量与计时部件"></span><span hidden id="7-视觉预算写明空间时间与层的分母"></span><span hidden id="8-离线选择标签与设备推理分别核算"></span><span hidden id="9-预算对照同时核算辅助调用和代理输入"></span>
+<h2 id="数据与指标">数据与指标</h2>
+<p><a href="docs/benchmarks.md">任务与指标</a> · <a href="docs/data-release-access.md">数据与访问条件</a> · <a href="data/study-protocols.csv">逐篇协议 CSV</a> · <a href="data/release-access.json">发布登记 JSON</a> · <a href="data/papers.json">JSON</a> · <a href="data/papers.csv">CSV</a></p>
+<p>结合任务、压缩对象、模型接口、划分、指标与预算阅读各项比较；原始输入、保留比例、生成长度、缓存及全流程耗时分别计量。</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/vtc-bench-fig-02.png"><img alt="让压缩评测保留样本分组与分母" decoding="async" height="920" loading="lazy" src="assets/figures/vtc-bench-fig-02.png" width="1824"/></a></p>
+<p class="figure-caption"><strong>让压缩评测保留样本分组与分母。</strong> VTC-Bench先保留原Qwen2-VL模型能够答对的样本，再根据降采样结果划分简单组与困难组，并汇总压缩方法的分组表现。原始全量、筛后子集与分组数量分别记录，便于解释压缩后的质量变化。</p>
+<p class="figure-credit">图2 · Chenfei Liao et al. · <a href="https://aclanthology.org/2026.acl-long.195/">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+<h2 id="代码与数据">代码与数据</h2>
+<p><a href="docs/implementation.md">实现接口</a> · <a href="docs/resources.md">版本与资源</a> · <a href="data/author-resources.json">作者资源 JSON</a></p>
+<h2 id="papers">Papers</h2>
+<p>论文与预印本按内容混排；类内按预印本首挂或明确标注的公开记录、发表月份倒序，经典按时间正序。只有年份的条目不推算月份。会议月份、论文集出版日期与正文版本在详解中分列。</p>
+<h3 id="经典与前期代表">经典与前期代表</h3>
+<ul>
+<li><p><strong>[2023-10 · 公开记录][LLMLingua] LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models</strong> [EMNLP 2023 · Main] <a href="https://aclanthology.org/2023.emnlp-main.825/">Paper</a> · <a href="https://arxiv.org/pdf/2310.05736v2">PDF</a> · <a href="https://github.com/microsoft/LLMLingua">Code</a>
+通过分层预算、迭代token删除与小模型指令对齐，压缩示例和上下文，同时保留高压缩时的任务损失。</p>
+</li>
+<li><p><strong>[2023-10 · 公开记录][LongLLMLingua] LongLLMLingua: Accelerating and Enhancing LLMs in Long Context Scenarios via Prompt Compression</strong> [ACL 2024 · Main] <a href="https://aclanthology.org/2024.acl-long.91/">Paper</a> · <a href="https://arxiv.org/pdf/2310.06839v2">PDF</a> · <a href="https://github.com/microsoft/LLMLingua">Code</a>
+用问题相关困惑度、文档重排、动态预算和子序列恢复，处理长上下文中的噪声与位置偏差。</p>
+</li>
+<li><p><strong>[2024-03 · 公开记录][LLMLingua-2] LLMLingua-2: Data Distillation for Efficient and Faithful Task-Agnostic Prompt Compression</strong> [ACL 2024 · Findings] <a href="https://aclanthology.org/2024.findings-acl.57/">Paper</a> · <a href="https://arxiv.org/pdf/2403.12968v2">PDF</a> · <a href="https://github.com/microsoft/LLMLingua">Code</a>
+把GPT-4删词结果蒸馏成双向编码器的keep/drop分类，换取问题无关的并行文本压缩。</p>
+</li>
+<li><p><strong>[2024-04 · 公开记录][SnapKV] SnapKV: LLM Knows What You are Looking for Before Generation</strong> [NeurIPS 2024 · Main Conference] <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/28ab418242603e0f7323e54185d19bde-Abstract-Conference.html">Paper</a> · <a href="https://arxiv.org/pdf/2404.14469v2">PDF</a> · <a href="https://github.com/FasterDecoding/SnapKV">Code</a>
+利用prefill尾部观察窗口的逐头注意力，池化选出prompt KV，减少后续decode访问。</p>
+</li>
+<li><p><strong>[2024-12 · 公开记录][TALE] Token-Budget-Aware LLM Reasoning</strong> [Findings · ACL 2025] <a href="https://aclanthology.org/2025.findings-acl.1274/">Paper</a> · <a href="https://aclanthology.org/2025.findings-acl.1274.pdf">PDF</a> · <a href="https://github.com/ControllableModel/TALE">Code</a>
+区分在线估计预算并提示的TALE-EP，与离线搜索短而正确样本后进行SFT/DPO的TALE-PT。</p>
+</li>
+</ul>
+<h3 id="输入与提示压缩">输入与提示压缩</h3>
+<ul>
+<li><p><strong>[2026-11 · 发表][Compression + Retrieval] Efficient Many-Shot In-Context Learning with Task-Level Compression and Instance-Level Retrieval</strong> [AACL-IJCNLP 2026 · Findings] <a href="https://aclanthology.org/2026.findings-aacl.179/">Paper</a> · <a href="https://aclanthology.org/2026.findings-aacl.179.pdf">PDF</a>
+用压缩的完整示例池传递任务规律，再补少数原文检索示例，分析全局规则与稀有例外的干扰。</p>
+</li>
+<li><p><strong>[2026-10 · 首挂][ASTC] In-Model Context Compression with Agentic Soft Tokens for Long-Horizon LLM Agents</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2610.41291">Paper</a> · <a href="https://arxiv.org/pdf/2610.41291v2">PDF</a>
+利用混合GDN-attention模型的原生状态选择可合并片段，在模型内部生成可复用软token并保留精确硬信息。</p>
+</li>
+<li><p><strong>[2026-10 · 发表][Linguistic Rules] Every Time I Hire a Linguist, Inference Costs Go Down: On Linguistic Rules as Effective Prompt Compressors</strong> [EMNLP 2026 · Main] <a href="https://aclanthology.org/2026.emnlp-main.511/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.511.pdf">PDF</a>
+以离线LLM演化搜索组合词法、句法、语义和篇章规则，线上仅CPU运行spaCy压缩英文自然语言。</p>
+</li>
+<li><p><strong>[2026-09 · 首挂][Beyond Token Savings] Beyond Token Savings: A Systematic Study of Context Compression in LLM Agents</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2609.32961">Paper</a> · <a href="https://arxiv.org/pdf/2609.32961v1">PDF</a>
+以三模型、两类Agent任务系统拆解压缩内容、触发时机和删除深度对成功率与整条执行成本的影响。</p>
+</li>
+<li><p><strong>[2026-09 · 首挂][AttnCompress] AttnCompress: Dynamic Attention-Guided Trajectory Compression for Software Engineering Agents</strong> [ACM PACMSE 2026 · ISSTA] <a href="https://doi.org/10.1145/3832149">Paper</a> · <a href="https://arxiv.org/pdf/2609.08318v1">PDF</a> · <a href="https://github.com/ZZR0/AttnCompress">Code</a>
+用小代理模型同一前向提取行PPL与末query-token注意力，分块选择并周期重评历史恢复曾丢证据。</p>
+</li>
+<li><p><strong>[2026-08 · 首挂][CompressAgent] Control Under Compression: Reliability Frontiers for Tool-Using Agents</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2608.01056">Paper</a> · <a href="https://arxiv.org/pdf/2608.01056v1">PDF</a>
+压缩静态Agent控制说明而保持工具执行环境不变，以最终环境状态测协议与约束是否仍可执行。</p>
+</li>
+<li><p><strong>[2026-07 · 公开记录][Activation Aggregation] Prompt Compression via Activation Aggregation</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2607.08399">Paper</a> · <a href="https://arxiv.org/pdf/2607.08399v1">PDF</a>
+把短指令的中层激活加权为单个向量，注入早层残差流，检验任务信息的可压缩性。</p>
+</li>
+<li><p><strong>[2026-07 · 发表][Memory Utilization RL] Bridging the Memorization-Utilization Gap: Near-Lossless Context Compression via Reinforcement Learning</strong> [ACL 2026 · Main] <a href="https://aclanthology.org/2026.acl-long.682/">Paper</a> · <a href="https://aclanthology.org/2026.acl-long.682.pdf">PDF</a>
+把独立16token块平均池化成记忆向量，经过预训练、SFT和答案奖励RL训练其实际可用性。</p>
+</li>
+<li><p><strong>[2026-07] StreamMeCo: Long-Term Agent Memory Compression for Efficient Streaming Video Understanding</strong> [Findings ACL 2026] <a href="https://aclanthology.org/2026.findings-acl.647/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.647.pdf">PDF</a> · <a href="https://github.com/Celina-love-sweet/StreamMeCo">Code</a>
+分别压缩孤立和连接文字记忆节点，再以时间衰减重新分配检索名额。</p>
+</li>
+<li><p><strong>[2026-06 · 公开记录][LCLM] End-to-End Context Compression at Scale</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2606.09659">Paper</a> · <a href="https://arxiv.org/pdf/2606.09659v2">PDF</a> · <a href="https://github.com/LeonLixyz/LCLM">Code</a>
+通过大规模分阶段端到端训练，让小编码器将局部文本块变成读取器可直接消费的潜在上下文。</p>
+</li>
+<li><p><strong>[2026-04 · 首挂][K-Token Merging] Compressing Sequences in the Latent Embedding Space: K-Token Merging for Large Language Models</strong> [EMNLP 2026 · Main] <a href="https://aclanthology.org/2026.emnlp-main.19/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.19.pdf">PDF</a> · <a href="https://github.com/shsjxzh/K-Token-Merging">Code</a>
+以小MLP把每K个连续输入embedding合并为一向量，联合LoRA适应读取，输出仍用原词表。</p>
+</li>
+<li><p><strong>[2026-04 · 公开记录][Compression in the Wild] Prompt Compression in the Wild: Measuring Latency, Rate Adherence, and Quality for Faster LLM Inference</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2604.02985">Paper</a> · <a href="https://arxiv.org/pdf/2604.02985v1">PDF</a>
+在三种硬件和多种服务框架上分解LLMLingua压缩开销、实际预算与任务质量，检验token减少能否兑现时延收益。</p>
+</li>
+<li><p><strong>[2026-03 · 首挂][Z-tokens] Large Language Model as Token Compressor and Decompressor</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2603.25340">Paper</a> · <a href="https://arxiv.org/pdf/2603.25340v2">PDF</a>
+在同一冻结骨干切换三个LoRA，把自然语言编码为可变长离散Z符号，可直接答题或在Z空间生成后还原。</p>
+</li>
+<li><p><strong>[2025-10-01] ACON: Optimizing Context Compression for Long-horizon LLM Agents</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/kang26b.html">Paper</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/kang26b/kang26b.pdf">PDF</a> · <a href="https://github.com/microsoft/acon">Code</a>
+分别为历史和最新观察设置压缩阈值；对比原上下文成功而压缩后失败的轨迹，优化自然语言压缩规则。先 UT 恢复任务效用，再可选 CO 压缩冗余；另可蒸馏小压缩器，执行代理保持固定。</p>
+</li>
+<li><p><strong>[2025-05 · 公开记录][GMSA] GMSA: Enhancing Context Compression via Group Merging and Layer Semantic Alignment</strong> [ACL 2026 · Main] <a href="https://aclanthology.org/2026.acl-long.1324/">Paper</a> · <a href="https://arxiv.org/pdf/2505.12215v2">PDF</a>
+平均合并连续token的编码表示，再以可训练语义对齐层连接软token与任务微调读取器。</p>
+</li>
+<li><p><strong>[2025-02 · 公开记录][DAST] DAST: Context-Aware Compression in LLMs via Dynamic Allocation of Soft Tokens</strong> [arXiv 2025] <a href="https://arxiv.org/abs/2502.11493">Paper</a> · <a href="https://arxiv.org/pdf/2502.11493v1">PDF</a>
+将局部困惑度与全局注意力结合，在固定总软 token 预算下向不同上下文块动态分配容量。</p>
+</li>
+<li><p><strong>[2025-01 · 公开记录][EHPC] Efficient Prompt Compression with Evaluator Heads for Long-Context Transformer Inference</strong> [NeurIPS 2025 · Main Conference] <a href="https://arxiv.org/abs/2501.12959">Paper</a> · <a href="https://proceedings.nips.cc/paper_files/paper/2025/file/e356ed5f27885c79c7cb597bb1107c94-Paper-Conference.pdf">PDF</a>
+用合成证据探针定位 evaluator heads，再在早期预填充中打分并按原顺序保留重要 token。</p>
+</li>
+</ul>
+<h3 id="检索证据与软表征">检索证据与软表征</h3>
+<ul>
+<li><p><strong>[2026-12 · 公开记录][Soft Compression · New Knowledge] How Does Soft Context Compression Adapt to New Knowledge? Test-Time Refinement on Top of Supervised Training</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2612.00825">Paper</a> · <a href="https://arxiv.org/pdf/2612.00825v1">PDF</a> · <a href="https://github.com/Yuchi017/soft-compression-new-knowledge">Code</a> · <a href="https://github.com/Yuchi017/soft-compression-new-knowledge/tree/main/data">Data</a>
+用知识替换、真实更新、新事件和新领域检验软压缩损失，并在索引时以重建梯度细化存储向量。</p>
+</li>
+<li><p><strong>[2026-11 · 首挂][OpticalRAG] OpticalRAG: Pixel-Space Compression for Token-Efficient Retrieval-Augmented Generation</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2611.13675">Paper</a> · <a href="https://arxiv.org/pdf/2611.13675v2">PDF</a> · <a href="https://github.com/brighterr/OpticalRAG">Code</a>
+离线将文本排成图像并索引视觉patch，在线以文本query检索，再蒸馏为16个注入冻结LLM的软prefix。</p>
+</li>
+<li><p><strong>[2026-11 · 公开记录][EffComp] EffComp: Efficient Prompt Compression via Hybrid Reinforcement &amp;amp; Supervised Learning</strong> [AACL-IJCNLP 2026 · Findings] <a href="https://aclanthology.org/2026.findings-aacl.49/">Paper</a> · <a href="https://arxiv.org/pdf/2611.02766v1">PDF</a>
+在跨文档句子抽取器上结合监督预训练、GRPO及优质rollout回放，联合学习QA表现与压缩率。</p>
+</li>
+<li><p><strong>[2026-11 · 发表][EnComp] EnComp: Lightweight Encoder-Only Context Compression for Retrieval-Augmented Question Answering</strong> [AACL-IJCNLP 2026 · Main] <a href="https://aclanthology.org/2026.aacl-long.39/">Paper</a> · <a href="https://aclanthology.org/2026.aacl-long.39.pdf">PDF</a>
+以小encoder一次编码query—passage，预测句子删除引起的自模型可答性差，再阈值抽取证据。</p>
+</li>
+<li><p><strong>[2026-10 · 发表][RRK] Efficient Listwise Reranking with Compressed Document Representations</strong> [EMNLP 2026 · Main] <a href="https://aclanthology.org/2026.emnlp-main.1336/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.1336.pdf">PDF</a>
+离线把文档压成8个soft位置，再用一次listwise forward给候选文档排序。</p>
+</li>
+<li><p><strong>[2026-09-29][CORE-RAG] Less Is More: Elevating RAG via Performance-Driven Context Compression</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/cui26i.html">Paper</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/cui26i/cui26i.pdf">PDF</a> · <a href="https://github.com/ziqiangcui/CORE-RAG-ICML26">Code</a>
+CORE-RAG以冻结读者的最终答案质量，学习面向问题的文本压缩器。</p>
+</li>
+<li><p><strong>[2026-09 · 首挂][AnySearch] One Policy, Any Budget: Internalizing Budget-Aware Search via Reinforcement Learning</strong> [EMNLP 2026 · Findings] <a href="https://aclanthology.org/2026.findings-emnlp.1857/">Paper</a> · <a href="https://aclanthology.org/2026.findings-emnlp.1857.pdf">PDF</a> · <a href="https://github.com/xwsun01/AnySearch">Code</a>
+以先有预算脚手架再撤除的两阶段RL，把外部搜索次数分配内化为单个可变预算策略。</p>
+</li>
+<li><p><strong>[2026-07 · 公开记录][IterCOMP] IterCOMP: Reasoning-aware Adaptive Prompt Compression for Multi-hop Question Answering</strong> [ACL 2026 · Main] <a href="https://aclanthology.org/2026.acl-long.1559/">Paper</a> · <a href="https://arxiv.org/pdf/2608.13588v1">PDF</a>
+以混合句子检索和逐轮可回答性检查，按推理需求累积多跳证据并自适应停止。</p>
+</li>
+<li><p><strong>[2026-07 · 发表][RepoDistill] RepoDistill: Distilling Repository Knowledge through Compression-Aware Budget Allocation and Policy Optimization</strong> [ACL 2026 · Findings] <a href="https://aclanthology.org/2026.findings-acl.217/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.217.pdf">PDF</a>
+先GraphRAG定位代码依赖，再多轮分配各函数保留比例、用PPL/MMR选块压缩给回答模型。</p>
+</li>
+<li><p><strong>[2026-07] Dual Latent Memory for Visual Multi-agent System</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/yu26bf.html">Paper</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/yu26bf/yu26bf.pdf">PDF</a>
+将视觉编码器多粒度感知与分块推理隐状态存入双潜在记忆，经学习压缩、键值匹配和容量合并/删除。滑窗熵触发后由门控选择感知或思考记忆，精炼为8个潜在输入。</p>
+</li>
+<li><p><strong>[2026-07] ConvX: A Lightweight Converter to Bridge Indexed Dense Representations and Large Language Models for Retrieval-Augmented Generation</strong> [Findings of ACL 2026] <a href="https://aclanthology.org/2026.findings-acl.1823/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.1823.pdf">PDF</a> · <a href="https://github.com/NLPlab-skku/ConvX">Code</a>
+将SFR向量拆成M块，经含多头自注意力的三层转换器映射到读取器槽位；槽位词表分布最大池化恢复词汇，结合均值隐藏态MSE与KL。冻结转换器后LoRA重构/续写，再用原文RAG自蒸馏。</p>
+</li>
+<li><p><strong>[2026-06 · 首挂][MADARA] To Isolate or to Score? Model-Adaptive Assessment for Cost-Efficient Multi-Agent RAG</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2606.25191">Paper</a> · <a href="https://arxiv.org/pdf/2606.25191v1">PDF</a>
+先诊断模型—任务的多文档能力与评分行为，再选择隔离回答、分数归一、CoT评分或阈值过滤。</p>
+</li>
+<li><p><strong>[2026][SmartChunk] SmartChunk Retrieval: Query-Aware Chunk Compression with Planning for Efficient Document RAG</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/5c1ff00b27ba052039bb41531236baac-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/5c1ff00b27ba052039bb41531236baac-Paper-Conference.pdf">PDF</a>
+由query与文档元数据预测chunk粒度范围，以压缩编码器直接生成高层嵌入，减少反复摘要。</p>
+</li>
+<li><p><strong>[2025-10-01] TokMem: One-Token Procedural Memory for Large Language Models</strong> [ICLR 2026 Poster] <a href="https://iclr.cc/virtual/2026/poster/10009482">Paper</a> · <a href="https://arxiv.org/pdf/2510.00444">PDF</a> · <a href="https://github.com/MANGA-UOFA/TokMem">Code</a>
+扩词表并训练输入/输出共享的程序embedding，以模型自身路由和串接；新增embedding范数校准缓解旧token被压制。SNI原子/合成APIGen组合评测；默认组合方案先在额外工具上LoRA适配，再冻结适配骨干训练新token。</p>
+</li>
+<li><p><strong>[2025-10 · 首挂][BRIEF-Pro] BRIEF-Pro: Universal Context Compression with Short-to-Long Synthesis for Fast and Accurate Multi-Hop Reasoning</strong> [ACL 2026 · Findings] <a href="https://aclanthology.org/2026.findings-acl.696/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.696.pdf">PDF</a> · <a href="https://github.com/JasonForJoy/BRIEF">Code</a>
+从短QA的oracle/distractor文档同源扩写长上下文，以gold答案似然剪head/tail构造目标，训练可按句数输出的3B摘要器。</p>
+</li>
+<li><p><strong>[2025-09-26] Beyond RAG vs. Long-Context: Learning Distraction-Aware Retrieval for Efficient Knowledge Grounding</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/c7201deff8d507a8fe2e86d34094e154-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/c7201deff8d507a8fe2e86d34094e154-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/ku-dmlab/LDAR">Code</a>
+只读取query—passage相似度分布，学习一个连续分位区间，在信息覆盖与联合干扰间选择证据量。</p>
+</li>
+<li><p><strong>[2025-07-08][SARA] SARA: Selective and Adaptive Retrieval-augmented Generation with Context Compression</strong> [ACL 2026] <a href="https://aclanthology.org/2026.acl-long.661/">Paper</a> · <a href="https://aclanthology.org/2026.acl-long.661.pdf">PDF</a> · <a href="https://github.com/Ahren09/SARA">Code</a>
+把少量原文与单token压缩向量混合输入，并按嵌入新颖性或条件自信息重选证据。</p>
+</li>
+<li><p><strong>[2025-07 · 公开记录][ACC-RAG] Enhancing RAG Efficiency with Adaptive Context Compression</strong> [arXiv 2025] <a href="https://arxiv.org/abs/2507.22931">Paper</a> · <a href="https://arxiv.org/pdf/2507.22931v3">PDF</a>
+离线生成按粒度组织的压缩表示，再用选择器判断当前问题是否已有足够上下文。</p>
+</li>
+<li><p><strong>[2025-03 · 公开记录][OSCAR] OSCAR: Online Soft Compression for RAG</strong> [ICLR 2026 · Conference] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/064aae662bdd38d031e33596b215d50c-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/064aae662bdd38d031e33596b215d50c-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/naver/pisco">Code</a>
+以小型或浅层压缩器按问题在线生成软表示，并可共享一次前向同时进行文档重排。</p>
+</li>
+<li><p><strong>[2025-02 · 公开记录][CodePromptZip] CODEPROMPTZIP: Code-specific Prompt Compression for Retrieval-Augmented Generation in Coding Tasks with LMs</strong> [ACL 2026 · Findings] <a href="https://aclanthology.org/2026.findings-acl.1384/">Paper</a> · <a href="https://arxiv.org/pdf/2502.14925v2">PDF</a>
+按代码语法类别与下游任务构建删除优先级，以CodeT5和复制机制压缩检索代码示例。</p>
+</li>
+<li><p><strong>[2025-01 · 公开记录][PISCO] PISCO: Pretty Simple Compression for Retrieval-Augmented Generation</strong> [Findings · ACL 2025] <a href="https://aclanthology.org/2025.findings-acl.800/">Paper</a> · <a href="https://aclanthology.org/2025.findings-acl.800.pdf">PDF</a> · <a href="https://github.com/naver/pisco">Code</a>
+用原文读取器生成的回答做序列级蒸馏，同时适配压缩器和读取器，将文档转为可预计算软向量。</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/pisco-fig-02.png"><img alt="用教师蒸馏连接文档压缩与回答" decoding="async" height="700" loading="lazy" src="assets/figures/pisco-fig-02.png" width="1824"/></a></p>
+<p class="figure-caption"><strong>用教师蒸馏连接文档压缩与回答。</strong> PISCO完整保留教师、压缩学生和回答学生的训练路径，图中以两个文档展示压缩记忆接口。训练后文档集合可预先压缩；比较部署收益时可单列教师监督、压缩建库、检索与回答费用。</p>
+<p class="figure-credit">图2 · Maxime LOUIS et al. · <a href="https://aclanthology.org/2025.findings-acl.800/">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>[2024-12 · 公开记录][EXIT] EXIT: Context-Aware Extractive Compression for Enhancing Retrieval-Augmented Generation</strong> [Findings · ACL 2025] <a href="https://aclanthology.org/2025.findings-acl.253/">Paper</a> · <a href="https://aclanthology.org/2025.findings-acl.253.pdf">PDF</a> · <a href="https://github.com/ThisIsHwang/EXIT">Code</a>
+将候选句与所属整段文档共同输入分类器，并行预测Yes/No后按原顺序重组证据。</p>
+</li>
+</ul>
+<h3 id="输出推理与预算控制">输出推理与预算控制</h3>
+<ul>
+<li><p><strong>[2026-11 · 发表][CONCISON] Not All Tokens Are Equally Important: Auditing and Compressing Redundancy in LLM Reasoning</strong> [AACL-IJCNLP 2026 · Main] <a href="https://aclanthology.org/2026.aacl-long.268/">Paper</a> · <a href="https://aclanthology.org/2026.aacl-long.268.pdf">PDF</a>
+用tokenizer感知缩写、去话语冗余和箭头推导三条提示规则，一次生成较短推理。</p>
+</li>
+<li><p><strong>[2026-10 · 首挂][TB-MAD / Read or Think] Think More or Read More? A Token-Budget Theory of Reasoning with Shared Context</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2610.23246">Paper</a> · <a href="https://arxiv.org/pdf/2610.23246v1">PDF</a>
+以每个Agent共享的读写窗口建模“读同伴”挤占思考空间，用单Agent标定选择群体规模。</p>
+</li>
+<li><p><strong>[2026-10 · 发表][LAPO] From Discovery to Internalization: Length-Adaptive Policy Optimization for Efficient Reasoning</strong> [EMNLP 2026 · Findings] <a href="https://aclanthology.org/2026.findings-emnlp.1797/">Paper</a> · <a href="https://aclanthology.org/2026.findings-emnlp.1797.pdf">PDF</a>
+先以正确解长度分布探索合理区间，再把样本中位长度置于think内部作为训练期自述计划。</p>
+</li>
+<li><p><strong>[2026-10 · 发表][CoT Compression Conditions] When Compression Helps and When It Hurts: Condition-Aware Analysis of Chain-of-Thought Distillation</strong> [EMNLP 2026 · Main] <a href="https://aclanthology.org/2026.emnlp-main.1543/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.1543.pdf">PDF</a> · <a href="https://github.com/EIT-NLP/CoT-Distillation-Compression">Project</a>
+把CoT蒸馏的评分信号、删除粒度、改写强度和训练/部署长度拆开，测量何种压缩可真正转成少输出。</p>
+</li>
+<li><p><strong>[2026-10 · 发表][Entropy-Guided] Demystifying Entropy Conflict: Why Reasoning Compression Stalls in Large Reasoning Models</strong> [EMNLP 2026 · Findings] <a href="https://aclanthology.org/2026.findings-emnlp.837/">Paper</a> · <a href="https://aclanthology.org/2026.findings-emnlp.837.pdf">PDF</a>
+先用只奖励短正确轨迹的阶段压缩，再提高采样探索恢复能力，研究长度与正确性目标的冲突。</p>
+</li>
+<li><p><strong>[2026-10] ToolGate: Token-Efficient Pre-Call Control for Tool-Augmented Vision-Language Agents</strong> [EMNLP 2026] <a href="https://aclanthology.org/2026.emnlp-main.384/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.384.pdf">PDF</a> · <a href="https://github.com/iamlilAJ/toolgate">Code</a>
+对拟执行工具调用先作execute/skip门控：冻结文本嵌入+结构特征的L2 logistic regression；监督标签为调用前错、调用后对且最终成功。它是监督学习的外部控制器，作为RL工具策略的成本对照。</p>
+</li>
+<li><p><strong>[2026-09 · 公开记录][TokenProbe] On the Token Value Inequality in Efficient Reasoning</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2609.33970">Paper</a> · <a href="https://arxiv.org/pdf/2609.33970v1">PDF</a> · <a href="https://runjia.tech/tokenprobe/">Project</a>
+以轨迹内标准化log概率寻找高密度窗口，区别诊断相关性与选择性GRPO优化的效果。</p>
+</li>
+<li><p><strong>[2026-09 · 公开记录][ConfSFT] Learning to Stop without Learning to Stop: Self-Supervised Confidence Training Improves Reasoning Efficiency</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2609.31619v1">Paper</a> · <a href="https://arxiv.org/pdf/2609.31619v1">PDF</a>
+只监督中间推理状态的自生成置信度标签，测试时正常生成，不额外触发置信度早停。</p>
+</li>
+<li><p><strong>[2026-08 · 公开记录][MIST] Every Token Leaves a Ripple in the Stream of Thought: Eliciting Model-Internal Token Saliency for Chain-of-Thought Compression</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2608.31066v3">Paper</a> · <a href="https://arxiv.org/pdf/2608.31066v3">PDF</a>
+用残差流中token的必要性与充分性一阶代理打分，剪出训练链后适配模型生成更短推理。</p>
+</li>
+<li><p><strong>[2026-08 · 公开记录][VIG] VIG: Visual Information Gain as a Reward Signal for Multimodal Chain-of-Thought Compression</strong> [EMNLP 2026 · Findings] <a href="https://aclanthology.org/2026.findings-emnlp.219/">Paper</a> · <a href="https://aclanthology.org/2026.findings-emnlp.219.pdf">PDF</a> · <a href="https://github.com/chaser682/vig">Code</a>
+把有图/去图两次前向的预测熵差作为GRPO奖励，压缩多模态输出推理而非视觉输入token。</p>
+</li>
+<li><p><strong>[2026-07 · 发表][DREAM · Dual Phase] A Reward-Guided Dual-Phase Framework for Adaptive Inference-Time Reasoning</strong> [ACL 2026 · Findings] <a href="https://aclanthology.org/2026.findings-acl.511/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.511.pdf">PDF</a>
+把每步规划与执行分开采样评分，以双阈值早停或追加样本在两阶段间分配搜索计算。</p>
+</li>
+<li><p><strong>[2026-07 · 发表][Reasoning for Summarization] Understanding LLM Reasoning for Abstractive Summarization</strong> [ACL 2026 · Findings] <a href="https://aclanthology.org/2026.findings-acl.859/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.859.pdf">PDF</a>
+系统检验摘要任务的显式多步策略与内部思考预算，发现多思考常未提升保真压缩。</p>
+</li>
+<li><p><strong>[2026-07 · 发表][SAT] SAT: Balancing Reasoning Accuracy and Efficiency with Stepwise Adaptive Thinking</strong> [ACL 2026 · Main] <a href="https://aclanthology.org/2026.acl-long.2009/">Paper</a> · <a href="https://aclanthology.org/2026.acl-long.2009.pdf">PDF</a> · <a href="https://github.com/byxw13/SAT_Code">Code</a>
+以小型Pilot预测当前步骤的正确性代理，驱动NORMAL/FAST/SLOW/SKIP状态机控制推理详略。</p>
+</li>
+<li><p><strong>[2026-07 · 发表][Interlat] Enabling Agents to Communicate Entirely in Latent Space</strong> [ACL 2026 · Main] <a href="https://aclanthology.org/2026.acl-long.1248/">Paper</a> · <a href="https://aclanthology.org/2026.acl-long.1248.pdf">PDF</a> · <a href="https://github.com/XiaoDu-flying/Interlat">Code</a>
+训练代理用连续hidden-state消息通信，再让发送模型直接生成固定短latent序列，减少通信生成步骤。</p>
+</li>
+<li><p><strong>[2026-07 · 发表][STACK] Think Less, Know More: State-Aware Reasoning Compression with Knowledge Guidance for Efficient Reasoning</strong> [ACL 2026 · Findings] <a href="https://aclanthology.org/2026.findings-acl.1128/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.1128.pdf">PDF</a>
+以步骤熵选择知识引导或自提示压缩，构造在线长短训练对并用动态margin DPO学习简短推理。</p>
+</li>
+<li><p><strong>[2026-07 · 发表][LC-R1] Optimizing Length Compression in Large Reasoning Models</strong> [ACL 2026 · Main] <a href="https://aclanthology.org/2026.acl-long.146/">Paper</a> · <a href="https://aclanthology.org/2026.acl-long.146.pdf">PDF</a>
+借真值定位首次正确答案前缀，删去后续检查，再对压缩轨迹与结束think token施加GRPO奖励。</p>
+</li>
+<li><p><strong>[2026-07 · 发表][UCoT] Can Reasoning Path still be Effective as Input? Bridging Post-Reasoning to Chain-of-Thought Compression</strong> [ACL 2026 · Main] <a href="https://aclanthology.org/2026.acl-long.1810/">Paper</a> · <a href="https://aclanthology.org/2026.acl-long.1810.pdf">PDF</a> · <a href="https://github.com/czx-li/UCoT">Code</a>
+让1.5B模型由问题一次前向预测soft CoT，再训练7/8B回答器利用该前缀生成较短推理。</p>
+</li>
+<li><p><strong>[2026-07 · 发表][Post-think Targets] When Internalization Fails: Finding Better Targets for Reasoning Compression</strong> [ACL 2026 · Findings] <a href="https://aclanthology.org/2026.findings-acl.734/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.734.pdf">PDF</a>
+比较截断、分阶段内化和短目标蒸馏，发现压短think可能只把计算迁到post-think。</p>
+</li>
+<li><p><strong>[2026-07] When LLMs Develop Languages: Symbolic Communication for Efficient Multi-Agent Reasoning</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/pei26a.html">Paper</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/pei26a/pei26a.pdf">PDF</a>
+冻结LLM提出/批评/变异LSF词典、语法及约束，按正确且省token轨迹迭代；在线router可多轮组合并聚合。</p>
+</li>
+<li><p><strong>[2026-06-12] Are Online Skill and Memory Modules Always Worth Their Tokens? A Budget-Constrained Study of Web Agents</strong> [EMNLP 2026] <a href="https://aclanthology.org/2026.emnlp-main.1657/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.1657.pdf">PDF</a> · <a href="https://github.com/ServiceNow/budget-constrained-web-agents">Code</a>
+在在线Web任务中汇总actor与诱导/检索/验证的全部LLM token，将10步增强模块与15步及树裁剪vanilla比较；另测相同裁剪、更高步数及三运行任务级Any/All稳定性。</p>
+</li>
+<li><p><strong>[2026-06 · 首挂][CAVEWOMAN] CAVEWOMAN: How Large Language Models Behave Under Linguistic Input and Output Compression</strong> [EMNLP 2026 · Main] <a href="https://aclanthology.org/2026.emnlp-main.1235/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.1235.pdf">PDF</a> · <a href="https://github.com/danielle34/cavewoman">Code</a>
+在同题同模型上分别压问题与压回答，联合核算费用、答案准确和对原回答的语义一致性。</p>
+</li>
+<li><p><strong>[2026-06 · 公开记录][ADaPT] ADaPT: Token-Level Decoupling for Efficient Large Reasoning Models</strong> [ACL 2026 · Findings] <a href="https://aclanthology.org/2026.findings-acl.165/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.165.pdf">PDF</a> · <a href="https://github.com/SpongeBob-0715/ADaPT_Token_Level_Decoupling">Code</a>
+把效率奖励限制到首个推理模式token，用双模式rollout学习何时快答与何时长思考。</p>
+</li>
+<li><p><strong>[2026-05 · 首挂][HAB] Thinking Economically: A Hierarchical Framework for Adaptive-Complexity Reasoning in LLMs</strong> [ACL 2026 · Findings] <a href="https://aclanthology.org/2026.findings-acl.1965/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.1965.pdf">PDF</a>
+先学问题级推理深度类别，再以步骤PPL排序、扰动质量斜率和训练期梯度剪枝学习细粒度保留。</p>
+</li>
+<li><p><strong>[2026-05 · 首挂][RACER] Reasoning Is Not Free: Robust Adaptive Cost-Efficient Routing for LLM-as-a-Judge</strong> [ICML 2026 · Main] <a href="https://proceedings.mlr.press/v306/zhang26iv.html">Paper</a> · <a href="https://github.com/mlresearch/v306/raw/refs/heads/main/assets/zhang26iv/zhang26iv.pdf">PDF</a> · <a href="https://github.com/onepounchman/RACER">Code</a>
+以正确判断和生成成本训练think/no-think judge路由，在分布变化时分别对reward和cost作鲁棒重加权。</p>
+</li>
+<li><p><strong>[2026-04-19] AutoSearch: Adaptive Search Depth for Efficient Agentic RAG via Reinforcement Learning</strong> [Findings of ACL 2026] <a href="https://aclanthology.org/2026.findings-acl.1399/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.1399.pdf">PDF</a> · <a href="https://github.com/bofusun/AutoSearch">Code</a>
+用训练时的中间自答与参考答案匹配，学习减少足够搜索之后的冗余检索。</p>
+</li>
+<li><p><strong>[2026-04 · 公开记录][Shorthand for Thought] Shorthand for Thought: Compressing LLM Reasoning via Entropy-Guided Supertokens</strong> [COLM 2026] <a href="https://arxiv.org/abs/2604.26355v7">Paper</a> · <a href="https://arxiv.org/pdf/2604.26355v7">PDF</a> · <a href="https://github.com/writer/shorthand-for-thought">Code</a>
+用过滤后的跨词BPE合并高频推理短语，扩展250个supertokens，再以SFT学习采用新词表。</p>
+</li>
+<li><p><strong>[2026-04 · 公开记录][Decide Early / Explain Later] LLMs Decide Early and Explain Later: You Can Stop Them Early</strong> [EMNLP 2026 · Findings] <a href="https://aclanthology.org/2026.findings-emnlp.2412/">Paper</a> · <a href="https://aclanthology.org/2026.findings-emnlp.2412.pdf">PDF</a> · <a href="https://github.com/advin4603/LLMs-Decide-Early-And-Explain-Later">Code</a>
+以强制结束思考后的答案轨迹定位稳定时刻，再训练线性门控预测何时可提前输出。</p>
+</li>
+<li><p><strong>[2026-04 · 首挂][TRS] Thinking with Reasoning Skills: Fewer Tokens, More Accuracy</strong> [ACL 2026 · Industry] <a href="https://aclanthology.org/2026.acl-industry.154/">Paper</a> · <a href="https://aclanthology.org/2026.acl-industry.154.pdf">PDF</a> · <a href="https://github.com/stallone0000/Reasoning-Skill">Code</a>
+离线从成功/失败轨迹提取可检索的程序性skill，线上注入少量提示以减少重新探索。</p>
+</li>
+<li><p><strong>[2026-04 · 公开记录][CRISP] CRISP: Compressing Redundancy in Chain-of-Thought via Intrinsic Saliency Pruning</strong> [ACL 2026 · Findings] <a href="https://aclanthology.org/2026.findings-acl.1961/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.1961.pdf">PDF</a> · <a href="https://github.com/yslanprime/CRISP">Code</a>
+把结束思考位置的注意力作为离线步骤显著性，搜索删改融合后的训练轨迹，再SFT生成紧凑推理。</p>
+</li>
+<li><p><strong>[2026-04 · 公开记录][CROP] CROP: Token-Efficient Reasoning in Large Language Models via Regularized Prompt Optimization</strong> [AACL-IJCNLP 2026 · Main] <a href="https://aclanthology.org/2026.aacl-long.45/">Paper</a> · <a href="https://aclanthology.org/2026.aacl-long.45.pdf">PDF</a>
+离线聚合准确率与简洁性文本反馈，优化静态系统提示以减少在线输出推理token。</p>
+</li>
+<li><p><strong>[2026-04 · 公开记录][DTSR] When Is Thinking Enough? Early Exit via Sufficiency Assessment for Efficient Reasoning</strong> [ACL 2026 · Main] <a href="https://aclanthology.org/2026.acl-long.1080/">Paper</a> · <a href="https://aclanthology.org/2026.acl-long.1080.pdf">PDF</a>
+在反思词触发点调用同一模型检查当前思考是否足够，跳过过密检查后决定停止或继续。</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/dtsr-fig-01.png"><img alt="在反思信号处判断当前思考是否充分" decoding="async" height="516" loading="lazy" src="assets/figures/dtsr-fig-01.png" width="1824"/></a></p>
+<p class="figure-caption"><strong>在反思信号处判断当前思考是否充分。</strong> DTSR在反思信号出现时评估已有思考，按充分性决定结束或继续，并用k-token间隔控制后续检查频率。可联报检查次数、生成长度、准确率与完整时间，比较不同阈值和检查间隔。</p>
+<p class="figure-credit">图1 · Yang Xiang et al. · <a href="https://aclanthology.org/2026.acl-long.1080/">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>[2026-03 · 公开记录][CIB] Reasoning as Compression: Unifying Budget Forcing via the Conditional Information Bottleneck</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2603.08462v3">Paper</a> · <a href="https://arxiv.org/pdf/2603.08462v3">PDF</a>
+将推理压缩写为条件信息瓶颈目标，以正确性奖励与冻结语言模型先验的累计surprisal控制长度。</p>
+</li>
+<li><p><strong>[2026-03 · 发表][Confidence Leaps] Confidence Leaps in LLM Reasoning: Early Stopping and Cross-Model Transfer</strong> [EACL 2026 · Short] <a href="https://aclanthology.org/2026.eacl-short.43/">Paper</a> · <a href="https://aclanthology.org/2026.eacl-short.43.pdf">PDF</a> · <a href="https://github.com/tikhonovpavel/confidence-leaps-in-llm">Code</a>
+在多个选择题答案的概率突升时提前停止CoT，研究可跨模型转移的关键推理段。</p>
+</li>
+<li><p><strong>[2026-02 · 公开记录][Art of Efficient Reasoning] The Art of Efficient Reasoning: Data, Reward, and Optimization</strong> [EMNLP 2026 · Main] <a href="https://aclanthology.org/2026.emnlp-main.819/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.819.pdf">PDF</a> · <a href="https://wutaiqiang.github.io/project/Art">Project</a>
+以统一GRPO实验拆解长度适应、推理恢复、训练难度、负样本处理和rollout预算。</p>
+</li>
+<li><p><strong>[2026-02 · 公开记录][PACE] PACE: Prefix-Protected and Difficulty-Aware Compression for Efficient Reasoning</strong> [Findings · ACL 2026] <a href="https://aclanthology.org/2026.findings-acl.1545/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.1545.pdf">PDF</a> · <a href="https://github.com/JackWenx/PACE">Code</a>
+在GRPO中逐渐撤去受保护的推理前缀，并按训练rollout组的正确率调节长度惩罚。</p>
+</li>
+<li><p><strong>[2026-02 · 首挂][ARLCP] Stop Unnecessary Reflection: Training LRMs for Efficient Reasoning with Adaptive Reflection and Length Coordinated Penalty</strong> [ICLR 2026 · Main] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/08fe50bf209c57eecf0804f9f9ed639f-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/08fe50bf209c57eecf0804f9f9ed639f-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/ZeweiYu1/ARLCP">Code</a>
+用回答正确性乘动态反思/长度惩罚进行RLOO训练，让推理模型减少冗长反思与总输出。</p>
+</li>
+<li><p><strong>[2026-02 · 首挂][Efficiency Decomposition] Beyond Accuracy: Decomposing the Reasoning Efficiency of LLMs</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2602.09805">Paper</a> · <a href="https://arxiv.org/pdf/2602.09805v2">PDF</a>
+把正确答案/总生成token精确拆成完成率、完成后正确率与长度，另以声明的外部工作量分析冗长来源。</p>
+</li>
+<li><p><strong>[2026-02 · 公开记录][NEAT] NEAT: Neuron-Based Early Exit for Large Reasoning Models</strong> [ACL 2026 · Findings] <a href="https://aclanthology.org/2026.findings-acl.1231/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.1231.pdf">PDF</a> · <a href="https://github.com/KpKqwq/Early_Exist_Circuit">Code</a>
+校准少量终止相关神经元，在线以激活匹配在继续、抑制反思和提前结束之间分级控制。</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/neat-fig-02.png"><img alt="把退出神经元校准与推理干预分开" decoding="async" height="1256" loading="lazy" src="assets/figures/neat-fig-02.png" width="1824"/></a></p>
+<p class="figure-caption"><strong>把退出神经元校准与推理干预分开。</strong> NEAT左侧通过终止时刻归因与时间模式筛选退出相关神经元，右侧监测激活并决定继续、抑制反思或结束。校准样本、阈值、监测数量和实际推理时间可分别登记。</p>
+<p class="figure-credit">图2 · Kang Liu et al. · <a href="https://aclanthology.org/2026.findings-acl.1231/">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+<li><p><strong>[2026-01 · 首挂][V-Skip · CoT] Chain-of-Thought Compression Should Not Be Blind: V-Skip for Efficient Multimodal Reasoning via Dual-Path Anchoring</strong> [ACL 2026 · Main] <a href="https://aclanthology.org/2026.acl-long.887/">Paper</a> · <a href="https://aclanthology.org/2026.acl-long.887.pdf">PDF</a> · <a href="https://dongxu-zhang.github.io/v-skip.github.io/">Project</a>
+离线联合语言surprisal与跨模态attention保留推理token，再LoRA蒸馏为直接生成短多模态CoT。</p>
+</li>
+<li><p><strong>[2025-10-09] HiPRAG: Hierarchical Process Rewards for Efficient Agentic Retrieval Augmented Generation</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/85255cf8f2d2318cc7cffd0b1bc66625-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/85255cf8f2d2318cc7cffd0b1bc66625-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/qualidea1217/HiPRAG">Code</a>
+把轨迹拆成可解析的搜索/非搜索步骤，以分层过程奖励同时约束过搜和欠搜。</p>
+</li>
+<li><p><strong>[2025-10 · 首挂][LT Signals] Tracing the Traces: Latent Temporal Signals for Efficient and Accurate Reasoning</strong> [ICLR 2026 · Main] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/03e81b3bdb6c0a61093defd319d12203-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/03e81b3bdb6c0a61093defd319d12203-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/martinagvilas/LT-signals">Code</a>
+用分段hidden-state轨迹的净位移、累计位移和方向一致性，选择完整答案或提前保留一条采样路径。</p>
+</li>
+<li><p><strong>[2025-10 · 公开记录][Step Pruner] Beyond Token Length: Step Pruner for Efficient and Accurate Reasoning in Large Language Models</strong> [ACL 2026 · Findings] <a href="https://aclanthology.org/2026.findings-acl.94/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.94.pdf">PDF</a> · <a href="https://github.com/Guncuke/StepPruner">Code</a>
+用组内最少正确段落数作为奖励参照，以GRPO减少步骤冗余，并监测训练时合并段落的作弊。</p>
+</li>
+<li><p><strong>[2025-08 · 公开记录][CWSC] Confidence-Weighted Token Set Cover for Early Hypothesis Pruning in Self-Consistency</strong> [ACL 2026 · Findings] <a href="https://aclanthology.org/2026.findings-acl.2046/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.2046.pdf">PDF</a>
+以置信度加权的token集合覆盖，逐轮剪除并行self-consistency中的重复候选路径。</p>
+</li>
+<li><p><strong>[2025-06 · 公开记录][TLDR] Too Long, Do Re-weighting for Efficient LLM Reasoning Compression</strong> [ACL 2026 · Main] <a href="https://aclanthology.org/2026.acl-long.1856/">Paper</a> · <a href="https://aclanthology.org/2026.acl-long.1856.pdf">PDF</a> · <a href="https://github.com/zzli2022/TLDR">Code</a>
+根据开发集长度与准确率反馈，动态调整简单短轨迹与困难长轨迹的SFT采样权重。</p>
+</li>
+<li><p><strong>[2025-05 · 首挂][Plan-and-Budget] Plan and Budget: Effective and Efficient Test-Time Scaling on Reasoning Large Language Models</strong> [ICLR 2026 · Main] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/ae8d4084f418bb51575c2ca6c658a05b-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/ae8d4084f418bb51575c2ca6c658a05b-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/junhongmit/P-and-B">Code</a>
+以小planner分解问题与估难度，再按内容权重和位置衰减给各子问题提示局部预算。</p>
+</li>
+<li><p><strong>[2025-05 · 首挂][SelfBudgeter] SelfBudgeter: Adaptive Token Allocation for Efficient LLM Reasoning</strong> [ACL 2026 · Findings] <a href="https://aclanthology.org/2026.findings-acl.1063/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.1063.pdf">PDF</a>
+冷启动学先报预算再答题，以正确性、预算惩罚和长度遵从奖励训练逐题自适应输出。</p>
+</li>
+</ul>
+<h3 id="kv缓存与注意力">KV缓存与注意力</h3>
+<ul>
+<li><p><strong>[2026-11 · 首挂][VerKV] Verify Before You Fetch: Reliable KV Cache Compression for LLM Inference</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2611.11319">Paper</a> · <a href="https://arxiv.org/pdf/2611.11319v1">PDF</a> · <a href="https://github.com/epsilon-prime/verifiedKV">Code</a>
+GPU保留随机枢纽与key草图，CPU保留完整KV；先验证误差，再按查询补取所需条目。</p>
+</li>
+<li><p><strong>[2026-10 · 发表][DynaKV] One Size Does Not Fit All: Token-Wise Adaptive Compression for KV Cache</strong> [EMNLP 2026 · Main] <a href="https://aclanthology.org/2026.emnlp-main.524/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.524.pdf">PDF</a>
+按token与层动态保留不同数量的KV谱域前缀维度，以ragged连续存储和重建kernel兑现缓存压缩。</p>
+</li>
+<li><p><strong>[2026-10 · 发表][AnchorKV] AnchorKV: Training-Free KV Cache Compression via Joint Coverage Diversity and Semantic Importance Scoring</strong> [EMNLP 2026 · Main] <a href="https://aclanthology.org/2026.emnlp-main.2428/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.2428.pdf">PDF</a>
+prefill后保结构token、分块配额，再用偏离局部anchor的多样性乘causalattention重要度选择KV。</p>
+</li>
+<li><p><strong>[2026-10 · 发表][A³ · KV Fusion] A3: Attention-Aware Accurate KV Cache Fusion for Fast Large Language Model Serving</strong> [EMNLP 2026 · Main] <a href="https://aclanthology.org/2026.emnlp-main.113/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.113.pdf">PDF</a>
+缓存独立文档块，在恢复全局RoPE位置后只重算问题相关token，以部分attention修复代替整篇prefill。</p>
+</li>
+<li><p><strong>[2026-10 · 发表][ConsistKV] ConsistKV: Layer Adaptive KV Cache Compression via Cross Layer Consensus</strong> [EMNLP 2026 · Findings] <a href="https://aclanthology.org/2026.findings-emnlp.1793/">Paper</a> · <a href="https://aclanthology.org/2026.findings-emnlp.1793.pdf">PDF</a>
+把邻层token共识与当前层独有信号结合，再按层间分歧和注意力熵调整缓存预算。</p>
+</li>
+<li><p><strong>[2026-10 · 发表][LKV] LKV: End-to-End Learning of Head-wise Budgets and Token Selection for LLM KV Cache Eviction</strong> [EMNLP 2026 · Main] <a href="https://aclanthology.org/2026.emnlp-main.1183/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.1183.pdf">PDF</a> · <a href="https://github.com/enszhou/LKV">Code</a>
+用可微预算与逐头KV打分网络学习query-agnostic淘汰，并蒸馏冻结Full Cache模型的输出。</p>
+</li>
+<li><p><strong>[2026-10 · 发表][KV Faithfulness] Does Accuracy Equal Evidence? Reasoning Faithfulness under KV Cache Compression</strong> [EMNLP 2026 · Findings] <a href="https://aclanthology.org/2026.findings-emnlp.350/">Paper</a> · <a href="https://aclanthology.org/2026.findings-emnlp.350.pdf">PDF</a> · <a href="https://github.com/famous-blue-raincoat/Safe_KV_Compress">Code</a>
+固定完整推理轨迹后只压其KV，分别测答案、可审计推导和抗错误提示，诊断准确率掩盖的证据损失。</p>
+</li>
+<li><p><strong>[2026-09-29][ProphetKV] ProphetKV: User-Query-Driven Selective Recomputation for Efficient KV Cache Reuse in Retrieval-Augmented Generation</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/wang26y.html">Paper</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/wang26y/wang26y.pdf">PDF</a>
+ProphetKV以跨层query到上下文注意力，为独立文档KV缓存的局部重算挑选token。</p>
+</li>
+<li><p><strong>[2026-09-29] EAKV: An Entropy-Driven Adaptive KV Compression Framework for Long Video Understanding</strong> [ICML 2026 · Main] <a href="https://proceedings.mlr.press/v306/hu26ab.html">Paper</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/hu26ab/hu26ab.pdf">PDF</a>
+RoPE前计算各层各头注意力熵，将30%预算均分作安全底座、其余按标准化熵softmax分配；快升慢衰稳定重要度，保留top-K并合并残差为锚点。</p>
+</li>
+<li><p><strong>[2026-09-29] Decouple and Cache: KV Cache Construction for Streaming Video Understanding</strong> [ICML 2026 · Main] <a href="https://proceedings.mlr.press/v306/pang26a.html">Paper</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/pang26a/pang26a.pdf">PDF</a> · <a href="https://github.com/pangzhan27/DSCache">Code</a>
+近期输入特征与较早累积KV分离；问题到达时由近期片段和sink构建即时KV再接入历史，减少旧上下文污染。RoPE前缓存支持位置搬移。</p>
+</li>
+<li><p><strong>[2026-09 · 发表][EntroKV] EntroKV: Entropy-Guided Dynamic Budget Allocation for KV-Cache Compression</strong> [ICML 2026 · Main] <a href="https://proceedings.mlr.press/v306/gao26a.html">Paper</a> · <a href="https://github.com/mlresearch/v306/raw/refs/heads/main/assets/gao26a/gao26a.pdf">PDF</a> · <a href="https://github.com/Taylor-Gavel/EntroKV">Code</a>
+以归一化注意力熵调节各KV头预算，可套用SnapKV、PyramidKV与D2O等已有打分器。</p>
+</li>
+<li><p><strong>[2026-09 · 公开记录][MetaKV] MetaKV: Adaptive KV Cache Compression for Constrained LLM Inference</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2609.07966v1">Paper</a> · <a href="https://arxiv.org/pdf/2609.07966v1">PDF</a> · <a href="https://github.com/MichaelWang0505/MetaKV">Code</a>
+在正确性、实际时延与峰值KV预算之间按prompt选择量化、驱逐、稀疏访问或不压缩配置。</p>
+</li>
+<li><p><strong>[2026-07 · 首挂][HiKV] HiKV: Hierarchical Importance-Aware KV Cache With Hardware Acceleration for LLM Decoding</strong> [IEEE TCSI 2026 · Journal] <a href="https://doi.org/10.1109/TCSI.2026.3716602">Paper</a> · <a href="https://arxiv.org/pdf/2607.22389v1">PDF</a>
+以token级保留和元素级读取两层重要性压缩，协同设计可重构排序器减少外存流量。</p>
+</li>
+<li><p><strong>[2026-07 · 公开记录][KV compression risk] The risk of KV cache compression</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2607.01520v2">Paper</a> · <a href="https://arxiv.org/pdf/2607.01520v2">PDF</a> · <a href="https://github.com/lukashaverbeck/kv-risk">Code</a>
+把KV压缩写成单头attention的稀疏加权近似，区分已知未来query分布与完全未知时的minimax风险。</p>
+</li>
+<li><p><strong>[2026-07 · 发表][REAL] REAL: REtrieval-reAsoning and Logic-constructed Attention Behaviors for Long-Context KV Cache Compression</strong> [ACL 2026 · Main] <a href="https://aclanthology.org/2026.acl-long.1811/">Paper</a> · <a href="https://aclanthology.org/2026.acl-long.1811.pdf">PDF</a> · <a href="https://github.com/yonseicasl/REAL">Code</a>
+以手工needle区分检索推理、偏置和干扰注意力，按各头INF分数分配缓存，再用querywindow选token。</p>
+</li>
+<li><p><strong>[2026-07 · 发表][FastKV] FastKV: Decoupling of Context Reduction and KV Cache Compression for Prefill-Decoding Acceleration</strong> [ACL 2026 · Findings] <a href="https://aclanthology.org/2026.findings-acl.1610/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.1610.pdf">PDF</a> · <a href="https://github.com/dongwonjo/FastKV">Code</a>
+先让浅层处理完整上下文，再单层选择少量hidden向深层传播；每层KV保留预算独立设置。</p>
+</li>
+<li><p><strong>[2026-07 · 发表][HalluKV] Anchoring the Cache: Mitigating Contextual Hallucination in KV-Compressed Long-Context Summarization</strong> [ACL 2026 · Main] <a href="https://aclanthology.org/2026.acl-long.1542/">Paper</a> · <a href="https://aclanthology.org/2026.acl-long.1542.pdf">PDF</a>
+在压缩prefill缓存上，删除部分retrieval heads的已生成token缓存，促使摘要持续回看源文。</p>
+</li>
+<li><p><strong>[2026-07 · 发表][ContrastKV] ContrastKV: Robust KV Cache Eviction via Contrastive Signal Fusion for Multi-Query Generalization</strong> [ACL 2026 · Main] <a href="https://aclanthology.org/2026.acl-long.417/">Paper</a> · <a href="https://aclanthology.org/2026.acl-long.417.pdf">PDF</a>
+用知识库重构与随机噪声两个代理查询的注意力差异，构造可复用的query-agnostic缓存。</p>
+</li>
+<li><p><strong>[2026-07 · 发表][MaskKV] Mask Tokens as Prophet: Fine-Grained Cache Eviction for Efficient dLLM Inference</strong> [ACL 2026 · Findings] <a href="https://aclanthology.org/2026.findings-acl.170/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.170.pdf">PDF</a>
+为扩散语言模型用mask查询选择prompt缓存，并联合层预算、头预算与系统缓存优化。</p>
+</li>
+<li><p><strong>[2026-07] RelayCaching: Accelerating LLM Collaboration via Decoding KV Cache Reuse</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/geng26a.html">Paper</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/geng26a/geng26a.pdf">PDF</a> · <a href="https://github.com/YingshengGeng/RelayCaching">Code</a>
+跨兼容模型代理复用解码KV：搬移RoPE前缓存，离线相似度定位关键层区间，合并值方向偏移、累计注意力影响和末尾token后局部重算。相对均值阈值随输入改变保留量。</p>
+</li>
+<li><p><strong>[2026-07] HERMES: KV Cache as Hierarchical Memory for Efficient Streaming Video Understanding</strong> [ACL 2026] <a href="https://aclanthology.org/2026.acl-long.381/">Paper</a> · <a href="https://aclanthology.org/2026.acl-long.381.pdf">PDF</a>
+浅层偏近期、深层偏语义、中层混合保留KV；跨层平滑重要度并汇总淘汰token，流式延迟更新RoPE。</p>
+</li>
+<li><p><strong>[2026-06-03][LazyAttention] LazyAttention: Efficient Retrieval-Augmented Generation with Deferred Positional Encoding</strong> [ICML 2026] <a href="https://proceedings.mlr.press/v306/xia26f.html">Paper</a> · <a href="https://arxiv.org/pdf/2606.04302">PDF</a> · <a href="https://github.com/illinoisdata/lazy-attention">Code</a>
+LazyAttention把位置调整延迟到attention kernel，让同一份文档KV在不同逻辑偏移复用。</p>
+</li>
+<li><p><strong>[2026-06 · 公开记录][CompressKV] CompressKV: Semantic-Retrieval-Guided KV-Cache Compression for Resource-Efficient Long-Context LLM Inference</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2606.24467v1">Paper</a> · <a href="https://arxiv.org/pdf/2606.24467v1">PDF</a> · <a href="https://github.com/TUDa-HWAI/CompressKV">Code</a>
+按答案跨度注意力识别语义检索头，用其选token，再按离线重建误差分配层预算。</p>
+</li>
+<li><p><strong>[2026-04 · 公开记录][TriAttention] TriAttention: Efficient Long Reasoning with Trigonometric KV Compression</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2604.04921v1">Paper</a> · <a href="https://arxiv.org/pdf/2604.04921v1">PDF</a> · <a href="https://github.com/WeianMao/triattention">Code</a>
+用pre-RoPE查询中心预测未来距离偏好，结合频带范数与集中度给KV打分，避免仅依赖最近的查询窗口。</p>
+</li>
+<li><p><strong>[2026-03 · 首挂][LookaheadKV] LookaheadKV: Fast and Accurate KV Cache Eviction by Glimpsing into the Future without Generation</strong> [ICLR 2026 · Main] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/746222c1871d3fa7a94bdacabc34e26c-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/746222c1871d3fa7a94bdacabc34e26c-Paper-Conference.pdf">PDF</a> · <a href="https://github.com/SamsungLabs/LookaheadKV">Code</a>
+学习32个软lookahead token与仅作用于这些位置的LoRA，预测生成响应的attention重要度以替代在线草稿。</p>
+</li>
+<li><p><strong>[2026-03 · 发表][CacheNotes] CacheNotes: Task-Aware Key-Value Cache Compression for Reasoning-Intensive Knowledge Tasks</strong> [EACL 2026 · Main] <a href="https://aclanthology.org/2026.eacl-long.309/">Paper</a> · <a href="https://aclanthology.org/2026.eacl-long.309.pdf">PDF</a> · <a href="https://github.com/giulio98/cachenotes">Code</a>
+离线生成任务导向cheat sheet，再用其query对原corpus KV打分压缩，线上只复用原文KV。</p>
+</li>
+<li><p><strong>[2026][AdaCache] AdaCache: Adaptive Caching and Context Augmentation for Efficient LLM Serving</strong> [ICLR 2026] <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/0c0d84e06a860e20ccd2907bff2b6339-Abstract-Conference.html">Paper</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/0c0d84e06a860e20ccd2907bff2b6339-Paper-Conference.pdf">PDF</a>
+结合硬前缀、软前缀与独立KV缓存，以不同重算比例和置信门控渐进加入已检索chunk。</p>
+</li>
+<li><p><strong>[2025-08 · 公开记录][GraphKV] GraphKV: Breaking the Static Selection Paradigm with Graph-Based KV Cache Eviction</strong> [EMNLP 2025 · Main] <a href="https://aclanthology.org/2025.emnlp-main.1112/">Paper</a> · <a href="https://aclanthology.org/2025.emnlp-main.1112.pdf">PDF</a>
+在既有KV重要性分数上构建稀疏相似图，传播衰减信号以减少高分token之间的重复。</p>
+</li>
+<li><p><strong>[2025-05 · 公开记录][KVzip] KVzip: Query-Agnostic KV Cache Compression with Context Reconstruction</strong> [arXiv 2025] <a href="https://arxiv.org/abs/2505.23416v2">Paper</a> · <a href="https://arxiv.org/pdf/2505.23416v2">PDF</a> · <a href="https://github.com/snu-mllab/KVzip">Code</a>
+通过teacher-forced原文重建测量缓存重要性，构造可供同一上下文多个新问题复用的压缩KV。</p>
+</li>
+</ul>
+<h3 id="图像视频表示与计算">图像视频表示与计算</h3>
+<ul>
+<li><p><strong>[2026-11 · 首挂][SOC] Omni-modal Compression can be Surprisingly Simple</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2611.39519">Paper</a> · <a href="https://arxiv.org/pdf/2611.39519v1">PDF</a> · <a href="https://github.com/jerryliang24/Simple-Omni-Compression">Code</a>
+以均匀时间配额和encoder显著性/特征多样性作为强简单基线，再在中层用问题attention精炼多模态上下文。</p>
+</li>
+<li><p><strong>[2026-11 · 首挂][SemGeo] Semantic-Guided Geometric Decoding for Token-Efficient Visual Grounding</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2611.22577">Paper</a> · <a href="https://arxiv.org/pdf/2611.22577v1">PDF</a>
+把每物体四坐标的串行输出换为一个粗网格proposal，再用小几何decoder并行恢复精确边框。</p>
+</li>
+<li><p><strong>[2026-10 · 首挂][Foveated Compression] Foveated Compression: Selective High-Resolution Preservation for Token-Efficient VLMs</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2610.07729">Paper</a> · <a href="https://arxiv.org/pdf/2610.07729v2">PDF</a> · <a href="https://github.com/Donghyun99/Foveated-Compression">Code</a>
+在固定视觉输入预算中保一个高分辨率区域，并用强降采样与穷举区域oracle诊断选择器的真实差距。</p>
+</li>
+<li><p><strong>[2026-10 · 发表][CondenseVLM] From Saliency Ranking to Evidence Preservation: Visual Token Condensation for Efficient Multimodal Reasoning</strong> [EMNLP 2026 · Main] <a href="https://aclanthology.org/2026.emnlp-main.771/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.771.pdf">PDF</a>
+以证据覆盖、上下文锚点和空间约束合并取代单个视觉token显著性排序。</p>
+</li>
+<li><p><strong>[2026-10] MemoryCard: Topic-Aware Multi-Modal Clue Compression for Long-Video Question Answering</strong> [EMNLP 2026 · Main] <a href="https://aclanthology.org/2026.emnlp-main.553/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.553.pdf">PDF</a> · <a href="https://github.com/NEUIR/MemoryCard">Code</a>
+将事件片段、语义gist、代表帧、转写和时间跨度渲染为统一记忆卡片，再按问题检索。</p>
+</li>
+<li><p><strong>[2026-09-29] VidLaDA: Bidirectional Diffusion Large Language Models for Efficient Video Understanding</strong> [ICML 2026 · Main] <a href="https://proceedings.mlr.press/v306/he26c.html">Paper</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/he26c/he26c.pdf">PDF</a> · <a href="https://github.com/ShareLab-SII/VidLaDA">Code</a>
+LLaDA双向扩散读取完整视频；MARS按模态和深度改变KV刷新频率，文本与深层更常刷新。首步全注意力，视觉刷新结合局部帧与全局锚点。</p>
+</li>
+<li><p><strong>[2026-09 · 公开记录][CoViST] CoViST: Visual Token Compression via Composable States</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2609.33397v1">Paper</a> · <a href="https://arxiv.org/pdf/2609.33397v1">PDF</a>
+把代表特征、原位置、有效贡献权重与选择记录组成可继续压缩的状态，并显式进入attention。</p>
+</li>
+<li><p><strong>[2026-09 · 公开记录][CoverPruner] Who Speaks for the Pruned? Visual Token Pruning as Coverage Optimization</strong> [EMNLP 2026 · Main] <a href="https://aclanthology.org/2026.emnlp-main.349/">Paper</a> · <a href="https://arxiv.org/pdf/2609.03158v1">PDF</a>
+把token选择改成覆盖被删证据的集合优化，以首层问题注意力作需求权重，保留原始代表而不合并。</p>
+</li>
+<li><p><strong>[2026-08 · 公开记录][AVTP] Adaptive Visual Token Pruning for Efficient Multi-Image Understanding in Large Visual Language Models</strong> [Findings · EMNLP 2026] <a href="https://aclanthology.org/2026.findings-emnlp.122/">Paper</a> · <a href="https://arxiv.org/pdf/2608.26806v2">PDF</a> · <a href="https://github.com/zry13/AVTP">Code</a>
+以跨层隐藏状态变化代替在线完整attention打分，预先选择架构适合的剪枝层，并在多图间调节保留量。</p>
+</li>
+<li><p><strong>[2026-07 · 发表][LaT] Look and Think: Efficient Multimodal Reasoning via Modality-Decoupled Compression</strong> [ACL 2026 · Findings] <a href="https://aclanthology.org/2026.findings-acl.1241/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.1241.pdf">PDF</a>
+训练模型声明looking或thinking步骤，思考时暂移视觉KV，并压缩旧步骤、保留最近互补模态的细节。</p>
+</li>
+<li><p><strong>[2026-06 · 首挂][Visual-Skip · Attention] Look Less, Reason More: Block-wise Attention Skipping for Efficient Multimodal LLMs</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2606.08511">Paper</a> · <a href="https://arxiv.org/pdf/2606.08511v1">PDF</a>
+不删视觉token，而在任务校准认为冗余的层跳过视觉query注意力，保留文本读取视觉K/V和全部FFN。</p>
+</li>
+<li><p><strong>[2026-06 · 发表][IF-Prune] IF-Prune: Information-Flow Guided Token Pruning for Efficient Vision-Language Models</strong> [CVPR 2026 · Main] <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Sun_IF-Prune_Information-Flow_Guided_Token_Pruning_for_Efficient_Vision-Language_Models_CVPR_2026_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Sun_IF-Prune_Information-Flow_Guided_Token_Pruning_for_Efficient_Vision-Language_Models_CVPR_2026_paper.pdf">PDF</a>
+训练小VLM的token级高斯后验与共享先验，以KL打分单次prefill指导同架构大VLM剪视觉输入。</p>
+</li>
+<li><p><strong>[2026-04 · 首挂][Geo3DPruner] Geometry-Guided 3D Visual Token Pruning for Video-Language Models</strong> [CVPR 2026 · Main] <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Li_Geometry-Guided_3D_Visual_Token_Pruning_for_Video-Language_Models_CVPR_2026_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Li_Geometry-Guided_3D_Visual_Token_Pruning_for_Video-Language_Models_CVPR_2026_paper.pdf">PDF</a> · <a href="https://github.com/homothetic/Geo3DPruner">Code</a>
+利用额外3D几何encoder把跨视角token归到voxel，先体素内选代表，再迭代选择空间多样体素。</p>
+</li>
+<li><p><strong>[2026-04 · 公开记录][EvoComp] EvoComp: Learning Visual Token Compression for Multimodal Large Language Models via Semantic-Guided Evolutionary Labeling</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2604.17087v1">Paper</a> · <a href="https://arxiv.org/pdf/2604.17087v1">PDF</a>
+用答案损失引导进化搜索建立token标签，再训练小型视觉—文本选择器，在冻结MLLM上裁剪输入。</p>
+</li>
+<li><p><strong>[2026-04 · 公开记录][DSTP] Why and When Visual Token Pruning Fails? A Study on Relevant Visual Information Shift in MLLMs Decoding</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2604.12358v2">Paper</a> · <a href="https://arxiv.org/pdf/2604.12358v2">PDF</a> · <a href="https://ptkjw1997.github.io/DSTP-page/">Project</a>
+检测decode阶段视觉注意力转移，在短暂窗口内恢复先前未激活的视觉token以支持多步推理。</p>
+</li>
+<li><p><strong>[2026-04 · 首挂][HAWK] HAWK: Head Importance-Aware Visual Token Pruning in Multimodal Models</strong> [CVPR 2026 · Main] <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Zhu_HAWK_Head_Importance-Aware_Visual_Token_Pruning_in_Multimodal_Models_CVPR_2026_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Zhu_HAWK_Head_Importance-Aware_Visual_Token_Pruning_in_Multimodal_Models_CVPR_2026_paper.pdf">PDF</a>
+将离线head消融的静态权重，与不加RoPE的在线text—vision相关分数相乘，按分数保留视觉token。</p>
+</li>
+<li><p><strong>[2026-03 · 首挂][ForestPrune] ForestPrune: High-ratio Visual Token Compression for Video Multimodal Large Language Models Via Spatial-Temporal Forest Modeling</strong> [CVPR 2026 · Findings] <a href="https://openaccess.thecvf.com/content/CVPR2026F/html/Ju_ForestPrune_High-ratio_Visual_Token_Compression_for_Video_Multimodal_Large_Language_CVPRF_2026_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026F/papers/Ju_ForestPrune_High-ratio_Visual_Token_Compression_for_Video_Multimodal_Large_Language_CVPRF_2026_paper.pdf">PDF</a> · <a href="https://github.com/luminousllsa/ForestPrune">Code</a>
+对跨帧候选token建语义、位置和时间约束的森林，按树深/根干叶角色启发式删token。</p>
+</li>
+<li><p><strong>[2026-03 · 首挂][Unified ST Compression] Unified Spatiotemporal Token Compression for Video-LLMs at Ultra-Low Retention</strong> [CVPR 2026 · Main] <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Du_Unified_Spatiotemporal_Token_Compression_for_Video-LLMs_at_Ultra-Low_Retention_CVPR_2026_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Du_Unified_Spatiotemporal_Token_Compression_for_Video-LLMs_at_Ultra-Low_Retention_CVPR_2026_paper.pdf">PDF</a>
+跨时空把高attention且低相似token留入主池，残余DPC-KNN聚类回收，再在LLM内按问题attention/相似度合并。</p>
+</li>
+<li><p><strong>[2026-02 · 首挂][Stateful Hybrid] Stateful Token Reduction for Long-Video Hybrid VLMs</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2603.00198">Paper</a> · <a href="https://arxiv.org/pdf/2603.00198v2">PDF</a>
+针对Mamba—Attention混合长视频模型，晚期渐进减token并剔除SSM位置衰减对相关性排序的干扰。</p>
+</li>
+<li><p><strong>[2026-02 · 首挂][DUET-VLM] DUET-VLM: Dual stage Unified Efficient Token reduction for VLM Training and Inference</strong> [CVPR 2026 · Main] <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Singh_DUET-VLM_Dual_stage_Unified_Efficient_Token_reduction_for_VLM_Training_CVPR_2026_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Singh_DUET-VLM_Dual_stage_Unified_Efficient_Token_reduction_for_VLM_Training_CVPR_2026_paper.pdf">PDF</a> · <a href="https://github.com/AMD-AGI/DUET-VLM">Code</a>
+在VisionZip式显著token外，对残余token作小邻域聚合，再用PyramidDrop式层内text引导逐阶段减少视觉序列。</p>
+</li>
+<li><p><strong>[2026-02 · 公开记录][EntropyPrune] EntropyPrune: Matrix Entropy Guided Visual Token Pruning for Multimodal Large Language Models</strong> [EMNLP 2026 · Findings] <a href="https://aclanthology.org/2026.findings-emnlp.385/">Paper</a> · <a href="https://aclanthology.org/2026.findings-emnlp.385.pdf">PDF</a> · <a href="https://github.com/YahongWang1/EntropyPrune">Code</a>
+先以层间矩阵熵下降定位剪枝层，再以token跨头表示的谱熵保留视觉信息较丰富的token。</p>
+</li>
+<li><p><strong>[2026] Scaling the Long Video Understanding of Multimodal Large Language Models via Visual Memory Mechanism</strong> [CVPR 2026 · Main] <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Chen_Scaling_the_Long_Video_Understanding_of_Multimodal_Large_Language_Models_CVPR_2026_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Chen_Scaling_the_Long_Video_Understanding_of_Multimodal_Large_Language_Models_CVPR_2026_paper.pdf">PDF</a> · <a href="https://github.com/city1517/FlexMem">Code</a>
+双上下文/局部KV库迭代压缩并按需召回历史片段。MemIndex用三层、每层五个视觉索引特征拟合编码相关性，快速选择8帧片段。</p>
+</li>
+<li><p><strong>[2025-12 · 首挂][Information Horizon] When Token Pruning is Worse than Random: Understanding Visual Token Information in VLLMs</strong> [CVPR 2026 · Main] <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Wang_When_Token_Pruning_is_Worse_than_Random_Understanding_Visual_Token_CVPR_2026_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Wang_When_Token_Pruning_is_Worse_than_Random_Understanding_Visual_Token_CVPR_2026_paper.pdf">PDF</a> · <a href="https://github.com/YahongWang1/Information-Horizon">Code</a>
+以单视觉token对首个gold答案token概率的增量作诊断，揭示深层精细选择常接近随机，并组合浅层选择与深层随机剪枝。</p>
+</li>
+<li><p><strong>[2025-10 · 首挂][VTC-Bench] Are We Using the Right Benchmark: An Evaluation Framework for Visual Token Compression Methods</strong> [ACL 2026 · Main] <a href="https://aclanthology.org/2026.acl-long.195/">Paper</a> · <a href="https://aclanthology.org/2026.acl-long.195.pdf">PDF</a> · <a href="https://github.com/Chenfei-Liao/VTC-Bench">Code</a>
+用原图可答但同预算降采样失败的样本构建视觉压缩敏感子集，补充全数据集平均分。</p>
+</li>
+<li><p><strong>[2025-09 · 首挂][ZOO-Prune] ZOO-Prune: Training-Free Token Pruning via Zeroth-Order Gradient Estimation in Vision-Language Models</strong> [CVPR 2026 · Main] <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Kim_ZOO-Prune_Training-Free_Token_Pruning_via_Zeroth-Order_Gradient_Estimation_in_Vision-Language_CVPR_2026_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Kim_ZOO-Prune_Training-Free_Token_Pruning_via_Zeroth-Order_Gradient_Estimation_in_Vision-Language_CVPR_2026_paper.pdf">PDF</a> · <a href="https://aim-skku.github.io/ZOO-Prune">Project</a>
+用projector局部随机扰动响应而非反向传播估token敏感度，再乘多样性greedy选视觉token。</p>
+</li>
+<li><p><strong>[2025-07 · 首挂][TransPrune] TransPrune: Token Transition Pruning for Efficient Large Vision-Language Model</strong> [CVPR 2026 · Main] <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Li_TransPrune_Token_Transition_Pruning_for_Efficient_Large_Vision-Language_Model_CVPR_2026_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Li_TransPrune_Token_Transition_Pruning_for_Efficient_Large_Vision-Language_Model_CVPR_2026_paper.pdf">PDF</a> · <a href="https://github.com/liaolea/TransPrune">Code</a>
+以视觉token跨模块幅度和方向变化的累积量结合指令attention进行LLM内部渐进剪枝。</p>
+</li>
+<li><p><strong>[2025-07 · 公开记录][STTM] Multi-Granular Spatio-Temporal Token Merging for Training-Free Acceleration of Video LLMs</strong> [ICCV 2025] <a href="https://openaccess.thecvf.com/content/ICCV2025/html/Hyun_Multi-Granular_Spatio-Temporal_Token_Merging_for_Training-Free_Acceleration_of_Video_LLMs_ICCV_2025_paper.html">Paper</a> · <a href="https://arxiv.org/pdf/2507.07990v1">PDF</a> · <a href="https://github.com/HYUNJS/STTM">Code</a>
+先用四叉树选择空间粒度，再把跨帧重叠且相似的区域并向早帧，以一次合并减少视频prefill。</p>
+</li>
+<li><p><strong>[2025 · 年份][TEVA] Token-Efficient VLM: High-Resolution Image Understanding via Dynamic Region Proposal</strong> [ICCV 2025 · Main] <a href="https://openaccess.thecvf.com/content/ICCV2025/html/Jiang_Token-Efficient_VLM_High-Resolution_Image_Understanding_via_Dynamic_Region_Proposal_ICCV_2025_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/ICCV2025/papers/Jiang_Token-Efficient_VLM_High-Resolution_Image_Understanding_via_Dynamic_Region_Proposal_ICCV_2025_paper.pdf">PDF</a>
+在视觉编码前按query提出并检测相关区域，以固定总patch预算混合低分辨率全局和高分辨率局部。</p>
+</li>
+<li><p><strong>[2024-12 · 公开记录][Dynamic-VLM] Dynamic-VLM: Simple Dynamic Visual Token Compression for VideoLLM</strong> [ICCV 2025] <a href="https://openaccess.thecvf.com/content/ICCV2025/html/Wang_Dynamic-VLM_Simple_Dynamic_Visual_Token_Compression_for_VideoLLM_ICCV_2025_paper.html">Paper</a> · <a href="https://openaccess.thecvf.com/content/ICCV2025/papers/Wang_Dynamic-VLM_Simple_Dynamic_Visual_Token_Compression_for_VideoLLM_ICCV_2025_paper.pdf">PDF</a>
+在总视觉预算下调整每帧token数与帧数，并以大规模合成视频QA训练适应可变压缩。</p>
+</li>
+</ul>
+<h3 id="草稿与验证解码">草稿与验证解码</h3>
+<ul>
+<li><p><strong>[2026-10 · 发表][DART · Decoding] DART: Low-Latency Parallel Drafting with Continuity-Aware Tree Pruning for Speculative Decoding</strong> [EMNLP 2026 · Main] <a href="https://aclanthology.org/2026.emnlp-main.492/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.492.pdf">PDF</a>
+用目标多层隐状态和单层mask预测并行产生草稿logits，再以N-gram连贯性裁剪验证树。</p>
+</li>
+<li><p><strong>[2026-10] AgentSpec: Speculative Decoding for Batch Inference of LLM Agents</strong> [EMNLP 2026] <a href="https://aclanthology.org/2026.emnlp-main.585/">Paper</a> · <a href="https://aclanthology.org/2026.emnlp-main.585.pdf">PDF</a>
+代理应用传入agent/query身份与语义块界符；服务端用增量PDA跟踪当前块，只从同块同查询历史检索草稿，并按重复模式支持度分配批内推测token，再交目标模型验证。不是改变工具权限的同名规则系统。</p>
+</li>
+<li><p><strong>[2026-09 · 首挂][ALR + IRA] Recovering Off-Policy Supervision for Speculative Decoding</strong> [arXiv 2026] <a href="https://arxiv.org/abs/2609.38795">Paper</a> · <a href="https://arxiv.org/pdf/2609.38795v2">PDF</a> · <a href="https://github.com/js-lee-AI/ALR-IRA">Code</a>
+固定离策略训练语料不重写，利用target短greedy rollout重标草稿slot，并复用rollout中间状态训练次级anchor。</p>
+</li>
+<li><p><strong>[2026-07 · 发表][SPIDE] SPIDE: Serial and Parallel Intertwined Speculative Decoding</strong> [ACL 2026 · Findings] <a href="https://aclanthology.org/2026.findings-acl.1040/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.1040.pdf">PDF</a>
+以在线置信度预测接受长度，在串行草拟与验证同时继续草拟的并行模式间切换。</p>
+</li>
+<li><p><strong>[2026-01 · 首挂][ConfSpec] ConfSpec: Efficient Step-Level Speculative Reasoning via Confidence-Gated Verification</strong> [ACL 2026 · Main] <a href="https://aclanthology.org/2026.acl-long.1221/">Paper</a> · <a href="https://aclanthology.org/2026.acl-long.1221.pdf">PDF</a>
+草稿模型先判断候选与目标步骤的语义等价，高置信直接采纳，低置信升级目标判别。</p>
+</li>
+<li><p><strong>[2025-09 · 首挂][Speculative Verification] Speculative Verification: Exploiting Information Gain for Speculative Decoding</strong> [ACL 2026 · Findings] <a href="https://aclanthology.org/2026.findings-acl.1809/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.1809.pdf">PDF</a>
+增加小型companion预测草稿接受率，以接受信息与验证耗时剖面动态选择验证长度和批量分配。</p>
+</li>
+<li><p><strong>[2025-07 · 发表][EDD + PCT] Faster Speculative Decoding via Effective Draft Decoder with Pruned Candidate Tree</strong> [ACL 2025 · Main] <a href="https://aclanthology.org/2025.acl-long.486/">Paper</a> · <a href="https://aclanthology.org/2025.acl-long.486.pdf">PDF</a> · <a href="https://github.com/boom-R123/Faster_SD">Code</a>
+单层draft decoder借target hidden作soft prompt，以预计接受收益剪候选树，减少串行验证调用。</p>
+</li>
+<li><p><strong>[2025-05 · 首挂][SpecExtend] SpecExtend: A Drop-in Enhancement for Speculative Decoding of Long Sequences</strong> [ACL 2026 · Findings] <a href="https://aclanthology.org/2026.findings-acl.2153/">Paper</a> · <a href="https://aclanthology.org/2026.findings-acl.2153.pdf">PDF</a> · <a href="https://github.com/jycha98/SpecExtend">Code</a>
+不重训草稿，利用目标注意力跨模型检索重要上下文块，缩小草稿KV并优化长序列验证。</p>
+</li>
+<li><p><strong>[2025-02 · 首挂][LongSpec] LongSpec: Long-Context Lossless Speculative Decoding with Efficient Drafting and Verification</strong> [ACL 2026 · Main] <a href="https://aclanthology.org/2026.acl-long.83/">Paper</a> · <a href="https://aclanthology.org/2026.acl-long.83.pdf">PDF</a> · <a href="https://github.com/sail-sg/LongSpec">Code</a>
+训练常量额外KV的草稿层共享目标缓存，结合位置训练与混合树注意力加速长输入和长推理解码。</p>
+<figure class="paper-figure"><p class="figure-image"><a href="assets/figures/longspec-fig-02.png"><img alt="联合设计草稿缓存、位置覆盖与树验证" decoding="async" height="1264" loading="lazy" src="assets/figures/longspec-fig-02.png" width="1824"/></a></p>
+<p class="figure-caption"><strong>联合设计草稿缓存、位置覆盖与树验证。</strong> LongSpec将局部自注意力、对目标模型KV的交叉注意力、Anchor-Offset位置索引与Hybrid Tree Attention组合起来。分别核算草稿缓存、训练位置覆盖和验证开销，可以比较长上下文下的完整解码费用。</p>
+<p class="figure-credit">图2 · Penghui Yang et al. · <a href="https://aclanthology.org/2026.acl-long.83/">Paper</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figure>
+</li>
+</ul>
+<h2 id="contributing">Contributing</h2>
+<p>欢迎补充论文、作者实现及内容更正，格式见<a href="CONTRIBUTING.md">CONTRIBUTING</a>。</p>
+</main></body></html>

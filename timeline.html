@@ -1,0 +1,1448 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>timeline</title><style>body{margin:0;color:#1f2328;font:16px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:24px auto;padding:24px}h1,h2{border-bottom:1px solid #d1d9e0}a{color:#0969da}table{border-collapse:collapse;display:block;overflow:auto}th,td{border:1px solid #d1d9e0;padding:8px 12px}tr:nth-child(2n){background:#f6f8fa}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+
+.paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
+</style></head><body><main><h1 id="论文时间线与版本">论文时间线与版本</h1>
+<p><a href="README.html">返回论文目录</a></p>
+<p>索引日期、首次arXiv/其他公开记录、会期及论文集出版分别列示。空日期表示来源未提供；年份记录不补猜月份。通用稿件提交日期另标，不能代作首次arXiv。</p>
+<table>
+<thead>
+<tr>
+  <th>索引日期与依据</th>
+  <th>工作</th>
+  <th>首次arXiv/其他公开记录</th>
+  <th>正式发表</th>
+  <th>会期月份</th>
+  <th>正文版本与日期</th>
+  <th>方法重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>2023-10-09 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2023.emnlp-main.825/">LLMLingua</a></td>
+  <td>2023-10-09</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2310.05736v2</td>
+  <td>通过分层预算、迭代token删除与小模型指令对齐，压缩示例和上下文，同时保留高压缩时的任务损失。</td>
+</tr>
+<tr>
+  <td>2023-10-10 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2024.acl-long.91/">LongLLMLingua</a></td>
+  <td>2023-10-10</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2310.06839v2</td>
+  <td>用问题相关困惑度、文档重排、动态预算和子序列恢复，处理长上下文中的噪声与位置偏差。</td>
+</tr>
+<tr>
+  <td>2024-03-19 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2024.findings-acl.57/">LLMLingua-2</a></td>
+  <td>2024-03-19</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2403.12968v2</td>
+  <td>把GPT-4删词结果蒸馏成双向编码器的keep/drop分类，换取问题无关的并行文本压缩。</td>
+</tr>
+<tr>
+  <td>2024-04-22 · first_public_record</td>
+  <td><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/28ab418242603e0f7323e54185d19bde-Abstract-Conference.html">SnapKV</a></td>
+  <td>2024-04-22</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2404.14469v2</td>
+  <td>利用prefill尾部观察窗口的逐头注意力，池化选出prompt KV，减少后续decode访问。</td>
+</tr>
+<tr>
+  <td>2024-12-12 · first_public_record</td>
+  <td><a href="https://openaccess.thecvf.com/content/ICCV2025/html/Wang_Dynamic-VLM_Simple_Dynamic_Visual_Token_Compression_for_VideoLLM_ICCV_2025_paper.html">Dynamic-VLM</a></td>
+  <td>2024-12-12</td>
+  <td></td>
+  <td></td>
+  <td>ICCV2025官方正文PDF</td>
+  <td>在总视觉预算下调整每帧token数与帧数，并以大规模合成视频QA训练适应可变压缩。</td>
+</tr>
+<tr>
+  <td>2024-12-17 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2025.findings-acl.253/">EXIT</a></td>
+  <td>2024-12-17</td>
+  <td></td>
+  <td></td>
+  <td>ACL 2025 Findings official PDF</td>
+  <td>将候选句与所属整段文档共同输入分类器，并行预测Yes/No后按原顺序重组证据。</td>
+</tr>
+<tr>
+  <td>2024-12-24 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2025.findings-acl.1274/">TALE</a></td>
+  <td>2024-12-24</td>
+  <td></td>
+  <td></td>
+  <td>ACL 2025 Findings official PDF</td>
+  <td>区分在线估计预算并提示的TALE-EP，与离线搜索短而正确样本后进行SFT/DPO的TALE-PT。</td>
+</tr>
+<tr>
+  <td>2025 · year_only</td>
+  <td><a href="https://openaccess.thecvf.com/content/ICCV2025/html/Jiang_Token-Efficient_VLM_High-Resolution_Image_Understanding_via_Dynamic_Region_Proposal_ICCV_2025_paper.html">TEVA</a></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td>ICCV 2025 official PDF pp24147—24158</td>
+  <td>在视觉编码前按query提出并检测相关区域，以固定总patch预算混合低分辨率全局和高分辨率局部。</td>
+</tr>
+<tr>
+  <td>2025-01-22 · first_public_record</td>
+  <td><a href="https://arxiv.org/abs/2501.12959">EHPC</a></td>
+  <td>2025-01-22</td>
+  <td></td>
+  <td></td>
+  <td>NeurIPS 2025 official PDF</td>
+  <td>用合成证据探针定位 evaluator heads，再在早期预填充中打分并按原顺序保留重要 token。</td>
+</tr>
+<tr>
+  <td>2025-01-27 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2025.findings-acl.800/">PISCO</a></td>
+  <td>2025-01-27</td>
+  <td></td>
+  <td></td>
+  <td>ACL 2025 Findings official PDF</td>
+  <td>用原文读取器生成的回答做序列级蒸馏，同时适配压缩器和读取器，将文档转为可预计算软向量。</td>
+</tr>
+<tr>
+  <td>2025-02-17 · first_public_record</td>
+  <td><a href="https://arxiv.org/abs/2502.11493">DAST</a></td>
+  <td>2025-02-17</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2502.11493v1</td>
+  <td>将局部困惑度与全局注意力结合，在固定总软 token 预算下向不同上下文块动态分配容量。</td>
+</tr>
+<tr>
+  <td>2025-02-19 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1384/">CodePromptZip</a></td>
+  <td>2025-02-19</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2502.14925v2 正文HTML</td>
+  <td>按代码语法类别与下游任务构建删除优先级，以CodeT5和复制机制压缩检索代码示例。</td>
+</tr>
+<tr>
+  <td>2025-02-24 · arxiv_first_submission</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.83/">LongSpec</a></td>
+  <td>arXiv: 2025-02-24</td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Main official PDF</td>
+  <td>训练常量额外KV的草稿层共享目标缓存，结合位置训练与混合树注意力加速长输入和长推理解码。</td>
+</tr>
+<tr>
+  <td>2025-03-17 · first_public_record</td>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/064aae662bdd38d031e33596b215d50c-Abstract-Conference.html">OSCAR</a></td>
+  <td>2025-03-17</td>
+  <td></td>
+  <td></td>
+  <td>ICLR 2026 official PDF</td>
+  <td>以小型或浅层压缩器按问题在线生成软表示，并可共享一次前向同时进行文档重排。</td>
+</tr>
+<tr>
+  <td>2025-05-16 · arxiv_first_submission</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1063/">SelfBudgeter</a></td>
+  <td>arXiv: 2025-05-16</td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Findings official PDF</td>
+  <td>冷启动学先报预算再答题，以正确性、预算惩罚和长度遵从奖励训练逐题自适应输出。</td>
+</tr>
+<tr>
+  <td>2025-05-18 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.1324/">GMSA</a></td>
+  <td>2025-05-18</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2505.12215v2</td>
+  <td>平均合并连续token的编码表示，再以可训练语义对齐层连接软token与任务微调读取器。</td>
+</tr>
+<tr>
+  <td>2025-05-22 · arxiv_first_submission</td>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/ae8d4084f418bb51575c2ca6c658a05b-Abstract-Conference.html">Plan-and-Budget</a></td>
+  <td>arXiv: 2025-05-22</td>
+  <td>2026-04</td>
+  <td></td>
+  <td>ICLR 2026 · Main official PDF</td>
+  <td>以小planner分解问题与估难度，再按内容权重和位置衰减给各子问题提示局部预算。</td>
+</tr>
+<tr>
+  <td>2025-05-27 · arxiv_first_submission</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.2153/">SpecExtend</a></td>
+  <td>arXiv: 2025-05-27</td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Findings official PDF</td>
+  <td>不重训草稿，利用目标注意力跨模型检索重要上下文块，缩小草稿KV并优化长序列验证。</td>
+</tr>
+<tr>
+  <td>2025-05-29 · first_public_record</td>
+  <td><a href="https://arxiv.org/abs/2505.23416v2">KVzip</a></td>
+  <td>2025-05-29</td>
+  <td></td>
+  <td></td>
+  <td>arXiv2505.23416v2</td>
+  <td>通过teacher-forced原文重建测量缓存重要性，构造可供同一上下文多个新问题复用的压缩KV。</td>
+</tr>
+<tr>
+  <td>2025-06-03 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.1856/">TLDR</a></td>
+  <td>2025-06-03</td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Main official PDF</td>
+  <td>根据开发集长度与准确率反馈，动态调整简单短轨迹与困难长轨迹的SFT采样权重。</td>
+</tr>
+<tr>
+  <td>2025-07 · publication_month</td>
+  <td><a href="https://aclanthology.org/2025.acl-long.486/">EDD + PCT</a></td>
+  <td></td>
+  <td>2025-07</td>
+  <td></td>
+  <td>ACL 2025 · Main official PDF</td>
+  <td>单层draft decoder借target hidden作soft prompt，以预计接受收益剪候选树，减少串行验证调用。</td>
+</tr>
+<tr>
+  <td>2025-07-08 · arxiv_first_submission</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.661/">SARA</a></td>
+  <td>arXiv: 2025-07-08</td>
+  <td>2026-07</td>
+  <td>2026-07</td>
+  <td>ACL 2026 proceedings</td>
+  <td>把少量原文与单token压缩向量混合输入，并按嵌入新颖性或条件自信息重选证据。</td>
+</tr>
+<tr>
+  <td>2025-07-10 · first_public_record</td>
+  <td><a href="https://openaccess.thecvf.com/content/ICCV2025/html/Hyun_Multi-Granular_Spatio-Temporal_Token_Merging_for_Training-Free_Acceleration_of_Video_LLMs_ICCV_2025_paper.html">STTM</a></td>
+  <td>2025-07-10</td>
+  <td></td>
+  <td></td>
+  <td>arXiv2507.07990v1</td>
+  <td>先用四叉树选择空间粒度，再把跨帧重叠且相似的区域并向早帧，以一次合并减少视频prefill。</td>
+</tr>
+<tr>
+  <td>2025-07-24 · first_public_record</td>
+  <td><a href="https://arxiv.org/abs/2507.22931">ACC-RAG</a></td>
+  <td>2025-07-24</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2507.22931v3</td>
+  <td>离线生成按粒度组织的压缩表示，再用选择器判断当前问题是否已有足够上下文。</td>
+</tr>
+<tr>
+  <td>2025-07-28 · arxiv_first_submission</td>
+  <td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Li_TransPrune_Token_Transition_Pruning_for_Efficient_Large_Vision-Language_Model_CVPR_2026_paper.html">TransPrune</a></td>
+  <td>arXiv: 2025-07-28</td>
+  <td>2026-06</td>
+  <td></td>
+  <td>CVPR 2026 · Main official PDF</td>
+  <td>以视觉token跨模块幅度和方向变化的累积量结合指令attention进行LLM内部渐进剪枝。</td>
+</tr>
+<tr>
+  <td>2025-08-06 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.2046/">CWSC</a></td>
+  <td>2025-08-06</td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Findings official PDF</td>
+  <td>以置信度加权的token集合覆盖，逐轮剪除并行self-consistency中的重复候选路径。</td>
+</tr>
+<tr>
+  <td>2025-08-30 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2025.emnlp-main.1112/">GraphKV</a></td>
+  <td>2025-08-30</td>
+  <td></td>
+  <td></td>
+  <td>arXiv2509.00388v1正文</td>
+  <td>在既有KV重要性分数上构建稀疏相似图，传播衰减信号以减少高分token之间的重复。</td>
+</tr>
+<tr>
+  <td>2025-09-26 · arxiv_first_submission</td>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/c7201deff8d507a8fe2e86d34094e154-Abstract-Conference.html">LDAR</a></td>
+  <td>arXiv: 2025-09-26</td>
+  <td>2026-04-20</td>
+  <td></td>
+  <td>arXiv2509.21865v2 HTML</td>
+  <td>只读取query—passage相似度分布，学习一个连续分位区间，在信息覆盖与联合干扰间选择证据量。</td>
+</tr>
+<tr>
+  <td>2025-09-29 · arxiv_first_submission</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1809/">Speculative Verification</a></td>
+  <td>arXiv: 2025-09-29</td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Findings official PDF</td>
+  <td>增加小型companion预测草稿接受率，以接受信息与验证耗时剖面动态选择验证长度和批量分配。</td>
+</tr>
+<tr>
+  <td>2025-09-29 · arxiv_first_submission</td>
+  <td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Kim_ZOO-Prune_Training-Free_Token_Pruning_via_Zeroth-Order_Gradient_Estimation_in_Vision-Language_CVPR_2026_paper.html">ZOO-Prune</a></td>
+  <td>arXiv: 2025-09-29</td>
+  <td>2026-06</td>
+  <td></td>
+  <td>CVPR 2026 · Main official PDF</td>
+  <td>用projector局部随机扰动响应而非反向传播估token敏感度，再乘多样性greedy选视觉token。</td>
+</tr>
+<tr>
+  <td>2025-10-01 · arxiv_first_submission</td>
+  <td><a href="https://proceedings.mlr.press/v306/kang26b.html">ACON</a></td>
+  <td>arXiv: 2025-10-01</td>
+  <td>2026-09-29</td>
+  <td>2026-07</td>
+  <td>ICML2026 proceedings PDF</td>
+  <td>分别为历史和最新观察设置压缩阈值；对比原上下文成功而压缩后失败的轨迹，优化自然语言压缩规则。先 UT 恢复任务效用，再可选 CO 压缩冗余；另可蒸馏小压缩器，执行代理保持固定。</td>
+</tr>
+<tr>
+  <td>2025-10-01 · first_public_record</td>
+  <td><a href="https://iclr.cc/virtual/2026/poster/10009482">TokMem</a></td>
+  <td>arXiv: 2025-10-01</td>
+  <td>2026-04</td>
+  <td>2026-04</td>
+  <td>arXiv2510.00444v2 (ICLR2026 header) · 2026-03-08</td>
+  <td>扩词表并训练输入/输出共享的程序embedding，以模型自身路由和串接；新增embedding范数校准缓解旧token被压制。SNI原子/合成APIGen组合评测；默认组合方案先在额外工具上LoRA适配，再冻结适配骨干训练新token。</td>
+</tr>
+<tr>
+  <td>2025-10-04 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.94/">Step Pruner</a></td>
+  <td>2025-10-04</td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Findings official PDF</td>
+  <td>用组内最少正确段落数作为奖励参照，以GRPO减少步骤冗余，并监测训练时合并段落的作弊。</td>
+</tr>
+<tr>
+  <td>2025-10-08 · arxiv_first_submission</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.195/">VTC-Bench</a></td>
+  <td>arXiv: 2025-10-08</td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Main official PDF</td>
+  <td>用原图可答但同预算降采样失败的样本构建视觉压缩敏感子集，补充全数据集平均分。</td>
+</tr>
+<tr>
+  <td>2025-10-09 · arxiv_first_submission</td>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/85255cf8f2d2318cc7cffd0b1bc66625-Abstract-Conference.html">HiPRAG</a></td>
+  <td>arXiv: 2025-10-09</td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td>把轨迹拆成可解析的搜索/非搜索步骤，以分层过程奖励同时约束过搜和欠搜。</td>
+</tr>
+<tr>
+  <td>2025-10-12 · arxiv_first_submission</td>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/03e81b3bdb6c0a61093defd319d12203-Abstract-Conference.html">LT Signals</a></td>
+  <td>arXiv: 2025-10-12</td>
+  <td>2026-04</td>
+  <td></td>
+  <td>ICLR 2026 · Main official PDF</td>
+  <td>用分段hidden-state轨迹的净位移、累计位移和方向一致性，选择完整答案或提前保留一条采样路径。</td>
+</tr>
+<tr>
+  <td>2025-10-15 · arxiv_first_submission</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.696/">BRIEF-Pro</a></td>
+  <td>arXiv: 2025-10-15</td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Findings official PDF</td>
+  <td>从短QA的oracle/distractor文档同源扩写长上下文，以gold答案似然剪head/tail构造目标，训练可按句数输出的3B摘要器。</td>
+</tr>
+<tr>
+  <td>2025-12-08 · arxiv_first_submission</td>
+  <td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Wang_When_Token_Pruning_is_Worse_than_Random_Understanding_Visual_Token_CVPR_2026_paper.html">Information Horizon</a></td>
+  <td>arXiv: 2025-12-08</td>
+  <td></td>
+  <td></td>
+  <td>CVPR 2026 · Main official PDF</td>
+  <td>以单视觉token对首个gold答案token概率的增量作诊断，揭示深层精细选择常接近随机，并组合浅层选择与深层随机剪枝。</td>
+</tr>
+<tr>
+  <td>2026 · year_only</td>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/0c0d84e06a860e20ccd2907bff2b6339-Abstract-Conference.html">AdaCache</a></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td>结合硬前缀、软前缀与独立KV缓存，以不同重算比例和置信门控渐进加入已检索chunk。</td>
+</tr>
+<tr>
+  <td>2026 · formal_record_year_only</td>
+  <td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Chen_Scaling_the_Long_Video_Understanding_of_Multimodal_Large_Language_Models_CVPR_2026_paper.html">FlexMem</a></td>
+  <td></td>
+  <td>2026</td>
+  <td></td>
+  <td>CVPR2026 official open-access PDF</td>
+  <td>双上下文/局部KV库迭代压缩并按需召回历史片段。MemIndex用三层、每层五个视觉索引特征拟合编码相关性，快速选择8帧片段。</td>
+</tr>
+<tr>
+  <td>2026 · year_only</td>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/5c1ff00b27ba052039bb41531236baac-Abstract-Conference.html">SmartChunk</a></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td>由query与文档元数据预测chunk粒度范围，以压缩编码器直接生成高层嵌入，减少反复摘要。</td>
+</tr>
+<tr>
+  <td>2026-01-20 · arxiv_first_submission</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.887/">V-Skip · CoT</a></td>
+  <td>arXiv: 2026-01-20</td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Main official PDF</td>
+  <td>离线联合语言surprisal与跨模态attention保留推理token，再LoRA蒸馏为直接生成短多模态CoT。</td>
+</tr>
+<tr>
+  <td>2026-01-28 · arxiv_first_submission</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.1221/">ConfSpec</a></td>
+  <td>arXiv: 2026-01-28</td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Main official PDF</td>
+  <td>草稿模型先判断候选与目标步骤的语义等价，高置信直接采纳，低置信升级目标判别。</td>
+</tr>
+<tr>
+  <td>2026-02-02 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1231/">NEAT</a></td>
+  <td>2026-02-02</td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Findings official PDF</td>
+  <td>校准少量终止相关神经元，在线以激活匹配在继续、抑制反思和提前结束之间分级控制。</td>
+</tr>
+<tr>
+  <td>2026-02-10 · arxiv_first_submission</td>
+  <td><a href="https://arxiv.org/abs/2602.09805">Efficiency Decomposition</a></td>
+  <td>arXiv: 2026-02-10</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2602.09805v2</td>
+  <td>把正确答案/总生成token精确拆成完成率、完成后正确率与长度，另以声明的外部工作量分析冗长来源。</td>
+</tr>
+<tr>
+  <td>2026-02-12 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1545/">PACE</a></td>
+  <td>2026-02-12</td>
+  <td></td>
+  <td></td>
+  <td>ACL 2026 Findings official PDF</td>
+  <td>在GRPO中逐渐撤去受保护的推理前缀，并按训练rollout组的正确率调节长度惩罚。</td>
+</tr>
+<tr>
+  <td>2026-02-12 · arxiv_first_submission</td>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/08fe50bf209c57eecf0804f9f9ed639f-Abstract-Conference.html">ARLCP</a></td>
+  <td>arXiv: 2026-02-12</td>
+  <td>2026-04</td>
+  <td></td>
+  <td>ICLR 2026 · Main official PDF</td>
+  <td>用回答正确性乘动态反思/长度惩罚进行RLOO训练，让推理模型减少冗长反思与总输出。</td>
+</tr>
+<tr>
+  <td>2026-02-19 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.385/">EntropyPrune</a></td>
+  <td>2026-02-19</td>
+  <td>2026-10</td>
+  <td></td>
+  <td>EMNLP 2026 · Findings official PDF</td>
+  <td>先以层间矩阵熵下降定位剪枝层，再以token跨头表示的谱熵保留视觉信息较丰富的token。</td>
+</tr>
+<tr>
+  <td>2026-02-21 · arxiv_first_submission</td>
+  <td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Singh_DUET-VLM_Dual_stage_Unified_Efficient_Token_reduction_for_VLM_Training_CVPR_2026_paper.html">DUET-VLM</a></td>
+  <td>arXiv: 2026-02-21</td>
+  <td></td>
+  <td></td>
+  <td>CVPR 2026 · Main official PDF</td>
+  <td>在VisionZip式显著token外，对残余token作小邻域聚合，再用PyramidDrop式层内text引导逐阶段减少视觉序列。</td>
+</tr>
+<tr>
+  <td>2026-02-24 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.819/">Art of Efficient Reasoning</a></td>
+  <td>2026-02-24</td>
+  <td>2026-10</td>
+  <td></td>
+  <td>EMNLP 2026 · Main official PDF</td>
+  <td>以统一GRPO实验拆解长度适应、推理恢复、训练难度、负样本处理和rollout预算。</td>
+</tr>
+<tr>
+  <td>2026-02-27 · arxiv_first_submission</td>
+  <td><a href="https://arxiv.org/abs/2603.00198">Stateful Hybrid</a></td>
+  <td>arXiv: 2026-02-27</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2603.00198v2</td>
+  <td>针对Mamba—Attention混合长视频模型，晚期渐进减token并剔除SSM位置衰减对相关性排序的干扰。</td>
+</tr>
+<tr>
+  <td>2026-03 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.eacl-long.309/">CacheNotes</a></td>
+  <td></td>
+  <td>2026-03</td>
+  <td></td>
+  <td>EACL 2026 · Main official PDF</td>
+  <td>离线生成任务导向cheat sheet，再用其query对原corpus KV打分压缩，线上只复用原文KV。</td>
+</tr>
+<tr>
+  <td>2026-03 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.eacl-short.43/">Confidence Leaps</a></td>
+  <td></td>
+  <td>2026-03</td>
+  <td></td>
+  <td>EACL 2026 · Short official PDF</td>
+  <td>在多个选择题答案的概率突升时提前停止CoT，研究可跨模型转移的关键推理段。</td>
+</tr>
+<tr>
+  <td>2026-03-09 · first_public_record</td>
+  <td><a href="https://arxiv.org/abs/2603.08462v3">CIB</a></td>
+  <td>2026-03-09</td>
+  <td></td>
+  <td></td>
+  <td>arXiv2603.08462v3</td>
+  <td>将推理压缩写为条件信息瓶颈目标，以正确性奖励与冻结语言模型先验的累计surprisal控制长度。</td>
+</tr>
+<tr>
+  <td>2026-03-11 · arxiv_first_submission</td>
+  <td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/746222c1871d3fa7a94bdacabc34e26c-Abstract-Conference.html">LookaheadKV</a></td>
+  <td>arXiv: 2026-03-11</td>
+  <td>2026-04</td>
+  <td></td>
+  <td>ICLR 2026 · Main official PDF</td>
+  <td>学习32个软lookahead token与仅作用于这些位置的LoRA，预测生成响应的attention重要度以替代在线草稿。</td>
+</tr>
+<tr>
+  <td>2026-03-23 · arxiv_first_submission</td>
+  <td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Du_Unified_Spatiotemporal_Token_Compression_for_Video-LLMs_at_Ultra-Low_Retention_CVPR_2026_paper.html">Unified ST Compression</a></td>
+  <td>arXiv: 2026-03-23</td>
+  <td></td>
+  <td></td>
+  <td>CVPR 2026 · Main official PDF</td>
+  <td>跨时空把高attention且低相似token留入主池，残余DPC-KNN聚类回收，再在LLM内按问题attention/相似度合并。</td>
+</tr>
+<tr>
+  <td>2026-03-24 · arxiv_first_submission</td>
+  <td><a href="https://openaccess.thecvf.com/content/CVPR2026F/html/Ju_ForestPrune_High-ratio_Visual_Token_Compression_for_Video_Multimodal_Large_Language_CVPRF_2026_paper.html">ForestPrune</a></td>
+  <td>arXiv: 2026-03-24</td>
+  <td></td>
+  <td></td>
+  <td>CVPR 2026 · Findings official PDF</td>
+  <td>对跨帧候选token建语义、位置和时间约束的森林，按树深/根干叶角色启发式删token。</td>
+</tr>
+<tr>
+  <td>2026-03-26 · arxiv_first_submission</td>
+  <td><a href="https://arxiv.org/abs/2603.25340">Z-tokens</a></td>
+  <td>arXiv: 2026-03-26</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2603.25340v2</td>
+  <td>在同一冻结骨干切换三个LoRA，把自然语言编码为可变长离散Z符号，可直接答题或在Z空间生成后还原。</td>
+</tr>
+<tr>
+  <td>2026-04-03 · first_public_record</td>
+  <td><a href="https://arxiv.org/abs/2604.02985">Compression in the Wild</a></td>
+  <td>2026-04-03</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2604.02985v1</td>
+  <td>在三种硬件和多种服务框架上分解LLMLingua压缩开销、实际预算与任务质量，检验token减少能否兑现时延收益。</td>
+</tr>
+<tr>
+  <td>2026-04-06 · first_public_record</td>
+  <td><a href="https://arxiv.org/abs/2604.04921v1">TriAttention</a></td>
+  <td>2026-04-06</td>
+  <td></td>
+  <td></td>
+  <td>arXiv2604.04921v1</td>
+  <td>用pre-RoPE查询中心预测未来距离偏好，结合频带范数与集中度给KV打分，避免仅依赖最近的查询窗口。</td>
+</tr>
+<tr>
+  <td>2026-04-08 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2026.aacl-long.45/">CROP</a></td>
+  <td>2026-04-08</td>
+  <td></td>
+  <td></td>
+  <td>AACL-IJCNLP2026 official PDF</td>
+  <td>离线聚合准确率与简洁性文本反馈，优化静态系统提示以减少在线输出推理token。</td>
+</tr>
+<tr>
+  <td>2026-04-08 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.1080/">DTSR</a></td>
+  <td>2026-04-08</td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Main official PDF</td>
+  <td>在反思词触发点调用同一模型检查当前思考是否足够，跳过过密检查后决定停止或继续。</td>
+</tr>
+<tr>
+  <td>2026-04-09 · arxiv_first_submission</td>
+  <td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Zhu_HAWK_Head_Importance-Aware_Visual_Token_Pruning_in_Multimodal_Models_CVPR_2026_paper.html">HAWK</a></td>
+  <td>arXiv: 2026-04-09</td>
+  <td></td>
+  <td></td>
+  <td>CVPR 2026 · Main official PDF</td>
+  <td>将离线head消融的静态权重，与不加RoPE的在线text—vision相关分数相乘，按分数保留视觉token。</td>
+</tr>
+<tr>
+  <td>2026-04-14 · first_public_record</td>
+  <td><a href="https://arxiv.org/abs/2604.12358v2">DSTP</a></td>
+  <td>2026-04-14</td>
+  <td></td>
+  <td></td>
+  <td>arXiv2604.12358v2</td>
+  <td>检测decode阶段视觉注意力转移，在短暂窗口内恢复先前未激活的视觉token以支持多步推理。</td>
+</tr>
+<tr>
+  <td>2026-04-16 · arxiv_first_submission</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.19/">K-Token Merging</a></td>
+  <td>arXiv: 2026-04-16</td>
+  <td>2026-10</td>
+  <td></td>
+  <td>EMNLP 2026 · Main official PDF</td>
+  <td>以小MLP把每K个连续输入embedding合并为一向量，联合LoRA适应读取，输出仍用原词表。</td>
+</tr>
+<tr>
+  <td>2026-04-18 · first_public_record</td>
+  <td><a href="https://arxiv.org/abs/2604.17087v1">EvoComp</a></td>
+  <td>2026-04-18</td>
+  <td></td>
+  <td></td>
+  <td>arXiv2604.17087v1</td>
+  <td>用答案损失引导进化搜索建立token标签，再训练小型视觉—文本选择器，在冻结MLLM上裁剪输入。</td>
+</tr>
+<tr>
+  <td>2026-04-19 · arxiv_first_submission</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1399/">AutoSearch</a></td>
+  <td>arXiv: 2026-04-19</td>
+  <td>2026-07</td>
+  <td>2026-07</td>
+  <td>Findings of ACL 2026 proceedings</td>
+  <td>用训练时的中间自答与参考答案匹配，学习减少足够搜索之后的冗余检索。</td>
+</tr>
+<tr>
+  <td>2026-04-19 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1961/">CRISP</a></td>
+  <td>2026-04-19</td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Findings official PDF</td>
+  <td>把结束思考位置的注意力作为离线步骤显著性，搜索删改融合后的训练轨迹，再SFT生成紧凑推理。</td>
+</tr>
+<tr>
+  <td>2026-04-20 · arxiv_first_submission</td>
+  <td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Li_Geometry-Guided_3D_Visual_Token_Pruning_for_Video-Language_Models_CVPR_2026_paper.html">Geo3DPruner</a></td>
+  <td>arXiv: 2026-04-20</td>
+  <td></td>
+  <td></td>
+  <td>CVPR 2026 · Main official PDF</td>
+  <td>利用额外3D几何encoder把跨视角token归到voxel，先体素内选代表，再迭代选择空间多样体素。</td>
+</tr>
+<tr>
+  <td>2026-04-23 · arxiv_first_submission</td>
+  <td><a href="https://aclanthology.org/2026.acl-industry.154/">TRS</a></td>
+  <td>arXiv: 2026-04-23</td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Industry official PDF</td>
+  <td>离线从成功/失败轨迹提取可检索的程序性skill，线上注入少量提示以减少重新探索。</td>
+</tr>
+<tr>
+  <td>2026-04-24 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.2412/">Decide Early / Explain Later</a></td>
+  <td>2026-04-24</td>
+  <td>2026-10</td>
+  <td></td>
+  <td>EMNLP 2026 · Findings official PDF</td>
+  <td>以强制结束思考后的答案轨迹定位稳定时刻，再训练线性门控预测何时可提前输出。</td>
+</tr>
+<tr>
+  <td>2026-04-29 · first_public_record</td>
+  <td><a href="https://arxiv.org/abs/2604.26355v7">Shorthand for Thought</a></td>
+  <td>2026-04-29</td>
+  <td></td>
+  <td></td>
+  <td>arXiv2604.26355v7</td>
+  <td>用过滤后的跨词BPE合并高频推理短语，扩展250个supertokens，再以SFT学习采用新词表。</td>
+</tr>
+<tr>
+  <td>2026-05-11 · arxiv_first_submission</td>
+  <td><a href="https://proceedings.mlr.press/v306/zhang26iv.html">RACER</a></td>
+  <td>arXiv: 2026-05-11</td>
+  <td>2026-09</td>
+  <td></td>
+  <td>ICML 2026 · Main official PDF</td>
+  <td>以正确判断和生成成本训练think/no-think judge路由，在分布变化时分别对reward和cost作鲁棒重加权。</td>
+</tr>
+<tr>
+  <td>2026-05-31 · arxiv_first_submission</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1965/">HAB</a></td>
+  <td>arXiv: 2026-05-31</td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Findings official PDF</td>
+  <td>先学问题级推理深度类别，再以步骤PPL排序、扰动质量斜率和训练期梯度剪枝学习细粒度保留。</td>
+</tr>
+<tr>
+  <td>2026-06 · publication_month</td>
+  <td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Sun_IF-Prune_Information-Flow_Guided_Token_Pruning_for_Efficient_Vision-Language_Models_CVPR_2026_paper.html">IF-Prune</a></td>
+  <td></td>
+  <td>2026-06</td>
+  <td></td>
+  <td>CVPR 2026 · Main official PDF</td>
+  <td>训练小VLM的token级高斯后验与共享先验，以KL打分单次prefill指导同架构大VLM剪视觉输入。</td>
+</tr>
+<tr>
+  <td>2026-06-03 · arxiv_first_submission</td>
+  <td><a href="https://proceedings.mlr.press/v306/xia26f.html">LazyAttention</a></td>
+  <td>arXiv: 2026-06-03</td>
+  <td>2026-09-29</td>
+  <td>2026-07</td>
+  <td>arXiv:2606.04302v1 · 2026-06-03</td>
+  <td>LazyAttention把位置调整延迟到attention kernel，让同一份文档KV在不同逻辑偏移复用。</td>
+</tr>
+<tr>
+  <td>2026-06-07 · arxiv_first_submission</td>
+  <td><a href="https://arxiv.org/abs/2606.08511">Visual-Skip · Attention</a></td>
+  <td>arXiv: 2026-06-07</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2606.08511v1</td>
+  <td>不删视觉token，而在任务校准认为冗余的层跳过视觉query注意力，保留文本读取视觉K/V和全部FFN。</td>
+</tr>
+<tr>
+  <td>2026-06-08 · first_public_record</td>
+  <td><a href="https://arxiv.org/abs/2606.09659">LCLM</a></td>
+  <td>2026-06-08</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2606.09659v2</td>
+  <td>通过大规模分阶段端到端训练，让小编码器将局部文本块变成读取器可直接消费的潜在上下文。</td>
+</tr>
+<tr>
+  <td>2026-06-12 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1657/">Online Memory Budget Study</a></td>
+  <td>arXiv: 2026-06-12</td>
+  <td>2026-10</td>
+  <td>2026-10</td>
+  <td>EMNLP2026 proceedings PDF</td>
+  <td>在在线Web任务中汇总actor与诱导/检索/验证的全部LLM token，将10步增强模块与15步及树裁剪vanilla比较；另测相同裁剪、更高步数及三运行任务级Any/All稳定性。</td>
+</tr>
+<tr>
+  <td>2026-06-18 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.165/">ADaPT</a></td>
+  <td>2026-06-18</td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Findings official PDF</td>
+  <td>把效率奖励限制到首个推理模式token，用双模式rollout学习何时快答与何时长思考。</td>
+</tr>
+<tr>
+  <td>2026-06-23 · arxiv_first_submission</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1235/">CAVEWOMAN</a></td>
+  <td>arXiv: 2026-06-23</td>
+  <td>2026-10</td>
+  <td></td>
+  <td>EMNLP 2026 · Main official PDF</td>
+  <td>在同题同模型上分别压问题与压回答，联合核算费用、答案准确和对原回答的语义一致性。</td>
+</tr>
+<tr>
+  <td>2026-06-23 · first_public_record</td>
+  <td><a href="https://arxiv.org/abs/2606.24467v1">CompressKV</a></td>
+  <td>2026-06-23</td>
+  <td></td>
+  <td></td>
+  <td>arXiv2606.24467v1</td>
+  <td>按答案跨度注意力识别语义检索头，用其选token，再按离线重建误差分配层预算。</td>
+</tr>
+<tr>
+  <td>2026-06-23 · arxiv_first_submission</td>
+  <td><a href="https://arxiv.org/abs/2606.25191">MADARA</a></td>
+  <td>arXiv: 2026-06-23</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2606.25191v1</td>
+  <td>先诊断模型—任务的多文档能力与评分行为，再选择隔离回答、分数归一、CoT评分或阈值过滤。</td>
+</tr>
+<tr>
+  <td>2026-07 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.511/">DREAM · Dual Phase</a></td>
+  <td></td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Findings official PDF</td>
+  <td>把每步规划与执行分开采样评分，以双阈值早停或追加样本在两阶段间分配搜索计算。</td>
+</tr>
+<tr>
+  <td>2026-07 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.1542/">HalluKV</a></td>
+  <td></td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Main official PDF</td>
+  <td>在压缩prefill缓存上，删除部分retrieval heads的已生成token缓存，促使摘要持续回看源文。</td>
+</tr>
+<tr>
+  <td>2026-07 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.682/">Memory Utilization RL</a></td>
+  <td></td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Main official PDF</td>
+  <td>把独立16token块平均池化成记忆向量，经过预训练、SFT和答案奖励RL训练其实际可用性。</td>
+</tr>
+<tr>
+  <td>2026-07 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.1810/">UCoT</a></td>
+  <td></td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Main official PDF</td>
+  <td>让1.5B模型由问题一次前向预测soft CoT，再训练7/8B回答器利用该前缀生成较短推理。</td>
+</tr>
+<tr>
+  <td>2026-07 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.417/">ContrastKV</a></td>
+  <td></td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Main official PDF</td>
+  <td>用知识库重构与随机噪声两个代理查询的注意力差异，构造可复用的query-agnostic缓存。</td>
+</tr>
+<tr>
+  <td>2026-07 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1823/">ConvX</a></td>
+  <td></td>
+  <td>2026-07</td>
+  <td>2026-07</td>
+  <td>ACL2026 proceedings PDF</td>
+  <td>将SFR向量拆成M块，经含多头自注意力的三层转换器映射到读取器槽位；槽位词表分布最大池化恢复词汇，结合均值隐藏态MSE与KL。冻结转换器后LoRA重构/续写，再用原文RAG自蒸馏。</td>
+</tr>
+<tr>
+  <td>2026-07 · conference_month</td>
+  <td><a href="https://proceedings.mlr.press/v306/yu26bf.html">L²-VMAS</a></td>
+  <td>manuscript submitted: 2026-01-31</td>
+  <td>2026-09-29</td>
+  <td>2026-07</td>
+  <td>ICML2026 proceedings PDF</td>
+  <td>将视觉编码器多粒度感知与分块推理隐状态存入双潜在记忆，经学习压缩、键值匹配和容量合并/删除。滑窗熵触发后由门控选择感知或思考记忆，精炼为8个潜在输入。</td>
+</tr>
+<tr>
+  <td>2026-07 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.1248/">Interlat</a></td>
+  <td></td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Main official PDF</td>
+  <td>训练代理用连续hidden-state消息通信，再让发送模型直接生成固定短latent序列，减少通信生成步骤。</td>
+</tr>
+<tr>
+  <td>2026-07 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1610/">FastKV</a></td>
+  <td></td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Findings official PDF</td>
+  <td>先让浅层处理完整上下文，再单层选择少量hidden向深层传播；每层KV保留预算独立设置。</td>
+</tr>
+<tr>
+  <td>2026-07 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.381/">HERMES</a></td>
+  <td></td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL2026 proceedings PDF</td>
+  <td>浅层偏近期、深层偏语义、中层混合保留KV；跨层平滑重要度并汇总淘汰token，流式延迟更新RoPE。</td>
+</tr>
+<tr>
+  <td>2026-07 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1241/">LaT</a></td>
+  <td></td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Findings official PDF</td>
+  <td>训练模型声明looking或thinking步骤，思考时暂移视觉KV，并压缩旧步骤、保留最近互补模态的细节。</td>
+</tr>
+<tr>
+  <td>2026-07 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.170/">MaskKV</a></td>
+  <td></td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Findings official PDF</td>
+  <td>为扩散语言模型用mask查询选择prompt缓存，并联合层预算、头预算与系统缓存优化。</td>
+</tr>
+<tr>
+  <td>2026-07 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.146/">LC-R1</a></td>
+  <td></td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Main official PDF</td>
+  <td>借真值定位首次正确答案前缀，删去后续检查，再对压缩轨迹与结束think token施加GRPO奖励。</td>
+</tr>
+<tr>
+  <td>2026-07 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.1811/">REAL</a></td>
+  <td></td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Main official PDF</td>
+  <td>以手工needle区分检索推理、偏置和干扰注意力，按各头INF分数分配缓存，再用querywindow选token。</td>
+</tr>
+<tr>
+  <td>2026-07 · conference_month</td>
+  <td><a href="https://proceedings.mlr.press/v306/geng26a.html">RelayCaching</a></td>
+  <td></td>
+  <td>2026-09-29</td>
+  <td>2026-07</td>
+  <td>ICML2026 proceedings PDF</td>
+  <td>跨兼容模型代理复用解码KV：搬移RoPE前缓存，离线相似度定位关键层区间，合并值方向偏移、累计注意力影响和末尾token后局部重算。相对均值阈值随输入改变保留量。</td>
+</tr>
+<tr>
+  <td>2026-07 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.217/">RepoDistill</a></td>
+  <td></td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Findings official PDF</td>
+  <td>先GraphRAG定位代码依赖，再多轮分配各函数保留比例、用PPL/MMR选块压缩给回答模型。</td>
+</tr>
+<tr>
+  <td>2026-07 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.2009/">SAT</a></td>
+  <td></td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Main official PDF</td>
+  <td>以小型Pilot预测当前步骤的正确性代理，驱动NORMAL/FAST/SLOW/SKIP状态机控制推理详略。</td>
+</tr>
+<tr>
+  <td>2026-07 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1040/">SPIDE</a></td>
+  <td></td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Findings official PDF</td>
+  <td>以在线置信度预测接受长度，在串行草拟与验证同时继续草拟的并行模式间切换。</td>
+</tr>
+<tr>
+  <td>2026-07 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.647/">StreamMeCo</a></td>
+  <td></td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL2026 Findings proceedings PDF</td>
+  <td>分别压缩孤立和连接文字记忆节点，再以时间衰减重新分配检索名额。</td>
+</tr>
+<tr>
+  <td>2026-07 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.1128/">STACK</a></td>
+  <td></td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Findings official PDF</td>
+  <td>以步骤熵选择知识引导或自提示压缩，构造在线长短训练对并用动态margin DPO学习简短推理。</td>
+</tr>
+<tr>
+  <td>2026-07 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.859/">Reasoning for Summarization</a></td>
+  <td></td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Findings official PDF</td>
+  <td>系统检验摘要任务的显式多步策略与内部思考预算，发现多思考常未提升保真压缩。</td>
+</tr>
+<tr>
+  <td>2026-07 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.findings-acl.734/">Post-think Targets</a></td>
+  <td></td>
+  <td>2026-07</td>
+  <td></td>
+  <td>ACL 2026 · Findings official PDF</td>
+  <td>比较截断、分阶段内化和短目标蒸馏，发现压短think可能只把计算迁到post-think。</td>
+</tr>
+<tr>
+  <td>2026-07 · conference_month</td>
+  <td><a href="https://proceedings.mlr.press/v306/pei26a.html">CLSR / LSF</a></td>
+  <td></td>
+  <td>2026-09-29</td>
+  <td>2026-07</td>
+  <td>ICML 2026论文集PDF</td>
+  <td>冻结LLM提出/批评/变异LSF词典、语法及约束，按正确且省token轨迹迭代；在线router可多轮组合并聚合。</td>
+</tr>
+<tr>
+  <td>2026-07-01 · first_public_record</td>
+  <td><a href="https://arxiv.org/abs/2607.01520v2">KV compression risk</a></td>
+  <td>2026-07-01</td>
+  <td></td>
+  <td></td>
+  <td>arXiv2607.01520v2</td>
+  <td>把KV压缩写成单头attention的稀疏加权近似，区分已知未来query分布与完全未知时的minimax风险。</td>
+</tr>
+<tr>
+  <td>2026-07-09 · first_public_record</td>
+  <td><a href="https://arxiv.org/abs/2607.08399">Activation Aggregation</a></td>
+  <td>2026-07-09</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2607.08399v1</td>
+  <td>把短指令的中层激活加权为单个向量，注入早层残差流，检验任务信息的可压缩性。</td>
+</tr>
+<tr>
+  <td>2026-07-12 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2026.acl-long.1559/">IterCOMP</a></td>
+  <td>2026-07-12</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2608.13588v1</td>
+  <td>以混合句子检索和逐轮可回答性检查，按推理需求累积多跳证据并自适应停止。</td>
+</tr>
+<tr>
+  <td>2026-07-24 · arxiv_first_submission</td>
+  <td><a href="https://doi.org/10.1109/TCSI.2026.3716602">HiKV</a></td>
+  <td>arXiv: 2026-07-24</td>
+  <td>2026-07</td>
+  <td></td>
+  <td>arXiv 2607.22389v1作者稿</td>
+  <td>以token级保留和元素级读取两层重要性压缩，协同设计可重构排序器减少外存流量。</td>
+</tr>
+<tr>
+  <td>2026-08-02 · arxiv_first_submission</td>
+  <td><a href="https://arxiv.org/abs/2608.01056">CompressAgent</a></td>
+  <td>arXiv: 2026-08-02</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2608.01056v1</td>
+  <td>压缩静态Agent控制说明而保持工具执行环境不变，以最终环境状态测协议与约束是否仍可执行。</td>
+</tr>
+<tr>
+  <td>2026-08-22 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.219/">VIG</a></td>
+  <td>2026-08-22</td>
+  <td>2026-10</td>
+  <td></td>
+  <td>EMNLP 2026 · Findings official PDF</td>
+  <td>把有图/去图两次前向的预测熵差作为GRPO奖励，压缩多模态输出推理而非视觉输入token。</td>
+</tr>
+<tr>
+  <td>2026-08-27 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.122/">AVTP</a></td>
+  <td>2026-08-27</td>
+  <td></td>
+  <td></td>
+  <td>arXiv2608.26806v2</td>
+  <td>以跨层隐藏状态变化代替在线完整attention打分，预先选择架构适合的剪枝层，并在多图间调节保留量。</td>
+</tr>
+<tr>
+  <td>2026-08-31 · first_public_record</td>
+  <td><a href="https://arxiv.org/abs/2608.31066v3">MIST</a></td>
+  <td>2026-08-31</td>
+  <td></td>
+  <td></td>
+  <td>arXiv2608.31066v3</td>
+  <td>用残差流中token的必要性与充分性一阶代理打分，剪出训练链后适配模型生成更短推理。</td>
+</tr>
+<tr>
+  <td>2026-09-01 · arxiv_first_submission</td>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.1857/">AnySearch</a></td>
+  <td>arXiv: 2026-09-01</td>
+  <td>2026-10</td>
+  <td></td>
+  <td>EMNLP 2026 · Findings official PDF</td>
+  <td>以先有预算脚手架再撤除的两阶段RL，把外部搜索次数分配内化为单个可变预算策略。</td>
+</tr>
+<tr>
+  <td>2026-09-02 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.349/">CoverPruner</a></td>
+  <td>2026-09-02</td>
+  <td></td>
+  <td></td>
+  <td>arXiv2609.03158v1</td>
+  <td>把token选择改成覆盖被删证据的集合优化，以首层问题注意力作需求权重，保留原始代表而不合并。</td>
+</tr>
+<tr>
+  <td>2026-09-07 · first_public_record</td>
+  <td><a href="https://arxiv.org/abs/2609.07966v1">MetaKV</a></td>
+  <td>2026-09-07</td>
+  <td></td>
+  <td></td>
+  <td>arXiv2609.07966v1</td>
+  <td>在正确性、实际时延与峰值KV预算之间按prompt选择量化、驱逐、稀疏访问或不压缩配置。</td>
+</tr>
+<tr>
+  <td>2026-09-08 · arxiv_first_submission</td>
+  <td><a href="https://doi.org/10.1145/3832149">AttnCompress</a></td>
+  <td>arXiv: 2026-09-08</td>
+  <td>2026-10</td>
+  <td></td>
+  <td>arXiv 2609.08318v1作者排版稿</td>
+  <td>用小代理模型同一前向提取行PPL与末query-token注意力，分块选择并周期重评历史恢复曾丢证据。</td>
+</tr>
+<tr>
+  <td>2026-09-25 · first_public_record</td>
+  <td><a href="https://arxiv.org/abs/2609.31619v1">ConfSFT</a></td>
+  <td>2026-09-25</td>
+  <td></td>
+  <td></td>
+  <td>arXiv2609.31619v1</td>
+  <td>只监督中间推理状态的自生成置信度标签，测试时正常生成，不额外触发置信度早停。</td>
+</tr>
+<tr>
+  <td>2026-09-26 · arxiv_first_submission</td>
+  <td><a href="https://arxiv.org/abs/2609.32961">Beyond Token Savings</a></td>
+  <td>arXiv: 2026-09-26</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2609.32961v1</td>
+  <td>以三模型、两类Agent任务系统拆解压缩内容、触发时机和删除深度对成功率与整条执行成本的影响。</td>
+</tr>
+<tr>
+  <td>2026-09-27 · first_public_record</td>
+  <td><a href="https://arxiv.org/abs/2609.33397v1">CoViST</a></td>
+  <td>2026-09-27</td>
+  <td></td>
+  <td></td>
+  <td>arXiv2609.33397v1</td>
+  <td>把代表特征、原位置、有效贡献权重与选择记录组成可继续压缩的状态，并显式进入attention。</td>
+</tr>
+<tr>
+  <td>2026-09-27 · first_public_record</td>
+  <td><a href="https://arxiv.org/abs/2609.33970">TokenProbe</a></td>
+  <td>2026-09-27</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2609.33970v1</td>
+  <td>以轨迹内标准化log概率寻找高密度窗口，区别诊断相关性与选择性GRPO优化的效果。</td>
+</tr>
+<tr>
+  <td>2026-09-29 · official_online_date</td>
+  <td><a href="https://proceedings.mlr.press/v306/pang26a.html">DSCache</a></td>
+  <td></td>
+  <td>2026-09-29</td>
+  <td>2026-07</td>
+  <td>ICML2026 proceedings PDF</td>
+  <td>近期输入特征与较早累积KV分离；问题到达时由近期片段和sink构建即时KV再接入历史，减少旧上下文污染。RoPE前缓存支持位置搬移。</td>
+</tr>
+<tr>
+  <td>2026-09-29 · official_online_date</td>
+  <td><a href="https://proceedings.mlr.press/v306/hu26ab.html">EAKV</a></td>
+  <td></td>
+  <td>2026-09-29</td>
+  <td>2026-07</td>
+  <td>ICML2026 proceedings PDF</td>
+  <td>RoPE前计算各层各头注意力熵，将30%预算均分作安全底座、其余按标准化熵softmax分配；快升慢衰稳定重要度，保留top-K并合并残差为锚点。</td>
+</tr>
+<tr>
+  <td>2026-09-29 · publication_month</td>
+  <td><a href="https://proceedings.mlr.press/v306/gao26a.html">EntroKV</a></td>
+  <td></td>
+  <td>2026-09</td>
+  <td></td>
+  <td>ICML 2026 · Main official PDF</td>
+  <td>以归一化注意力熵调节各KV头预算，可套用SnapKV、PyramidKV与D2O等已有打分器。</td>
+</tr>
+<tr>
+  <td>2026-09-29 · formal_proceedings_date</td>
+  <td><a href="https://proceedings.mlr.press/v306/cui26i.html">CORE-RAG</a></td>
+  <td></td>
+  <td>2026-09-29</td>
+  <td>2026-07</td>
+  <td>ICML 2026 proceedings</td>
+  <td>CORE-RAG以冻结读者的最终答案质量，学习面向问题的文本压缩器。</td>
+</tr>
+<tr>
+  <td>2026-09-29 · formal_proceedings_date</td>
+  <td><a href="https://proceedings.mlr.press/v306/wang26y.html">ProphetKV</a></td>
+  <td></td>
+  <td>2026-09-29</td>
+  <td>2026-07</td>
+  <td>ICML 2026 proceedings</td>
+  <td>ProphetKV以跨层query到上下文注意力，为独立文档KV缓存的局部重算挑选token。</td>
+</tr>
+<tr>
+  <td>2026-09-29 · official_online_date</td>
+  <td><a href="https://proceedings.mlr.press/v306/he26c.html">VidLaDA / MARS</a></td>
+  <td></td>
+  <td>2026-09-29</td>
+  <td>2026-07</td>
+  <td>ICML2026 proceedings PDF</td>
+  <td>LLaDA双向扩散读取完整视频；MARS按模态和深度改变KV刷新频率，文本与深层更常刷新。首步全注意力，视觉刷新结合局部帧与全局锚点。</td>
+</tr>
+<tr>
+  <td>2026-09-30 · arxiv_first_submission</td>
+  <td><a href="https://arxiv.org/abs/2609.38795">ALR + IRA</a></td>
+  <td>arXiv: 2026-09-30</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2609.38795v2</td>
+  <td>固定离策略训练语料不重写，利用target短greedy rollout重标草稿slot，并复用rollout中间状态训练次级anchor。</td>
+</tr>
+<tr>
+  <td>2026-10 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.113/">A³ · KV Fusion</a></td>
+  <td></td>
+  <td>2026-10</td>
+  <td></td>
+  <td>EMNLP 2026 · Main official PDF</td>
+  <td>缓存独立文档块，在恢复全局RoPE位置后只重算问题相关token，以部分attention修复代替整篇prefill。</td>
+</tr>
+<tr>
+  <td>2026-10 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.585/">AgentSpec (Decoding)</a></td>
+  <td></td>
+  <td>2026-10</td>
+  <td>2026-10</td>
+  <td>EMNLP2026 proceedings PDF</td>
+  <td>代理应用传入agent/query身份与语义块界符；服务端用增量PDA跟踪当前块，只从同块同查询历史检索草稿，并按重复模式支持度分配批内推测token，再交目标模型验证。不是改变工具权限的同名规则系统。</td>
+</tr>
+<tr>
+  <td>2026-10 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.2428/">AnchorKV</a></td>
+  <td></td>
+  <td>2026-10</td>
+  <td></td>
+  <td>EMNLP 2026 · Main official PDF</td>
+  <td>prefill后保结构token、分块配额，再用偏离局部anchor的多样性乘causalattention重要度选择KV。</td>
+</tr>
+<tr>
+  <td>2026-10 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.1793/">ConsistKV</a></td>
+  <td></td>
+  <td>2026-10</td>
+  <td></td>
+  <td>EMNLP 2026 · Findings official PDF</td>
+  <td>把邻层token共识与当前层独有信号结合，再按层间分歧和注意力熵调整缓存预算。</td>
+</tr>
+<tr>
+  <td>2026-10 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.492/">DART · Decoding</a></td>
+  <td></td>
+  <td>2026-10</td>
+  <td></td>
+  <td>EMNLP 2026 · Main official PDF</td>
+  <td>用目标多层隐状态和单层mask预测并行产生草稿logits，再以N-gram连贯性裁剪验证树。</td>
+</tr>
+<tr>
+  <td>2026-10 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.837/">Entropy-Guided</a></td>
+  <td></td>
+  <td>2026-10</td>
+  <td></td>
+  <td>EMNLP 2026 · Findings official PDF</td>
+  <td>先用只奖励短正确轨迹的阶段压缩，再提高采样探索恢复能力，研究长度与正确性目标的冲突。</td>
+</tr>
+<tr>
+  <td>2026-10 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.350/">KV Faithfulness</a></td>
+  <td></td>
+  <td>2026-10</td>
+  <td></td>
+  <td>EMNLP 2026 · Findings official PDF</td>
+  <td>固定完整推理轨迹后只压其KV，分别测答案、可审计推导和抗错误提示，诊断准确率掩盖的证据损失。</td>
+</tr>
+<tr>
+  <td>2026-10 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1336/">RRK</a></td>
+  <td></td>
+  <td>2026-10</td>
+  <td></td>
+  <td>EMNLP 2026 · Main official PDF</td>
+  <td>离线把文档压成8个soft位置，再用一次listwise forward给候选文档排序。</td>
+</tr>
+<tr>
+  <td>2026-10 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.511/">Linguistic Rules</a></td>
+  <td></td>
+  <td>2026-10</td>
+  <td></td>
+  <td>EMNLP 2026 · Main official PDF</td>
+  <td>以离线LLM演化搜索组合词法、句法、语义和篇章规则，线上仅CPU运行spaCy压缩英文自然语言。</td>
+</tr>
+<tr>
+  <td>2026-10 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.findings-emnlp.1797/">LAPO</a></td>
+  <td></td>
+  <td>2026-10</td>
+  <td></td>
+  <td>EMNLP 2026 · Findings official PDF</td>
+  <td>先以正确解长度分布探索合理区间，再把样本中位长度置于think内部作为训练期自述计划。</td>
+</tr>
+<tr>
+  <td>2026-10 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.771/">CondenseVLM</a></td>
+  <td></td>
+  <td>2026-10</td>
+  <td></td>
+  <td>EMNLP 2026 · Main official PDF</td>
+  <td>以证据覆盖、上下文锚点和空间约束合并取代单个视觉token显著性排序。</td>
+</tr>
+<tr>
+  <td>2026-10 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1183/">LKV</a></td>
+  <td></td>
+  <td>2026-10</td>
+  <td></td>
+  <td>EMNLP 2026 · Main official PDF</td>
+  <td>用可微预算与逐头KV打分网络学习query-agnostic淘汰，并蒸馏冻结Full Cache模型的输出。</td>
+</tr>
+<tr>
+  <td>2026-10 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.553/">MemoryCard</a></td>
+  <td></td>
+  <td>2026-10</td>
+  <td></td>
+  <td>EMNLP2026 proceedings PDF</td>
+  <td>将事件片段、语义gist、代表帧、转写和时间跨度渲染为统一记忆卡片，再按问题检索。</td>
+</tr>
+<tr>
+  <td>2026-10 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.524/">DynaKV</a></td>
+  <td></td>
+  <td>2026-10</td>
+  <td></td>
+  <td>EMNLP 2026 · Main official PDF</td>
+  <td>按token与层动态保留不同数量的KV谱域前缀维度，以ragged连续存储和重建kernel兑现缓存压缩。</td>
+</tr>
+<tr>
+  <td>2026-10 · conference_month</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.384/">ToolGate</a></td>
+  <td></td>
+  <td>2026-10</td>
+  <td>2026-10</td>
+  <td>EMNLP2026 proceedings PDF</td>
+  <td>对拟执行工具调用先作execute/skip门控：冻结文本嵌入+结构特征的L2 logistic regression；监督标签为调用前错、调用后对且最终成功。它是监督学习的外部控制器，作为RL工具策略的成本对照。</td>
+</tr>
+<tr>
+  <td>2026-10 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.emnlp-main.1543/">CoT Compression Conditions</a></td>
+  <td></td>
+  <td>2026-10</td>
+  <td></td>
+  <td>EMNLP 2026 · Main official PDF</td>
+  <td>把CoT蒸馏的评分信号、删除粒度、改写强度和训练/部署长度拆开，测量何种压缩可真正转成少输出。</td>
+</tr>
+<tr>
+  <td>2026-10-06 · arxiv_first_submission</td>
+  <td><a href="https://arxiv.org/abs/2610.07729">Foveated Compression</a></td>
+  <td>arXiv: 2026-10-06</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2610.07729v2</td>
+  <td>在固定视觉输入预算中保一个高分辨率区域，并用强降采样与穷举区域oracle诊断选择器的真实差距。</td>
+</tr>
+<tr>
+  <td>2026-10-16 · arxiv_first_submission</td>
+  <td><a href="https://arxiv.org/abs/2610.23246">TB-MAD / Read or Think</a></td>
+  <td>arXiv: 2026-10-16</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2610.23246v1</td>
+  <td>以每个Agent共享的读写窗口建模“读同伴”挤占思考空间，用单Agent标定选择群体规模。</td>
+</tr>
+<tr>
+  <td>2026-10-30 · arxiv_first_submission</td>
+  <td><a href="https://arxiv.org/abs/2610.41291">ASTC</a></td>
+  <td>arXiv: 2026-10-30</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2610.41291v2</td>
+  <td>利用混合GDN-attention模型的原生状态选择可合并片段，在模型内部生成可复用软token并保留精确硬信息。</td>
+</tr>
+<tr>
+  <td>2026-11 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.findings-aacl.179/">Compression + Retrieval</a></td>
+  <td></td>
+  <td>2026-11</td>
+  <td></td>
+  <td>AACL-IJCNLP 2026 · Findings official PDF</td>
+  <td>用压缩的完整示例池传递任务规律，再补少数原文检索示例，分析全局规则与稀有例外的干扰。</td>
+</tr>
+<tr>
+  <td>2026-11 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.aacl-long.39/">EnComp</a></td>
+  <td></td>
+  <td>2026-11</td>
+  <td></td>
+  <td>AACL-IJCNLP 2026 · Main official PDF</td>
+  <td>以小encoder一次编码query—passage，预测句子删除引起的自模型可答性差，再阈值抽取证据。</td>
+</tr>
+<tr>
+  <td>2026-11 · publication_month</td>
+  <td><a href="https://aclanthology.org/2026.aacl-long.268/">CONCISON</a></td>
+  <td></td>
+  <td>2026-11</td>
+  <td></td>
+  <td>AACL-IJCNLP 2026 · Main official PDF</td>
+  <td>用tokenizer感知缩写、去话语冗余和箭头推导三条提示规则，一次生成较短推理。</td>
+</tr>
+<tr>
+  <td>2026-11-02 · first_public_record</td>
+  <td><a href="https://aclanthology.org/2026.findings-aacl.49/">EffComp</a></td>
+  <td>2026-11-02</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2611.02766v1</td>
+  <td>在跨文档句子抽取器上结合监督预训练、GRPO及优质rollout回放，联合学习QA表现与压缩率。</td>
+</tr>
+<tr>
+  <td>2026-11-08 · arxiv_first_submission</td>
+  <td><a href="https://arxiv.org/abs/2611.11319">VerKV</a></td>
+  <td>arXiv: 2026-11-08</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2611.11319v1</td>
+  <td>GPU保留随机枢纽与key草图，CPU保留完整KV；先验证误差，再按查询补取所需条目。</td>
+</tr>
+<tr>
+  <td>2026-11-10 · arxiv_first_submission</td>
+  <td><a href="https://arxiv.org/abs/2611.13675">OpticalRAG</a></td>
+  <td>arXiv: 2026-11-10</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2611.13675v2</td>
+  <td>离线将文本排成图像并索引视觉patch，在线以文本query检索，再蒸馏为16个注入冻结LLM的软prefix。</td>
+</tr>
+<tr>
+  <td>2026-11-17 · arxiv_first_submission</td>
+  <td><a href="https://arxiv.org/abs/2611.22577">SemGeo</a></td>
+  <td>arXiv: 2026-11-17</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2611.22577v1</td>
+  <td>把每物体四坐标的串行输出换为一个粗网格proposal，再用小几何decoder并行恢复精确边框。</td>
+</tr>
+<tr>
+  <td>2026-11-29 · arxiv_first_submission</td>
+  <td><a href="https://arxiv.org/abs/2611.39519">SOC</a></td>
+  <td>arXiv: 2026-11-29</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2611.39519v1</td>
+  <td>以均匀时间配额和encoder显著性/特征多样性作为强简单基线，再在中层用问题attention精炼多模态上下文。</td>
+</tr>
+<tr>
+  <td>2026-12-01 · first_public_record</td>
+  <td><a href="https://arxiv.org/abs/2612.00825">Soft Compression · New Knowledge</a></td>
+  <td>2026-12-01</td>
+  <td></td>
+  <td></td>
+  <td>arXiv 2612.00825v1</td>
+  <td>用知识替换、真实更新、新事件和新领域检验软压缩损失，并在索引时以重建梯度细化存储向量。</td>
+</tr>
+</tbody>
+</table>
+<span hidden id="top"></span><span hidden id="论文时间线"></span></main></body></html>
