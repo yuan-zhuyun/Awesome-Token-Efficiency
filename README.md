@@ -358,7 +358,7 @@ Token效率论文、作者实现与评测资源，覆盖提示和证据压缩、
   借真值定位首次正确答案前缀，删去后续检查，再对压缩轨迹与结束think token施加GRPO奖励。
 
 - **[2026-07 · 发表][UCoT] Can Reasoning Path still be Effective as Input? Bridging Post-Reasoning to Chain-of-Thought Compression** [ACL 2026 · Main] [Paper](https://aclanthology.org/2026.acl-long.1810/) · [PDF](https://aclanthology.org/2026.acl-long.1810.pdf) · [Code](https://github.com/czx-li/UCoT)
-  让1.5B模型由问题一次前向预测soft CoT，再训练7/8B回答器利用该前缀生成较短推理。
+  让1.5B模型由问题一次前向预测soft CoT，再训练7/8B回答器利用该前缀生成较短推理
 
 - **[2026-07 · 发表][Post-think Targets] When Internalization Fails: Finding Better Targets for Reasoning Compression** [ACL 2026 · Findings] [Paper](https://aclanthology.org/2026.findings-acl.734/) · [PDF](https://aclanthology.org/2026.findings-acl.734.pdf)
   比较截断、分阶段内化和短目标蒸馏，发现压短think可能只把计算迁到post-think。
