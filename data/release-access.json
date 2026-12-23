@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "reference_metadata_date": "2026-12-11",
-  "study_count": 157,
-  "entry_count": 271,
+  "study_count": 158,
+  "entry_count": 272,
   "count_unit": "Named release, study variant, case, task aggregate or protocol label; not independent datasets or acquired files",
   "scope": "Study-specific scientific fields inherit the cited read versions. Reference cards describe current primary metadata; unspecified historical release/split/license fields are not filled from a family-level card.",
   "entries": [
@@ -207,7 +207,8 @@
         "adapt",
         "step-pruner",
         "confspec",
-        "cot-conditions"
+        "cot-conditions",
+        "speco"
       ],
       "source_study_urls": [
         "https://arxiv.org/abs/2604.26355v7",
@@ -216,7 +217,8 @@
         "https://aclanthology.org/2026.findings-acl.165/",
         "https://aclanthology.org/2026.findings-acl.94/",
         "https://aclanthology.org/2026.acl-long.1221/",
-        "https://aclanthology.org/2026.emnlp-main.1543/"
+        "https://aclanthology.org/2026.emnlp-main.1543/",
+        "https://arxiv.org/abs/2612.23918"
       ],
       "reference_release_ids": [],
       "association_scope": "Reference family only; retain the study variant, counts, corpus and split. No exact historical snapshot identity inferred.",
@@ -5048,6 +5050,23 @@
       "study_used_license": "",
       "unknown_fields_scope": "Unspecified in this structured protocol record; use the cited study sections and actual release terms.",
       "counted_as_new_dataset_acquisition": false
+    },
+    {
+      "release_id": "release-272",
+      "label": "DAPO-Math-17k",
+      "kind": "named_dataset_or_benchmark",
+      "study_ids": [
+        "speco"
+      ],
+      "source_study_urls": [
+        "https://arxiv.org/abs/2612.23918"
+      ],
+      "reference_release_ids": [],
+      "association_scope": "Reference family only; retain the study variant, counts, corpus and split. No exact historical snapshot identity inferred.",
+      "study_used_release_revision": "",
+      "study_used_license": "",
+      "unknown_fields_scope": "Unspecified in this structured protocol record; use the cited study sections and actual release terms.",
+      "counted_as_new_dataset_acquisition": false
     }
   ],
   "reference_releases": [
@@ -9795,6 +9814,34 @@
       ],
       "generalization_leakage_and_cost_conditions": "读取器预算不约束整个历史库；快速索引保留质量随任务变化。正式CVF记录只支持2026年份，月份保持未指明。",
       "source_sections": "CVPR method and experiments; Table 5; PDF 3 and 6",
+      "source_reported_dataset_url": "",
+      "used_dataset_revision": "",
+      "used_dataset_license": "",
+      "leakage_independently_audited": false
+    },
+    {
+      "id": "speco",
+      "title": "SpeCo: Unifying Draft Model Training for Speculative Decoding",
+      "source": "https://arxiv.org/abs/2612.23918",
+      "read_version": "arXiv 2612.23918v1",
+      "date": "2026-12-15",
+      "date_basis": "arxiv_first_submission",
+      "first_public_date": "",
+      "formal_publication_date": "",
+      "task_input_output": "数学提示与策略模型特征→草稿生成与目标模型验证→采样轨迹及策略更新",
+      "release_variant_protocol_labels": [
+        "DAPO-Math-17k",
+        "AIME 2024"
+      ],
+      "mechanism": "用当前批次或回放样本训练草稿模型，向采样引擎同步新权重。Train+Freeze结合按指标冻结和困难样本混合，GPU同步实验另测在空闲时段更新草稿的开销。",
+      "training_source_annotation_budget": "Qwen3-8B配合DSpark，在DAPO-Math-17k上用GRPO训练。每批64个提示，每个提示采样5次，回答上限8192个token。单机4张GPU训练100步，16张NPU训练200步。",
+      "evaluation_scale_splits_metrics_baselines_budget": "表1在各硬件上分别以关闭推测解码的同步训练为基线，报告平均采样耗时、完整训练步耗时与区间末接受长度。GPU跟踪训练奖励，NPU每5步验证AIME 2024的top-1准确率。",
+      "reported_results": [
+        "GPU异步Train+Freeze相对同步基线，采样等待从320.1秒降至114.3秒（2.80×），完整训练步从607.4秒降至404.3秒（1.50×）。",
+        "同为GPU异步模式时，关闭推测解码的基线为511.4秒/步，Train+Freeze为404.3秒/步，按表1耗时计算约1.26×。"
+      ],
+      "generalization_leakage_and_cost_conditions": "异步采样只计与其他计算重叠后仍需等待的时间。整步计时包含在线适配，排除检查点读写和验证。论文报告单次运行，耗时下降不能直接换算成输出token减少量。",
+      "source_sections": "§4–5.2，表1、图3–4",
       "source_reported_dataset_url": "",
       "used_dataset_revision": "",
       "used_dataset_license": "",

@@ -16,7 +16,7 @@ th{color:#202124;background:#F6F8FA}hr{display:none!important}
 .paper-figure{max-width:100%;padding:0;border:0;background:transparent;box-shadow:none}.figure-image{text-align:center;margin:0}.figure-image img{display:block;width:auto;height:auto;max-width:100%;max-height:540px;object-fit:contain;margin:0 auto}.figure-caption{font-size:15px;line-height:1.75;margin:17px 0 5px}.figure-credit{font-size:12px;line-height:1.6;margin:0;color:#57606a}.paper,.entry,nav,footer,.footer,blockquote{border:0!important;box-shadow:none!important}.badge,.badge b,.badge span{border:0!important;border-radius:0!important;background:transparent!important;color:#202124!important}.filter{border:0!important;border-radius:0!important;background:transparent!important;padding-left:0!important;padding-right:0!important}.notes{color:#202124!important}.paper-figure img{cursor:zoom-in}@media(max-width:700px){.figure-caption{font-size:14px}.figure-image img{max-height:440px}}
 </style></head><body><main><p><a href="README.html">Papers</a> · <a href="benchmarks.html">Data and metrics</a></p>
 <h1 id="数据发布变体与实验协议">数据发布、变体与实验协议</h1>
-<p>271项标签覆盖157篇研究，分别标明具名基准、研究切片、任务聚合和自定义协议。标签数不代表独立数据集数或已获取文件数。训练来源与标注、输入输出、规模单位、划分、指标、基线、预算及泛化条件保存在逐篇记录；缺少独立数据版本或许可的字段留空。</p>
+<p>272项标签覆盖158篇研究，分别标明具名基准、研究切片、任务聚合和自定义协议。标签数不代表独立数据集数或已获取文件数。训练来源与标注、输入输出、规模单位、划分、指标、基线、预算及泛化条件保存在逐篇记录；缺少独立数据版本或许可的字段留空。</p>
 <p><a href="data/release-access.json">完整结构化登记</a> · <a href="data/release-access.csv">标签CSV</a> · <a href="data/study-protocols.csv">逐篇协议CSV</a></p>
 <h2 id="计量与比较条件">计量与比较条件</h2>
 <p>QA行、文档、视频、时长、帧、任务配置和生成次数分开计量。AIME年度及研究过滤切片、GPQA变体、LongBench版本、NQ全文与DPR检索库分别保留。采样均值准确率与Pass@k、词/字符与模型token、归一化任务均值与混合样本均值分别比较。控制样本ID、检索语料日期、字幕、采样种子、提示模板和完整训练/在线预算；准确率—预算比较需同时给出实际输入、输出、辅助调用和缓存构建开销。来源中没有展开的划分/标注/泄漏字段按其阅读范围标为未指明，不推成已证明无泄漏。</p>
@@ -150,7 +150,7 @@ th{color:#202124;background:#F6F8FA}hr{display:none!important}
 <tr>
   <td>AIME 2024</td>
   <td>named_dataset_or_benchmark</td>
-  <td><a href="https://arxiv.org/abs/2604.26355v7">Shorthand for Thought</a> · <a href="https://arxiv.org/abs/2604.04921v1">TriAttention</a> · <a href="https://aclanthology.org/2026.findings-acl.1231/">NEAT</a> · <a href="https://aclanthology.org/2026.findings-acl.165/">ADaPT</a> · <a href="https://aclanthology.org/2026.findings-acl.94/">Step Pruner</a> · <a href="https://aclanthology.org/2026.acl-long.1221/">ConfSpec</a> · <a href="https://aclanthology.org/2026.emnlp-main.1543/">CoT Compression Conditions</a></td>
+  <td><a href="https://arxiv.org/abs/2604.26355v7">Shorthand for Thought</a> · <a href="https://arxiv.org/abs/2604.04921v1">TriAttention</a> · <a href="https://aclanthology.org/2026.findings-acl.1231/">NEAT</a> · <a href="https://aclanthology.org/2026.findings-acl.165/">ADaPT</a> · <a href="https://aclanthology.org/2026.findings-acl.94/">Step Pruner</a> · <a href="https://aclanthology.org/2026.acl-long.1221/">ConfSpec</a> · <a href="https://aclanthology.org/2026.emnlp-main.1543/">CoT Compression Conditions</a> · <a href="https://arxiv.org/abs/2612.23918">SpeCo</a></td>
   <td>源论文协议</td>
 </tr>
 <tr>
@@ -1713,6 +1713,12 @@ th{color:#202124;background:#F6F8FA}hr{display:none!important}
   <td><a href="https://aclanthology.org/2026.findings-emnlp.1857/">AnySearch</a></td>
   <td>源论文协议</td>
 </tr>
+<tr>
+  <td>DAPO-Math-17k</td>
+  <td>named_dataset_or_benchmark</td>
+  <td><a href="https://arxiv.org/abs/2612.23918">SpeCo</a></td>
+  <td>源论文协议</td>
+</tr>
 </tbody>
 </table>
 <h2 id="逐篇数据与预算协议">逐篇数据与预算协议</h2>
@@ -2815,4 +2821,11 @@ th{color:#202124;background:#F6F8FA}hr{display:none!important}
 <p><strong>评估、规模、划分、指标、基线与预算</strong>: TimeScope、LVBench、MLVU、VideoMME、LongVideoBench及OVO；已知问题的编码选择与未知问题索引选择分开。</p>
 <p><strong>泛化、泄漏与成本条件</strong>: 读取器预算不约束整个历史库；快速索引保留质量随任务变化。正式CVF记录只支持2026年份，月份保持未指明。</p>
 <p>所读版本与段落：CVPR2026 official open-access PDF; CVPR method and experiments; Table 5; PDF 3 and 6</p>
+<h3 id="speco">speco</h3>
+<p><a href="https://arxiv.org/abs/2612.23918">SpeCo: Unifying Draft Model Training for Speculative Decoding</a></p>
+<p><strong>输入输出</strong>: 数学提示与策略模型特征→草稿生成与目标模型验证→采样轨迹及策略更新</p>
+<p><strong>训练来源、标注与预算</strong>: Qwen3-8B配合DSpark，在DAPO-Math-17k上用GRPO训练。每批64个提示，每个提示采样5次，回答上限8192个token。单机4张GPU训练100步，16张NPU训练200步。</p>
+<p><strong>评估、规模、划分、指标、基线与预算</strong>: 表1在各硬件上分别以关闭推测解码的同步训练为基线，报告平均采样耗时、完整训练步耗时与区间末接受长度。GPU跟踪训练奖励，NPU每5步验证AIME 2024的top-1准确率。</p>
+<p><strong>泛化、泄漏与成本条件</strong>: 异步采样只计与其他计算重叠后仍需等待的时间。整步计时包含在线适配，排除检查点读写和验证。论文报告单次运行，耗时下降不能直接换算成输出token减少量。</p>
+<p>所读版本与段落：arXiv 2612.23918v1，§4–5.2，表1、图3–4</p>
 </main></body></html>

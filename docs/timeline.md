@@ -24,7 +24,7 @@
 | 2025-05-18 · first_public_record | [GMSA](https://aclanthology.org/2026.acl-long.1324/) | 2025-05-18 |  |  | arXiv 2505.12215v2 | 平均合并连续token的编码表示，再以可训练语义对齐层连接软token与任务微调读取器。 |
 | 2025-05-22 · arxiv_first_submission | [Plan-and-Budget](https://proceedings.iclr.cc/paper_files/paper/2026/hash/ae8d4084f418bb51575c2ca6c658a05b-Abstract-Conference.html) | arXiv: 2025-05-22 | 2026-04 |  | ICLR 2026 · Main official PDF | 以小planner分解问题与估难度，再按内容权重和位置衰减给各子问题提示局部预算。 |
 | 2025-05-27 · arxiv_first_submission | [SpecExtend](https://aclanthology.org/2026.findings-acl.2153/) | arXiv: 2025-05-27 | 2026-07 |  | ACL 2026 · Findings official PDF | 不重训草稿，利用目标注意力跨模型检索重要上下文块，缩小草稿KV并优化长序列验证。 |
-| 2025-05-29 · first_public_record | [KVzip](https://arxiv.org/abs/2505.23416v2) | 2025-05-29 |  |  | arXiv2505.23416v2 | 通过teacher-forced原文重建测量缓存重要性，构造可供同一上下文多个新问题复用的压缩KV。 |
+| 2025-05-29 · first_public_record | [KVzip](https://arxiv.org/abs/2505.23416v2) | 2025-05-29 |  | 2025-12 | arXiv2505.23416v2 | 通过teacher-forced原文重建测量缓存重要性，构造可供同一上下文多个新问题复用的压缩KV。 |
 | 2025-06-03 · first_public_record | [TLDR](https://aclanthology.org/2026.acl-long.1856/) | 2025-06-03 | 2026-07 |  | ACL 2026 · Main official PDF | 根据开发集长度与准确率反馈，动态调整简单短轨迹与困难长轨迹的SFT采样权重。 |
 | 2025-07 · publication_month | [EDD + PCT](https://aclanthology.org/2025.acl-long.486/) |  | 2025-07 |  | ACL 2025 · Main official PDF | 单层draft decoder借target hidden作soft prompt，以预计接受收益剪候选树，减少串行验证调用。 |
 | 2025-07-08 · arxiv_first_submission | [SARA](https://aclanthology.org/2026.acl-long.661/) | arXiv: 2025-07-08 | 2026-07 | 2026-07 | ACL 2026 proceedings | 把少量原文与单token压缩向量混合输入，并按嵌入新颖性或条件自信息重选证据。 |
@@ -162,4 +162,5 @@
 | 2026-11-10 · arxiv_first_submission | [OpticalRAG](https://arxiv.org/abs/2611.13675) | arXiv: 2026-11-10 |  |  | arXiv 2611.13675v2 | 离线将文本排成图像并索引视觉patch，在线以文本query检索，再蒸馏为16个注入冻结LLM的软prefix。 |
 | 2026-11-17 · arxiv_first_submission | [SemGeo](https://arxiv.org/abs/2611.22577) | arXiv: 2026-11-17 |  |  | arXiv 2611.22577v1 | 把每物体四坐标的串行输出换为一个粗网格proposal，再用小几何decoder并行恢复精确边框。 |
 | 2026-11-29 · arxiv_first_submission | [SOC](https://arxiv.org/abs/2611.39519) | arXiv: 2026-11-29 |  |  | arXiv 2611.39519v1 | 以均匀时间配额和encoder显著性/特征多样性作为强简单基线，再在中层用问题attention精炼多模态上下文。 |
+| 2026-12-15 · arxiv_first_submission | [SpeCo](https://arxiv.org/abs/2612.23918) | arXiv: 2026-12-15 |  |  | arXiv 2612.23918v1 | 复用强化学习采样结果和策略模型的中间特征，在线更新草稿模型。根据接受长度等指标暂停或恢复训练，减少策略变化带来的草稿失配。 |
 | 2026-12-01 · first_public_record | [Soft Compression · New Knowledge](https://arxiv.org/abs/2612.00825) | 2026-12-01 |  |  | arXiv 2612.00825v1 | 用知识替换、真实更新、新事件和新领域检验软压缩损失，并在索引时以重建梯度细化存储向量。 |

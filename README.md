@@ -14,6 +14,8 @@ Token效率论文、作者实现与评测资源，覆盖提示和证据压缩、
 
 ## News
 
+- **2026-12-23**：新增[SpeCo](https://arxiv.org/abs/2612.23918)与verl训练入口，分列异步采样等待和完整训练步耗时，补齐KVzip的NeurIPS 2025主会记录。
+
 - **2026-12-11**：补齐LLMLingua三方法、CompressKV、K-Token Merging、AttnCompress、StepPruner及视频/推理方法的固定修订接口，区分源码、文档与占位程序，保留代码/数据/依赖许可边界。[实现接口](docs/implementation.md)。
 
 - **2026-12-11**：新增157篇逐篇数据/预算协议及具名发布、切片、聚合与自定义协议登记；区分NQ全文/DPR、LongBench任务/长度组、视频/QA单位，以及GPQA与LongVideoBench访问条件。[数据发布与协议](docs/data-release-access.md)。
@@ -545,7 +547,7 @@ Token效率论文、作者实现与评测资源，覆盖提示和证据压缩、
 - **[2025-08 · 公开记录][GraphKV] GraphKV: Breaking the Static Selection Paradigm with Graph-Based KV Cache Eviction** [EMNLP 2025 · Main] [Paper](https://aclanthology.org/2025.emnlp-main.1112/) · [PDF](https://aclanthology.org/2025.emnlp-main.1112.pdf)
   在既有KV重要性分数上构建稀疏相似图，传播衰减信号以减少高分token之间的重复。
 
-- **[2025-05 · 公开记录][KVzip] KVzip: Query-Agnostic KV Cache Compression with Context Reconstruction** [arXiv 2025] [Paper](https://arxiv.org/abs/2505.23416v2) · [PDF](https://arxiv.org/pdf/2505.23416v2) · [Code](https://github.com/snu-mllab/KVzip)
+- **[2025-05 · 公开记录][KVzip] KVzip: Query-Agnostic KV Cache Compression with Context Reconstruction** [NeurIPS 2025 · Main Conference] [Paper](https://arxiv.org/abs/2505.23416v2) · [PDF](https://arxiv.org/pdf/2505.23416v2) · [Code](https://github.com/snu-mllab/KVzip) · [Venue](https://proceedings.neurips.cc/paper_files/paper/2025/hash/f4eaa4b8f2d08edb3f0af990d56134ea-Abstract-Conference.html)
   通过teacher-forced原文重建测量缓存重要性，构造可供同一上下文多个新问题复用的压缩KV。
 
 ### 图像视频表示与计算
@@ -638,6 +640,9 @@ Token效率论文、作者实现与评测资源，覆盖提示和证据压缩、
   在总视觉预算下调整每帧token数与帧数，并以大规模合成视频QA训练适应可变压缩。
 
 ### 草稿与验证解码
+
+- **[2026-12 · 首挂][SpeCo] SpeCo: Unifying Draft Model Training for Speculative Decoding** [arXiv 2026] [Paper](https://arxiv.org/abs/2612.23918) · [PDF](https://arxiv.org/pdf/2612.23918v1) · [Code](https://github.com/verl-project/verl-SpeCo)
+  复用强化学习采样结果和策略模型的中间特征，在线更新草稿模型。根据接受长度等指标暂停或恢复训练，减少策略变化带来的草稿失配。
 
 - **[2026-10 · 发表][DART · Decoding] DART: Low-Latency Parallel Drafting with Continuity-Aware Tree Pruning for Speculative Decoding** [EMNLP 2026 · Main] [Paper](https://aclanthology.org/2026.emnlp-main.492/) · [PDF](https://aclanthology.org/2026.emnlp-main.492.pdf)
   用目标多层隐状态和单层mask预测并行产生草稿logits，再以N-gram连贯性裁剪验证树。

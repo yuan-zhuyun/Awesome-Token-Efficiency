@@ -2,7 +2,7 @@
 
 # 数据发布、变体与实验协议
 
-271项标签覆盖157篇研究，分别标明具名基准、研究切片、任务聚合和自定义协议。标签数不代表独立数据集数或已获取文件数。训练来源与标注、输入输出、规模单位、划分、指标、基线、预算及泛化条件保存在逐篇记录；缺少独立数据版本或许可的字段留空。
+272项标签覆盖158篇研究，分别标明具名基准、研究切片、任务聚合和自定义协议。标签数不代表独立数据集数或已获取文件数。训练来源与标注、输入输出、规模单位、划分、指标、基线、预算及泛化条件保存在逐篇记录；缺少独立数据版本或许可的字段留空。
 
 [完整结构化登记](../data/release-access.json) · [标签CSV](../data/release-access.csv) · [逐篇协议CSV](../data/study-protocols.csv)
 
@@ -136,7 +136,7 @@ QA行、文档、视频、时长、帧、任务配置和生成次数分开计量
 | AIME (30-question study set) | study_variant_or_case | [ARLCP](https://proceedings.iclr.cc/paper_files/paper/2026/hash/08fe50bf209c57eecf0804f9f9ed639f-Abstract-Conference.html) | 源论文协议 |
 | AIME (year unspecified) | study_variant_or_case | [TLDR](https://aclanthology.org/2026.acl-long.1856/) · [LAPO](https://aclanthology.org/2026.findings-emnlp.1797/) · [RelayCaching](https://proceedings.mlr.press/v306/geng26a.html) | 源论文协议 |
 | AIME 2021–2024 study set | study_variant_or_case | [CLSR / LSF](https://proceedings.mlr.press/v306/pei26a.html) | 源论文协议 |
-| AIME 2024 | named_dataset_or_benchmark | [Shorthand for Thought](https://arxiv.org/abs/2604.26355v7) · [TriAttention](https://arxiv.org/abs/2604.04921v1) · [NEAT](https://aclanthology.org/2026.findings-acl.1231/) · [ADaPT](https://aclanthology.org/2026.findings-acl.165/) · [Step Pruner](https://aclanthology.org/2026.findings-acl.94/) · [ConfSpec](https://aclanthology.org/2026.acl-long.1221/) · [CoT Compression Conditions](https://aclanthology.org/2026.emnlp-main.1543/) | 源论文协议 |
+| AIME 2024 | named_dataset_or_benchmark | [Shorthand for Thought](https://arxiv.org/abs/2604.26355v7) · [TriAttention](https://arxiv.org/abs/2604.04921v1) · [NEAT](https://aclanthology.org/2026.findings-acl.1231/) · [ADaPT](https://aclanthology.org/2026.findings-acl.165/) · [Step Pruner](https://aclanthology.org/2026.findings-acl.94/) · [ConfSpec](https://aclanthology.org/2026.acl-long.1221/) · [CoT Compression Conditions](https://aclanthology.org/2026.emnlp-main.1543/) · [SpeCo](https://arxiv.org/abs/2612.23918) | 源论文协议 |
 | AIME 2024/2025 combined study set | study_variant_or_case | [CWSC](https://aclanthology.org/2026.findings-acl.2046/) | 源论文协议 |
 | AIME 2025 | named_dataset_or_benchmark | [Shorthand for Thought](https://arxiv.org/abs/2604.26355v7) · [ConfSFT](https://arxiv.org/abs/2609.31619v1) · [TriAttention](https://arxiv.org/abs/2604.04921v1) · [Art of Efficient Reasoning](https://aclanthology.org/2026.emnlp-main.819/) · [TokenProbe](https://arxiv.org/abs/2609.33970) · [LT Signals](https://proceedings.iclr.cc/paper_files/paper/2026/hash/03e81b3bdb6c0a61093defd319d12203-Abstract-Conference.html) · [LC-R1](https://aclanthology.org/2026.acl-long.146/) | 源论文协议 |
 | ALFWorld | named_dataset_or_benchmark | [Interlat](https://aclanthology.org/2026.acl-long.1248/) | 源论文协议 |
@@ -397,6 +397,7 @@ QA行、文档、视频、时长、帧、任务配置和生成次数分开计量
 | WorkArena-L1 (33 types × 3 seeds) | study_variant_or_case | [Online Memory Budget Study](https://aclanthology.org/2026.emnlp-main.1657/) | 源论文协议 |
 | ZeroSCROLLS | named_dataset_or_benchmark | [LongLLMLingua](https://aclanthology.org/2024.acl-long.91/) · [LLMLingua-2](https://aclanthology.org/2024.findings-acl.57/) | 源论文协议 |
 | ZeroSearch turn-budget protocol | study_protocol_or_aggregate | [AnySearch](https://aclanthology.org/2026.findings-emnlp.1857/) | 源论文协议 |
+| DAPO-Math-17k | named_dataset_or_benchmark | [SpeCo](https://arxiv.org/abs/2612.23918) | 源论文协议 |
 
 ## 逐篇数据与预算协议
 
@@ -2598,3 +2599,16 @@ QA行、文档、视频、时长、帧、任务配置和生成次数分开计量
 
 所读版本与段落：CVPR2026 official open-access PDF; CVPR method and experiments; Table 5; PDF 3 and 6
 
+### speco
+
+[SpeCo: Unifying Draft Model Training for Speculative Decoding](https://arxiv.org/abs/2612.23918)
+
+**输入输出**: 数学提示与策略模型特征→草稿生成与目标模型验证→采样轨迹及策略更新
+
+**训练来源、标注与预算**: Qwen3-8B配合DSpark，在DAPO-Math-17k上用GRPO训练。每批64个提示，每个提示采样5次，回答上限8192个token。单机4张GPU训练100步，16张NPU训练200步。
+
+**评估、规模、划分、指标、基线与预算**: 表1在各硬件上分别以关闭推测解码的同步训练为基线，报告平均采样耗时、完整训练步耗时与区间末接受长度。GPU跟踪训练奖励，NPU每5步验证AIME 2024的top-1准确率。
+
+**泛化、泄漏与成本条件**: 异步采样只计与其他计算重叠后仍需等待的时间。整步计时包含在线适配，排除检查点读写和验证。论文报告单次运行，耗时下降不能直接换算成输出token减少量。
+
+所读版本与段落：arXiv 2612.23918v1，§4–5.2，表1、图3–4

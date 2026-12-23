@@ -512,7 +512,7 @@ KVzip: Query-Agnostic KV Cache Compression with Context Reconstruction
 
 **作者：** Jang-Hyun Kim；Jinuk Kim；Sangwoo Kwon；Jae W. Lee；Sangdoo Yun；Hyun Oh Song
 
-**出处：** arXiv 2025 · [Paper](https://arxiv.org/abs/2505.23416v2) · [PDF](https://arxiv.org/pdf/2505.23416v2) · [Code](https://github.com/snu-mllab/KVzip)
+**出处：** NeurIPS 2025 · Main Conference · [Paper](https://arxiv.org/abs/2505.23416v2) · [PDF](https://arxiv.org/pdf/2505.23416v2) · [Code](https://github.com/snu-mllab/KVzip) · [Venue](https://proceedings.neurips.cc/paper_files/paper/2025/hash/f4eaa4b8f2d08edb3f0af990d56134ea-Abstract-Conference.html)
 
 **方法重点：** 通过teacher-forced原文重建测量缓存重要性，构造可供同一上下文多个新问题复用的压缩KV。
 
@@ -528,7 +528,7 @@ KVzip: Query-Agnostic KV Cache Compression with Context Reconstruction
 
 **正文版本：** arXiv2505.23416v2（§3—4图8—12；§3.4复杂度区分）
 
-**日期：** 公开记录 2025-05-29
+**日期：** 公开记录 2025-05-29，NeurIPS会期 2025-12
 
 **结果版本入口：** [Body](https://arxiv.org/html/2505.23416v2)
 
@@ -4269,3 +4269,28 @@ CVPR 2026 · Main · [Paper](https://openaccess.thecvf.com/content/CVPR2026/html
 
 **日期：** 2026; formal_record_year_only; formal 2026
 
+## [2026-12 · 首挂] SpeCo
+
+SpeCo: Unifying Draft Model Training for Speculative Decoding
+
+**作者：** Peixiang Tan；Shuang Li；Runping Chen；Shuai Yuan；Jihuan Li；Yiran Xiong；Hengan Zhou；Minjie Zhang；Zeyong Cai；Yunxing Chen；Beirong Zhou；Meiqing Zhang
+
+**出处：** arXiv 2026 · [Paper](https://arxiv.org/abs/2612.23918) · [PDF](https://arxiv.org/pdf/2612.23918v1) · [Code](https://github.com/verl-project/verl-SpeCo)
+
+**方法重点：** 复用强化学习采样结果和策略模型的中间特征，在线更新草稿模型。根据接受长度等指标暂停或恢复训练，减少策略变化带来的草稿失配。
+
+**方法与机制：** 用当前批次或回放样本训练草稿模型，向采样引擎同步新权重。Train+Freeze结合按指标冻结和困难样本混合，GPU同步实验另测在空闲时段更新草稿的开销。
+
+**训练与辅助成本：** Qwen3-8B配合DSpark，在DAPO-Math-17k上用GRPO训练。每批64个提示，每个提示采样5次，回答上限8192个token。单机4张GPU训练100步，16张NPU训练200步。
+
+**实验协议与预算：** 表1在各硬件上分别以关闭推测解码的同步训练为基线，报告平均采样耗时、完整训练步耗时与区间末接受长度。GPU跟踪训练奖励，NPU每5步验证AIME 2024的top-1准确率。
+
+**结果与负例：** GPU异步Train+Freeze相对同步基线，采样等待从320.1秒降至114.3秒（2.80×），完整训练步从607.4秒降至404.3秒（1.50×）。同为GPU异步模式时，关闭推测解码的基线为511.4秒/步，Train+Freeze为404.3秒/步，按表1耗时计算约1.26×。
+
+**适用边界：** 异步采样只计与其他计算重叠后仍需等待的时间。整步计时包含在线适配，排除检查点读写和验证。论文报告单次运行，耗时下降不能直接换算成输出token减少量。
+
+**正文版本：** arXiv 2612.23918v1（§4–5.2，表1、图3–4）
+
+**日期：** 预印本首挂 2026-12-15
+
+**结果版本入口：** [Body](https://arxiv.org/html/2612.23918v1)

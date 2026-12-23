@@ -1,5 +1,22 @@
 [
   {
+    "paper_id": "speco",
+    "title": "SpeCo: Unifying Draft Model Training for Speculative Decoding",
+    "paper_url": "https://arxiv.org/abs/2612.23918",
+    "author_entry": "https://github.com/verl-project/verl-SpeCo",
+    "selected_revision": "00d2c5874b979c9e14299e1f58db00f6434bc4d0",
+    "selected_interfaces": [
+      "examples/run_qwen3-8b_drafter_dspark_vllm.sh",
+      "examples/run_qwen3-8b_drafter_dspark_vllm_npu.sh",
+      "docs/usage.md"
+    ],
+    "resource_type": "selected_source_and_metadata",
+    "license_name": "Apache-2.0",
+    "license_scope": "Repository code. Model weights, training data and dependencies have separate terms.",
+    "full_environment_claimed": false,
+    "independent_reproduction": false
+  },
+  {
     "paper_id": "refinement",
     "title": "How Does Soft Context Compression Adapt to New Knowledge? Test-Time Refinement on Top of Supervised Training",
     "paper_url": "https://arxiv.org/abs/2612.00825",
